@@ -230,6 +230,13 @@ export interface FilterState {
   minPrice: number;
   maxPrice: number;
   specFilter?: string;
+  selectedBrands?: string[];
+  selectedSubCategories?: string[];
+  selectedPowerSources?: PowerSource[];
+  selectedSpecs?: string[];
+  inStockOnly?: boolean;
+  onSaleOnly?: boolean;
+  minRating?: number;
   sortBy: 'featured' | 'price-asc' | 'price-desc' | 'rating';
 }
 

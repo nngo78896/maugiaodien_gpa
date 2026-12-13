@@ -867,23 +867,39 @@ function matchesSpecQuery(p: AdminProduct, rawSpecs: string[]): boolean {
     `${mergedSpecs.map((s) => `${s.label} ${s.value}`).join(' ')} ${p.name} ${p.powerSource}`
   );
 
-  return rawSpecs.every((token) => {
-    const cleaned = token.trim();
-    if (!cleaned) return true;
+  // Group tokens by attribute label so multiple values in the same group match with OR,
+  // while selections across different groups match with AND.
+  const groupedByLabel = new Map<string, string[]>();
+  const ungrouped: string[] = [];
+
+  for (const rawToken of rawSpecs) {
+    const cleaned = rawToken.trim();
+    if (!cleaned) continue;
     const colonIdx = cleaned.indexOf(':');
     if (colonIdx > 0) {
       const targetLabel = normalizeVietnameseText(cleaned.slice(0, colonIdx));
       const targetVal = normalizeVietnameseText(cleaned.slice(colonIdx + 1));
+      if (targetLabel && targetVal) {
+        groupedByLabel.set(targetLabel, [...(groupedByLabel.get(targetLabel) ?? []), targetVal]);
+        continue;
+      }
+    }
+    ungrouped.push(normalizeVietnameseText(cleaned));
+  }
+
+  for (const [targetLabel, values] of groupedByLabel.entries()) {
+    const matchesGroup = values.some((targetVal) => {
       const directMatch = mergedSpecs.some(
         (s) =>
           normalizeVietnameseText(s.label).includes(targetLabel) &&
           normalizeVietnameseText(s.value).includes(targetVal)
       );
-      if (directMatch) return true;
-      return specText.includes(targetVal);
-    }
-    return specText.includes(normalizeVietnameseText(cleaned));
-  });
+      return directMatch || specText.includes(targetVal);
+    });
+    if (!matchesGroup) return false;
+  }
+
+  return ungrouped.every((val) => specText.includes(val));
 }
 
 function buildSpecFacets(
@@ -959,9 +975,20 @@ export async function handlePublicProducts(req: ApiRequest, res: ApiResponse): P
   const qRaw = (qs.get('q') || '').trim();
   const qNorm = qRaw ? normalizeVietnameseText(qRaw) : '';
   const categoryParam = (qs.get('category') || '').trim();
-  const subCategoryParam = (qs.get('subCategory') || '').trim();
-  const brandParam = (qs.get('brand') || '').trim();
-  const powerSourceParam = (qs.get('powerSource') || '').trim();
+  const subCategoryRaw = (qs.get('subCategory') || '').trim();
+  const subCategoryTokens = subCategoryRaw
+    ? subCategoryRaw.split('|').map((s) => s.trim()).filter(Boolean)
+    : [];
+  const brandRaw = (qs.get('brand') || '').trim();
+  const brandTokens =
+    brandRaw && brandRaw !== 'all'
+      ? brandRaw.split(/[|,]/).map((s) => s.trim()).filter((s) => s && s !== 'all')
+      : [];
+  const powerSourceRaw = (qs.get('powerSource') || '').trim();
+  const powerSourceTokens =
+    powerSourceRaw && powerSourceRaw !== 'all'
+      ? powerSourceRaw.split(/[|,]/).map((s) => s.trim()).filter((s) => s && s !== 'all')
+      : [];
   const zoneParam = (qs.get('zone') || '').trim();
   const specRaw = (qs.get('spec') || qs.get('specs') || '').trim();
   const specFilters = specRaw
@@ -971,8 +998,10 @@ export async function handlePublicProducts(req: ApiRequest, res: ApiResponse): P
         .filter(Boolean)
     : [];
   const dealParam = qs.get('deal');
+  const onSaleParam = qs.get('onSale');
   const comboParam = qs.get('combo');
   const inStockParam = qs.get('inStock');
+  const minRatingParam = Number(qs.get('minRating') || '0');
   const minPriceParam = Number(qs.get('minPrice') || '0');
   const maxPriceParam = Number(qs.get('maxPrice') || '0');
   const sortParam = (qs.get('sort') || 'featured').trim();
@@ -1009,22 +1038,25 @@ export async function handlePublicProducts(req: ApiRequest, res: ApiResponse): P
         return false;
       }
     }
-    if (subCategoryParam) {
-      const subSlug = toSlug(subCategoryParam);
+    if (subCategoryTokens.length > 0) {
       const subs = [p.subCategory, ...(p.subCategories ?? [])].filter(Boolean);
-      const matchesSub =
-        subs.some((s) => toSlug(s) === subSlug) ||
-        matchesProductCategoryTree(p, subCategoryParam, categoriesById, categoriesBySlug);
-      if (!matchesSub) return false;
+      const matchesAnySub = subCategoryTokens.some((token) => {
+        const subSlug = toSlug(token);
+        return (
+          subs.some((s) => toSlug(s) === subSlug) ||
+          matchesProductCategoryTree(p, token, categoriesById, categoriesBySlug)
+        );
+      });
+      if (!matchesAnySub) return false;
     }
-    if (brandParam && brandParam !== 'all') {
-      const brandSlug = toSlug(brandParam);
-      if (!matchesProductBrandSlug(p, brandSlug)) return false;
+    if (brandTokens.length > 0) {
+      const matchesAnyBrand = brandTokens.some((b) => matchesProductBrandSlug(p, toSlug(b)));
+      if (!matchesAnyBrand) return false;
     }
-    if (powerSourceParam && powerSourceParam !== 'all' && p.powerSource !== powerSourceParam) {
+    if (powerSourceTokens.length > 0 && !powerSourceTokens.includes(p.powerSource)) {
       return false;
     }
-    if (dealParam === 'true' || dealParam === '1') {
+    if (dealParam === 'true' || dealParam === '1' || onSaleParam === 'true' || onSaleParam === '1') {
       const eff = getEffectiveSalePrice(p);
       const orig = p.originalPrice ?? p.price;
       const staticDeal = STORE_PRODUCT_BY_ID.get(p.id)?.isDailyDeal;
@@ -1039,6 +1071,9 @@ export async function handlePublicProducts(req: ApiRequest, res: ApiResponse): P
     }
     if (inStockParam === 'true' || inStockParam === '1') {
       if (p.stockQuantity <= 0) return false;
+    }
+    if (!Number.isNaN(minRatingParam) && minRatingParam > 0 && (p.rating ?? 0) < minRatingParam) {
+      return false;
     }
     const effectivePrice = getEffectiveSalePrice(p);
     if (!Number.isNaN(minPriceParam) && minPriceParam > 0 && effectivePrice < minPriceParam) {

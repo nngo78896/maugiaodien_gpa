@@ -18,24 +18,33 @@ import {
   Copy,
   Flame,
   Percent,
+  SlidersHorizontal,
   Sparkles,
   Tag,
   TicketPercent,
 } from 'lucide-react';
 import { PUBLIC_IMAGES } from '../../data/imageAssets';
 import { useLiveCatalog } from '../../data/liveCatalog';
+import { CATALOG_MAX_PRICE } from '../../hooks/useStoreState';
 import { fetchPublicPromotions } from '../../services/apiClient';
 import {
   PublicDiscountedProduct,
   PublicPromotionsPayload,
 } from '../../types/promotions';
-import { Product, ProductVariant, VisualKind } from '../../types/store';
+import { FilterState, Product, ProductVariant, VisualKind } from '../../types/store';
 import {
   findMergedCategoryBySegment,
   hasCategoryMembership,
 } from '../../utils/categoryHierarchy';
 import { formatVND } from '../../utils/formatters';
+import {
+  computeProductFacets,
+  countActiveFilterCriteria,
+  getActiveBrandsList,
+  matchesMultiCriteriaFilters,
+} from '../../utils/productFiltering';
 import { ProductCard } from '../catalog/ProductCard';
+import { ProductFilterDrawer } from '../catalog/ProductFilterDrawer';
 
 interface PromotionsPageProps {
   compareIds: string[];
@@ -51,6 +60,28 @@ interface PromotionsPageProps {
 }
 
 const PROMO_ITEMS_PER_PAGE = 7;
+
+function createPromoInitialDrawerFilters(): FilterState {
+  return {
+    searchQuery: '',
+    categoryId: 'all',
+    subCategory: '',
+    brand: 'all',
+    powerSource: 'all',
+    priceRange: 'all',
+    minPrice: 0,
+    maxPrice: CATALOG_MAX_PRICE,
+    specFilter: '',
+    selectedBrands: [],
+    selectedSubCategories: [],
+    selectedPowerSources: [],
+    selectedSpecs: [],
+    inStockOnly: false,
+    onSaleOnly: false,
+    minRating: undefined,
+    sortBy: 'featured',
+  };
+}
 
 function buildPromoPaginationSequence(
   currentPage: number,
@@ -247,7 +278,10 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showAllCoupons, setShowAllCoupons] = useState(false);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
-  const [selectedBrand, setSelectedBrand] = useState<string>('all');
+  const [promoDrawerFilters, setPromoDrawerFilters] = useState<FilterState>(() =>
+    createPromoInitialDrawerFilters()
+  );
+  const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
   const [sortBy, setSortBy] = useState<'discount-desc' | 'savings-desc' | 'price-asc' | 'popular'>(
     'discount-desc'
   );
@@ -317,6 +351,14 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
     );
   }, [promoProducts]);
 
+  const promoFacets = useMemo(() => computeProductFacets(promoProducts), [promoProducts]);
+
+  const activeDrawerBrands = getActiveBrandsList(promoDrawerFilters);
+  const singleSelectedBrand = activeDrawerBrands.length === 1 ? activeDrawerBrands[0] : 'all';
+  const activePromoDrawerCount = countActiveFilterCriteria(promoDrawerFilters, {
+    maxPriceLimit: CATALOG_MAX_PRICE,
+  });
+
   const filteredProducts = useMemo(() => {
     const list = promoProducts.filter((p) => {
       if (
@@ -325,10 +367,7 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
       ) {
         return false;
       }
-      if (selectedBrand !== 'all' && p.brand !== selectedBrand) {
-        return false;
-      }
-      return true;
+      return matchesMultiCriteriaFilters(p, promoDrawerFilters, liveCategories);
     });
 
     const getDiscountPct = (p: Product) => {
@@ -357,11 +396,11 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
       }
       return b.reviewCount - a.reviewCount || b.rating - a.rating;
     });
-  }, [promoProducts, selectedCategoryId, selectedBrand, sortBy]);
+  }, [liveCategories, promoDrawerFilters, promoProducts, selectedCategoryId, sortBy]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCategoryId, selectedBrand, sortBy]);
+  }, [promoDrawerFilters, selectedCategoryId, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PROMO_ITEMS_PER_PAGE));
   const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
@@ -407,7 +446,13 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
 
   const scrollToProductsSection = (categoryId?: string, brand?: string) => {
     if (categoryId) setSelectedCategoryId(categoryId);
-    if (brand) setSelectedBrand(brand);
+    if (brand) {
+      setPromoDrawerFilters((prev) => ({
+        ...prev,
+        brand,
+        selectedBrands: brand === 'all' ? [] : [brand],
+      }));
+    }
     const el = document.getElementById('promo-products-grid');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -897,8 +942,15 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
               </label>
               <select
                 id="promo-brand-select"
-                value={selectedBrand}
-                onChange={(e) => setSelectedBrand(e.target.value)}
+                value={singleSelectedBrand}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setPromoDrawerFilters((prev) => ({
+                    ...prev,
+                    brand: val,
+                    selectedBrands: val === 'all' ? [] : [val],
+                  }));
+                }}
                 className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
               >
                 <option value="all">Tất cả thương hiệu ({availableBrands.length})</option>
@@ -909,28 +961,52 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
                 ))}
               </select>
 
-              <label className="sr-only" htmlFor="promo-sort-select">
-                Sắp xếp sản phẩm ưu đãi
-              </label>
-              <select
-                id="promo-sort-select"
-                value={sortBy}
-                onChange={(e) =>
-                  setSortBy(
-                    e.target.value as
-                      | 'discount-desc'
-                      | 'savings-desc'
-                      | 'price-asc'
-                      | 'popular'
-                  )
-                }
-                className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
-              >
-                <option value="discount-desc">Giảm % sâu nhất</option>
-                <option value="savings-desc">Tiết kiệm nhiều tiền nhất</option>
-                <option value="price-asc">Giá ưu đãi thấp đến cao</option>
-                <option value="popular">Được quan tâm nhiều</option>
-              </select>
+              {/* Cụm Sắp xếp + Bộ lọc (cạnh bên nút Sắp xếp theo kiểu Sydney Tools) */}
+              <div className="flex items-center gap-2">
+                <label className="sr-only" htmlFor="promo-sort-select">
+                  Sắp xếp sản phẩm ưu đãi
+                </label>
+                <select
+                  id="promo-sort-select"
+                  value={sortBy}
+                  onChange={(e) =>
+                    setSortBy(
+                      e.target.value as
+                        | 'discount-desc'
+                        | 'savings-desc'
+                        | 'price-asc'
+                        | 'popular'
+                    )
+                  }
+                  className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
+                >
+                  <option value="discount-desc">Giảm % sâu nhất</option>
+                  <option value="savings-desc">Tiết kiệm nhiều tiền nhất</option>
+                  <option value="price-asc">Giá ưu đãi thấp đến cao</option>
+                  <option value="popular">Được quan tâm nhiều</option>
+                </select>
+
+                <button
+                  id="promo-filter-drawer-trigger"
+                  type="button"
+                  onClick={() => setFilterDrawerOpen(true)}
+                  aria-expanded={filterDrawerOpen}
+                  aria-controls="gpa-filter-drawer"
+                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-xs font-bold transition-colors cursor-pointer ${
+                    activePromoDrawerCount > 0
+                      ? 'border-[#DC2626] bg-[#DC2626] text-white hover:bg-[#B91C1C]'
+                      : 'border-[#0A0A0A] bg-[#0A0A0A] text-white hover:bg-[#27272A]'
+                  }`}
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Bộ lọc</span>
+                  {activePromoDrawerCount > 0 && (
+                    <span className="font-mono text-[11px] font-extrabold tabular-nums">
+                      ({activePromoDrawerCount})
+                    </span>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1050,7 +1126,7 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
               type="button"
               onClick={() => {
                 setSelectedCategoryId('all');
-                setSelectedBrand('all');
+                setPromoDrawerFilters(createPromoInitialDrawerFilters());
               }}
               className="mt-3 rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-bold text-white hover:bg-[#B91C1C] cursor-pointer"
             >
@@ -1059,6 +1135,20 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
           </div>
         )}
       </section>
+
+      <ProductFilterDrawer
+        isOpen={filterDrawerOpen}
+        onClose={() => setFilterDrawerOpen(false)}
+        filters={promoDrawerFilters}
+        facets={promoFacets}
+        totalResults={filteredProducts.length}
+        maxPriceLimit={CATALOG_MAX_PRICE}
+        onChangeFilter={setPromoDrawerFilters}
+        onResetFilters={() => {
+          setSelectedCategoryId('all');
+          setPromoDrawerFilters(createPromoInitialDrawerFilters());
+        }}
+      />
     </div>
   );
 };

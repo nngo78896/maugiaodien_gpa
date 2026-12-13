@@ -23,12 +23,9 @@ import {
   Product,
   ProductVariant,
 } from '../types/store';
-import {
-  hasBrandMembership,
-  hasCategoryMembership,
-  matchesCategorySubFilter,
-} from '../utils/categoryHierarchy';
-import { generateOrderCode, normalizeVietnameseText } from '../utils/formatters';
+import { hasCategoryMembership } from '../utils/categoryHierarchy';
+import { generateOrderCode } from '../utils/formatters';
+import { matchesMultiCriteriaFilters } from '../utils/productFiltering';
 
 /**
  * [FE-33-S01] Purpose: Provides the cart storage key configuration or data used by this module.
@@ -96,6 +93,13 @@ const DEFAULT_FILTERS: FilterState = {
   minPrice: 0,
   maxPrice: CATALOG_MAX_PRICE,
   specFilter: '',
+  selectedBrands: [],
+  selectedSubCategories: [],
+  selectedPowerSources: [],
+  selectedSpecs: [],
+  inStockOnly: false,
+  onSaleOnly: false,
+  minRating: undefined,
   sortBy: 'featured',
 };
 
@@ -424,10 +428,8 @@ export function useStoreState() {
     ).sort();
   }, [liveProducts]);
 
-  /** Danh sách sản phẩm sau khi áp dụng bộ lọc tìm kiếm (hỗ trợ tiếng Việt không dấu) */
+  /** Danh sách sản phẩm sau khi áp dụng bộ lọc tìm kiếm (hỗ trợ tiếng Việt không dấu & đa tiêu chí) */
   const filteredProducts = useMemo(() => {
-    const queryNorm = normalizeVietnameseText(filters.searchQuery);
-
     const matched = liveProducts.filter((product) => {
       if (
         filters.categoryId !== 'all' &&
@@ -436,67 +438,7 @@ export function useStoreState() {
       ) {
         return false;
       }
-      if (
-        filters.subCategory &&
-        !matchesCategorySubFilter(product, filters.subCategory, liveCategories)
-      ) {
-        return false;
-      }
-      if (filters.brand !== 'all' && !hasBrandMembership(product, filters.brand)) {
-        return false;
-      }
-      if (filters.powerSource !== 'all' && product.powerSource !== filters.powerSource) {
-        return false;
-      }
-      if (filters.priceRange === 'custom') {
-        if (product.price < filters.minPrice || product.price > filters.maxPrice) {
-          return false;
-        }
-      } else if (filters.priceRange !== 'all') {
-        if (filters.priceRange === 'under-1m' && product.price >= 1000000) return false;
-        if (
-          filters.priceRange === '1m-3m' &&
-          (product.price < 1000000 || product.price > 3000000)
-        ) {
-          return false;
-        }
-        if (
-          filters.priceRange === '3m-6m' &&
-          (product.price <= 3000000 || product.price > 6000000)
-        ) {
-          return false;
-        }
-        if (filters.priceRange === 'over-6m' && product.price <= 6000000) return false;
-      }
-      if (filters.specFilter && filters.specFilter.trim()) {
-        const rawSpec = filters.specFilter.trim();
-        const colonIdx = rawSpec.indexOf(':');
-        const targetLabel = colonIdx > 0 ? normalizeVietnameseText(rawSpec.slice(0, colonIdx)) : '';
-        const targetVal = normalizeVietnameseText(colonIdx > 0 ? rawSpec.slice(colonIdx + 1) : rawSpec);
-        const matchesSpec =
-          (targetLabel
-            ? product.specs.some(
-                (s) =>
-                  normalizeVietnameseText(s.label).includes(targetLabel) &&
-                  normalizeVietnameseText(s.value).includes(targetVal)
-              )
-            : false) ||
-          normalizeVietnameseText(
-            `${product.specs.map((s) => `${s.label} ${s.value}`).join(' ')} ${product.name}`
-          ).includes(targetVal);
-        if (!matchesSpec) return false;
-      }
-      if (queryNorm) {
-        const extraSubs = (product.subCategories ?? []).join(' ');
-        const extraBrands = (product.brands ?? []).join(' ');
-        const searchable = normalizeVietnameseText(
-          `${product.name} ${product.brand} ${extraBrands} ${product.sku} ${product.subCategory} ${extraSubs} ${product.shortSummary} ${product.recommendedFor}`
-        );
-        if (!searchable.includes(queryNorm)) {
-          return false;
-        }
-      }
-      return true;
+      return matchesMultiCriteriaFilters(product, filters, liveCategories);
     });
 
     const sorted = [...matched];

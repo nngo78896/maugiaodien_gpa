@@ -331,6 +331,8 @@ export async function fetchPublicProductsPage(params: {
   deal?: boolean;
   combo?: boolean;
   inStock?: boolean;
+  onSale?: boolean;
+  minRating?: number;
   minPrice?: number;
   maxPrice?: number;
   sort?: string;
@@ -349,6 +351,8 @@ export async function fetchPublicProductsPage(params: {
   if (params.deal) search.set('deal', 'true');
   if (params.combo) search.set('combo', 'true');
   if (params.inStock) search.set('inStock', 'true');
+  if (params.onSale) search.set('onSale', 'true');
+  if (params.minRating && params.minRating > 0) search.set('minRating', String(params.minRating));
   if (params.minPrice && params.minPrice > 0) search.set('minPrice', String(params.minPrice));
   if (params.maxPrice && params.maxPrice > 0) search.set('maxPrice', String(params.maxPrice));
   if (params.sort) search.set('sort', params.sort);

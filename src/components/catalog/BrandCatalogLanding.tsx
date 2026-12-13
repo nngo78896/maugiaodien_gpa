@@ -11,6 +11,7 @@ import {
   LayoutGrid,
   Package,
   PackageSearch,
+  SlidersHorizontal,
   Sparkles,
 } from 'lucide-react';
 import { FEATURED_8_BRANDS } from '../../data/categories';
@@ -20,18 +21,27 @@ import {
   PublicProductsPageResponse,
   useLiveCatalog,
 } from '../../data/liveCatalog';
-import { Product } from '../../types/store';
+import { CATALOG_MAX_PRICE, getPriceBoundsForRange } from '../../hooks/useStoreState';
+import { FilterState, Product } from '../../types/store';
 import {
   buildCategoryDirectoryItems,
-  doesProductMatchSubLabel,
   findMergedCategoryBySegment,
   hasBrandMembership,
 } from '../../utils/categoryHierarchy';
 import { normalizeVietnameseText } from '../../utils/formatters';
+import {
+  computeProductFacets,
+  countActiveFilterCriteria,
+  getActivePowerSourcesList,
+  getActiveSpecsList,
+  getActiveSubCategoriesList,
+  matchesMultiCriteriaFilters,
+} from '../../utils/productFiltering';
 import { getBrandUrl, toSeoSlug } from '../../utils/seoUrls';
 import { BrandLogoMark, getBrandMeta } from '../common/BrandThumb';
 import { ProductImage } from '../common/ProductImage';
 import { ProductCard } from './ProductCard';
+import { ProductFilterDrawer } from './ProductFilterDrawer';
 
 interface BrandCatalogLandingProps {
   brand?: string;
@@ -93,6 +103,28 @@ function isSafeImageUrl(url?: string): url is string {
   return /^(\/(?!\/)|https?:\/\/)/i.test(trimmed);
 }
 
+function createBrandInitialFilters(brand?: string): FilterState {
+  return {
+    searchQuery: '',
+    categoryId: 'all',
+    subCategory: '',
+    brand: brand || 'all',
+    powerSource: 'all',
+    priceRange: 'all',
+    minPrice: 0,
+    maxPrice: CATALOG_MAX_PRICE,
+    specFilter: '',
+    selectedBrands: brand ? [brand] : [],
+    selectedSubCategories: [],
+    selectedPowerSources: [],
+    selectedSpecs: [],
+    inStockOnly: false,
+    onSaleOnly: false,
+    minRating: undefined,
+    sortBy: 'featured',
+  };
+}
+
 export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
   brand,
   selectedCategory,
@@ -115,29 +147,23 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
     loaded: liveCatalogLoaded,
   } = useLiveCatalog();
 
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>(
-    'featured'
+  const [brandFilters, setBrandFilters] = useState<FilterState>(() =>
+    createBrandInitialFilters(brand)
   );
-  const [filterCategory, setFilterCategory] = useState('all');
-  const [priceRange, setPriceRange] = useState<'all' | 'under-1m' | '1m-3m' | '3m-6m' | 'over-6m'>(
-    'all'
-  );
-  const [specFilter, setSpecFilter] = useState('');
+  const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
   const [page, setPage] = useState(1);
   const [serverBrandPage, setServerBrandPage] = useState<PublicProductsPageResponse | null>(null);
 
   useEffect(() => {
     setPage(1);
-    setSortBy('featured');
-    setFilterCategory('all');
-    setPriceRange('all');
-    setSpecFilter('');
+    setBrandFilters(createBrandInitialFilters(brand));
+    setFilterDrawerOpen(false);
     setServerBrandPage(null);
   }, [brand, selectedCategory]);
 
   useEffect(() => {
     setPage(1);
-  }, [filterCategory, priceRange, specFilter, sortBy]);
+  }, [brandFilters]);
 
   const liveBrandBySlug = useMemo(() => {
     const map = new Map<string, (typeof liveBrands)[number]>();
@@ -268,48 +294,34 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
       .slice(0, 4);
   }, [brandProducts]);
 
+  const brandFacets = useMemo(
+    () =>
+      computeProductFacets(
+        brandProducts,
+        serverBrandPage?.facets.specs?.length ? serverBrandPage.facets.specs : brandSpecGroups
+      ),
+    [brandProducts, brandSpecGroups, serverBrandPage?.facets.specs]
+  );
+
   const sortedBrandProducts = useMemo(() => {
-    const rawSpec = specFilter.trim();
-    const specColon = rawSpec.indexOf(':');
-    const specLabelNorm =
-      specColon > 0 ? normalizeVietnameseText(rawSpec.slice(0, specColon)) : '';
-    const specValueNorm = rawSpec
-      ? normalizeVietnameseText(specColon > 0 ? rawSpec.slice(specColon + 1) : rawSpec)
-      : '';
+    const brandMatchFilters: FilterState = {
+      ...brandFilters,
+      brand: 'all',
+      selectedBrands: [],
+    };
+    const filtered = brandProducts.filter((p) =>
+      matchesMultiCriteriaFilters(p, brandMatchFilters, liveCategories)
+    );
 
-    const filtered = brandProducts.filter((p) => {
-      if (filterCategory !== 'all' && !doesProductMatchSubLabel(p, filterCategory, liveCategories)) {
-        return false;
-      }
-      if (priceRange === 'under-1m' && p.price >= 1000000) return false;
-      if (priceRange === '1m-3m' && (p.price < 1000000 || p.price > 3000000)) return false;
-      if (priceRange === '3m-6m' && (p.price <= 3000000 || p.price > 6000000)) return false;
-      if (priceRange === 'over-6m' && p.price <= 6000000) return false;
-      if (specValueNorm) {
-        const directSpec =
-          specLabelNorm &&
-          p.specs.some(
-            (s) =>
-              normalizeVietnameseText(s.label).includes(specLabelNorm) &&
-              normalizeVietnameseText(s.value).includes(specValueNorm)
-          );
-        const anySpec = normalizeVietnameseText(
-          `${p.specs.map((s) => `${s.label} ${s.value}`).join(' ')} ${p.name}`
-        ).includes(specValueNorm);
-        if (!directSpec && !anySpec) return false;
-      }
-      return true;
-    });
-
-    if (sortBy === 'price-asc') {
+    if (brandFilters.sortBy === 'price-asc') {
       filtered.sort((a, b) => a.price - b.price);
-    } else if (sortBy === 'price-desc') {
+    } else if (brandFilters.sortBy === 'price-desc') {
       filtered.sort((a, b) => b.price - a.price);
-    } else if (sortBy === 'rating') {
+    } else if (brandFilters.sortBy === 'rating') {
       filtered.sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
     }
     return filtered;
-  }, [brandProducts, filterCategory, liveCategories, priceRange, sortBy, specFilter]);
+  }, [brandFilters, brandProducts, liveCategories]);
 
   useEffect(() => {
     if (!brand || selectedCategory) {
@@ -318,23 +330,34 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
     }
     let cancelled = false;
     const priceBounds =
-      priceRange === 'under-1m'
-        ? { minPrice: 0, maxPrice: 999999 }
-        : priceRange === '1m-3m'
-          ? { minPrice: 1000000, maxPrice: 3000000 }
-          : priceRange === '3m-6m'
-            ? { minPrice: 3000001, maxPrice: 6000000 }
-            : priceRange === 'over-6m'
-              ? { minPrice: 6000001, maxPrice: undefined }
-              : { minPrice: undefined, maxPrice: undefined };
+      brandFilters.priceRange === 'custom'
+        ? { minPrice: brandFilters.minPrice, maxPrice: brandFilters.maxPrice }
+        : brandFilters.priceRange === 'under-1m'
+          ? { minPrice: 0, maxPrice: 999999 }
+          : brandFilters.priceRange === '1m-3m'
+            ? { minPrice: 1000000, maxPrice: 3000000 }
+            : brandFilters.priceRange === '3m-6m'
+              ? { minPrice: 3000001, maxPrice: 6000000 }
+              : brandFilters.priceRange === 'over-6m'
+                ? { minPrice: 6000001, maxPrice: undefined }
+                : { minPrice: undefined, maxPrice: undefined };
+
+    const activeSubs = getActiveSubCategoriesList(brandFilters, false);
+    const activePowerSources = getActivePowerSourcesList(brandFilters);
+    const activeSpecs = getActiveSpecsList(brandFilters);
 
     void fetchPublicProductsPage({
       brand,
-      subCategory: filterCategory !== 'all' ? filterCategory : undefined,
-      spec: specFilter || undefined,
+      subCategory: activeSubs.length > 0 ? activeSubs.join('|') : undefined,
+      powerSource: activePowerSources.length > 0 ? activePowerSources.join('|') : undefined,
+      spec: activeSpecs.length > 0 ? activeSpecs.join('|') : undefined,
+      inStock: brandFilters.inStockOnly ? true : undefined,
+      onSale: brandFilters.onSaleOnly ? true : undefined,
+      minRating:
+        brandFilters.minRating && brandFilters.minRating > 0 ? brandFilters.minRating : undefined,
       minPrice: priceBounds.minPrice,
       maxPrice: priceBounds.maxPrice,
-      sort: sortBy,
+      sort: brandFilters.sortBy,
       page,
       limit: BRAND_PRODUCTS_PER_PAGE,
     }).then((res) => {
@@ -344,7 +367,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [brand, filterCategory, liveCatalogLoaded, page, priceRange, selectedCategory, sortBy, specFilter]);
+  }, [brand, brandFilters, liveCatalogLoaded, page, selectedCategory]);
 
   const effectiveTotalBrandProducts = serverBrandPage
     ? serverBrandPage.pagination.total
@@ -738,98 +761,150 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                 </h2>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                {brandCategories.length > 1 && (
-                  <select
-                    aria-label={`Lọc danh mục của ${brand}`}
-                    value={filterCategory}
-                    onChange={(e) => setFilterCategory(e.target.value)}
-                    className="rounded-lg border border-[#D4D4D8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
-                  >
-                    <option value="all">Tất cả danh mục</option>
-                    {brandCategories.map((c) => (
-                      <option key={c.subCategory} value={c.subCategory}>
-                        {c.subCategory} ({c.productCount})
-                      </option>
-                    ))}
-                  </select>
-                )}
+              {(() => {
+                const activeBrandFilterCount = countActiveFilterCriteria(brandFilters, {
+                  ignoreSingleBrand: true,
+                  maxPriceLimit: CATALOG_MAX_PRICE,
+                });
+                const selectedBrandSubs = getActiveSubCategoriesList(brandFilters, false);
+                const selectedBrandSpecs = getActiveSpecsList(brandFilters);
+                const singleSubSelectValue =
+                  selectedBrandSubs.length === 1 ? selectedBrandSubs[0] : 'all';
+                const singleSpecSelectValue =
+                  selectedBrandSpecs.length === 1 ? selectedBrandSpecs[0] : '';
 
-                <select
-                  aria-label="Lọc khoảng giá"
-                  value={priceRange}
-                  onChange={(e) =>
-                    setPriceRange(
-                      e.target.value as 'all' | 'under-1m' | '1m-3m' | '3m-6m' | 'over-6m'
-                    )
-                  }
-                  className="rounded-lg border border-[#D4D4D8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
-                >
-                  <option value="all">Tất cả mức giá</option>
-                  <option value="under-1m">Dưới 1 triệu</option>
-                  <option value="1m-3m">1 – 3 triệu</option>
-                  <option value="3m-6m">3 – 6 triệu</option>
-                  <option value="over-6m">Trên 6 triệu</option>
-                </select>
+                return (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {brandCategories.length > 1 && (
+                      <select
+                        aria-label={`Lọc danh mục của ${brand}`}
+                        value={singleSubSelectValue}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setBrandFilters((prev) => ({
+                            ...prev,
+                            subCategory: val === 'all' ? '' : val,
+                            selectedSubCategories: val === 'all' ? [] : [val],
+                          }));
+                        }}
+                        className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
+                      >
+                        <option value="all">Tất cả danh mục</option>
+                        {brandCategories.map((c) => (
+                          <option key={c.subCategory} value={c.subCategory}>
+                            {c.subCategory} ({c.productCount})
+                          </option>
+                        ))}
+                      </select>
+                    )}
 
-                {(serverBrandPage?.facets.specs?.length || brandSpecGroups.length) > 0 && (
-                  <select
-                    aria-label="Lọc thông số kỹ thuật"
-                    value={specFilter}
-                    onChange={(e) => setSpecFilter(e.target.value)}
-                    className="max-w-[210px] rounded-lg border border-[#D4D4D8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
-                  >
-                    <option value="">Thông số kỹ thuật: Tất cả</option>
-                    {(serverBrandPage?.facets.specs?.length
-                      ? serverBrandPage.facets.specs
-                      : brandSpecGroups
-                    ).map((group) => (
-                      <optgroup key={group.label} label={group.label}>
-                        {group.values.map((item) => {
-                          const token = `${group.label}:${item.value}`;
-                          return (
-                            <option key={token} value={token}>
-                              {group.label}: {item.value} ({item.count})
-                            </option>
-                          );
-                        })}
-                      </optgroup>
-                    ))}
-                  </select>
-                )}
+                    <select
+                      aria-label="Lọc khoảng giá"
+                      value={brandFilters.priceRange === 'custom' ? 'all' : brandFilters.priceRange}
+                      onChange={(e) => {
+                        const val = e.target.value as FilterState['priceRange'];
+                        const bounds = getPriceBoundsForRange(val);
+                        setBrandFilters((prev) => ({
+                          ...prev,
+                          priceRange: val,
+                          minPrice: bounds.minPrice,
+                          maxPrice: bounds.maxPrice,
+                        }));
+                      }}
+                      className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
+                    >
+                      <option value="all">Tất cả mức giá</option>
+                      <option value="under-1m">Dưới 1 triệu</option>
+                      <option value="1m-3m">1 – 3 triệu</option>
+                      <option value="3m-6m">3 – 6 triệu</option>
+                      <option value="over-6m">Trên 6 triệu</option>
+                    </select>
 
-                <select
-                  id="brand-sort"
-                  aria-label="Sắp xếp sản phẩm"
-                  value={sortBy}
-                  onChange={(e) => {
-                    setSortBy(
-                      e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'rating'
-                    );
-                  }}
-                  className="rounded-lg border border-[#D4D4D8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
-                >
-                  <option value="featured">Sắp xếp: Nổi bật</option>
-                  <option value="price-asc">Giá thấp đến cao</option>
-                  <option value="price-desc">Giá cao đến thấp</option>
-                  <option value="rating">Đánh giá cao nhất</option>
-                </select>
+                    {(serverBrandPage?.facets.specs?.length || brandSpecGroups.length) > 0 && (
+                      <select
+                        aria-label="Lọc thông số kỹ thuật"
+                        value={singleSpecSelectValue}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setBrandFilters((prev) => ({
+                            ...prev,
+                            specFilter: val,
+                            selectedSpecs: val ? [val] : [],
+                          }));
+                        }}
+                        className="h-9 max-w-[210px] rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
+                      >
+                        <option value="">Thông số kỹ thuật: Tất cả</option>
+                        {(serverBrandPage?.facets.specs?.length
+                          ? serverBrandPage.facets.specs
+                          : brandSpecGroups
+                        ).map((group) => (
+                          <optgroup key={group.label} label={group.label}>
+                            {group.values.map((item) => {
+                              const token = `${group.label}:${item.value}`;
+                              return (
+                                <option key={token} value={token}>
+                                  {group.label}: {item.value} ({item.count})
+                                </option>
+                              );
+                            })}
+                          </optgroup>
+                        ))}
+                      </select>
+                    )}
 
-                {(filterCategory !== 'all' || priceRange !== 'all' || specFilter !== '') && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFilterCategory('all');
-                      setPriceRange('all');
-                      setSpecFilter('');
-                      setSortBy('featured');
-                    }}
-                    className="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
-                  >
-                    Xóa lọc
-                  </button>
-                )}
-              </div>
+                    {/* Cụm Sắp xếp + Bộ lọc (cạnh bên nút Sắp xếp theo kiểu Sydney Tools) */}
+                    <div className="flex items-center gap-2">
+                      <select
+                        id="brand-sort"
+                        aria-label="Sắp xếp sản phẩm"
+                        value={brandFilters.sortBy}
+                        onChange={(e) => {
+                          const nextSort = e.target.value as FilterState['sortBy'];
+                          setBrandFilters((prev) => ({ ...prev, sortBy: nextSort }));
+                        }}
+                        className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
+                      >
+                        <option value="featured">Sắp xếp: Nổi bật</option>
+                        <option value="price-asc">Giá thấp đến cao</option>
+                        <option value="price-desc">Giá cao đến thấp</option>
+                        <option value="rating">Đánh giá cao nhất</option>
+                      </select>
+
+                      <button
+                        id="brand-filter-drawer-trigger"
+                        type="button"
+                        onClick={() => setFilterDrawerOpen(true)}
+                        aria-expanded={filterDrawerOpen}
+                        aria-controls="gpa-filter-drawer"
+                        className={`inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-xs font-bold transition-colors cursor-pointer ${
+                          activeBrandFilterCount > 0
+                            ? 'border-[#DC2626] bg-[#DC2626] text-white hover:bg-[#B91C1C]'
+                            : 'border-[#0A0A0A] bg-[#0A0A0A] text-white hover:bg-[#27272A]'
+                        }`}
+                      >
+                        <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>Bộ lọc</span>
+                        {activeBrandFilterCount > 0 && (
+                          <span className="font-mono text-[11px] font-extrabold tabular-nums">
+                            ({activeBrandFilterCount})
+                          </span>
+                        )}
+                      </button>
+                    </div>
+
+                    {activeBrandFilterCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setBrandFilters(createBrandInitialFilters(brand))}
+                        className="h-9 whitespace-nowrap rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
+                      >
+                        Xóa lọc
+                      </button>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
             {pagedBrandProducts.length === 0 ? (
@@ -895,6 +970,18 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
           </div>
         )}
       </div>
+
+      <ProductFilterDrawer
+        isOpen={filterDrawerOpen}
+        onClose={() => setFilterDrawerOpen(false)}
+        filters={brandFilters}
+        facets={brandFacets}
+        totalResults={effectiveTotalBrandProducts}
+        maxPriceLimit={CATALOG_MAX_PRICE}
+        lockBrandFilter={true}
+        onChangeFilter={setBrandFilters}
+        onResetFilters={() => setBrandFilters(createBrandInitialFilters(brand))}
+      />
     </section>
   );
 };

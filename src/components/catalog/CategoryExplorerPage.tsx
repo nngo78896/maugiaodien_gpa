@@ -41,8 +41,15 @@ import {
   hasBrandMembership,
   hasCategoryMembership,
   isWeldingCategory,
-  matchesCategorySubFilter,
 } from '../../utils/categoryHierarchy';
+import {
+  computeProductFacets,
+  getActiveBrandsList,
+  getActivePowerSourcesList,
+  getActiveSpecsList,
+  getActiveSubCategoriesList,
+  matchesMultiCriteriaFilters,
+} from '../../utils/productFiltering';
 
 /**
  * Chức năng: Số sản phẩm tối đa hiển thị trên mỗi trang ở trang danh mục (tối đa 6 sản phẩm/trang).
@@ -403,6 +410,12 @@ interface CategoryExplorerPageProps {
  * Vị trí: frontend/src/components/catalog/CategoryExplorerPage.tsx
  */
 function createInitialCategoryFilters(overrides?: Partial<FilterState>): FilterState {
+  const initialBrands =
+    overrides?.selectedBrands && overrides.selectedBrands.length > 0
+      ? overrides.selectedBrands
+      : overrides?.brand && overrides.brand !== 'all'
+        ? [overrides.brand]
+        : [];
   return {
     searchQuery: '',
     categoryId: 'all',
@@ -413,6 +426,13 @@ function createInitialCategoryFilters(overrides?: Partial<FilterState>): FilterS
     minPrice: 0,
     maxPrice: CATALOG_MAX_PRICE,
     specFilter: '',
+    selectedBrands: initialBrands,
+    selectedSubCategories: [],
+    selectedPowerSources: [],
+    selectedSpecs: [],
+    inStockOnly: false,
+    onSaleOnly: false,
+    minRating: undefined,
     sortBy: 'featured',
     ...overrides,
   };
@@ -594,73 +614,22 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
       .slice(0, 4);
   }, [categoryProducts]);
 
-  // Chức năng: Lọc sản phẩm theo danh mục con, thương hiệu, khoảng giá, thông số kỹ thuật, từ khóa và sắp xếp.
-  // Liên quan: `FilterToolbar`, `subCategoryOptions`, `localFilters`.
+  const computedFacets = useMemo(
+    () =>
+      computeProductFacets(
+        categoryProducts,
+        serverPageData?.facets.specs?.length ? serverPageData.facets.specs : localSpecGroups
+      ),
+    [categoryProducts, localSpecGroups, serverPageData?.facets.specs]
+  );
+
+  // Chức năng: Lọc sản phẩm theo danh mục con, thương hiệu, nguồn năng lượng, khoảng giá, thông số kỹ thuật, đánh giá, tình trạng và sắp xếp.
+  // Liên quan: `FilterToolbar`, `ProductFilterDrawer`, `subCategoryOptions`, `localFilters`.
   // Vị trí: frontend/src/components/catalog/CategoryExplorerPage.tsx
   const visibleProducts = useMemo(() => {
-    const queryNorm = normalizeVietnameseText(localFilters.searchQuery);
-    const rawSpec = (localFilters.specFilter ?? '').trim();
-    const specColon = rawSpec.indexOf(':');
-    const specLabelNorm =
-      specColon > 0 ? normalizeVietnameseText(rawSpec.slice(0, specColon)) : '';
-    const specValueNorm = rawSpec
-      ? normalizeVietnameseText(specColon > 0 ? rawSpec.slice(specColon + 1) : rawSpec)
-      : '';
-
     const matched = categoryProducts.filter((p) => {
-      if (
-        localFilters.subCategory &&
-        !matchesCategorySubFilter(p, localFilters.subCategory, liveCategories)
-      ) {
-        return false;
-      }
-      if (localFilters.brand !== 'all' && !hasBrandMembership(p, localFilters.brand)) return false;
       if (selectedQuickFilterOption && !selectedQuickFilterOption.matches(p)) return false;
-
-      if (localFilters.priceRange === 'custom') {
-        if (p.price < localFilters.minPrice || p.price > localFilters.maxPrice) return false;
-      } else if (localFilters.priceRange !== 'all') {
-        if (localFilters.priceRange === 'under-1m' && p.price >= 1000000) return false;
-        if (
-          localFilters.priceRange === '1m-3m' &&
-          (p.price < 1000000 || p.price > 3000000)
-        ) {
-          return false;
-        }
-        if (
-          localFilters.priceRange === '3m-6m' &&
-          (p.price <= 3000000 || p.price > 6000000)
-        ) {
-          return false;
-        }
-        if (localFilters.priceRange === 'over-6m' && p.price <= 6000000) return false;
-      }
-
-      if (specValueNorm) {
-        const directSpec =
-          specLabelNorm &&
-          p.specs.some(
-            (s) =>
-              normalizeVietnameseText(s.label).includes(specLabelNorm) &&
-              normalizeVietnameseText(s.value).includes(specValueNorm)
-          );
-        const anySpec = normalizeVietnameseText(
-          `${p.specs.map((s) => `${s.label} ${s.value}`).join(' ')} ${p.name}`
-        ).includes(specValueNorm);
-        if (!directSpec && !anySpec) return false;
-      }
-
-      if (queryNorm) {
-        const skuText = p.variants.map((v) => v.sku).join(' ');
-        const extraSubs = (p.subCategories ?? []).join(' ');
-        const extraBrands = (p.brands ?? []).join(' ');
-        const hay = normalizeVietnameseText(
-          `${p.name} ${p.brand} ${extraBrands} ${p.sku} ${skuText} ${p.subCategory} ${extraSubs} ${p.shortSummary} ${p.recommendedFor}`
-        );
-        if (!hay.includes(queryNorm)) return false;
-      }
-
-      return true;
+      return matchesMultiCriteriaFilters(p, localFilters, liveCategories);
     });
 
     const sorted = [...matched];
@@ -711,14 +680,23 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
           ? localFilters.categoryId
           : undefined;
 
+    const activeBrands = getActiveBrandsList(localFilters);
+    const activeSubs = getActiveSubCategoriesList(localFilters, false);
+    const activePowerSources = getActivePowerSourcesList(localFilters);
+    const activeSpecs = getActiveSpecsList(localFilters);
+
     void fetchPublicProductsPage({
       q: localFilters.searchQuery.trim() || undefined,
       category: categoryForQuery,
-      subCategory: localFilters.subCategory || undefined,
-      brand: localFilters.brand !== 'all' ? localFilters.brand : undefined,
-      spec: localFilters.specFilter?.trim() || undefined,
+      subCategory: activeSubs.length > 0 ? activeSubs.join('|') : undefined,
+      brand: activeBrands.length > 0 ? activeBrands.join('|') : undefined,
+      powerSource: activePowerSources.length > 0 ? activePowerSources.join('|') : undefined,
+      spec: activeSpecs.length > 0 ? activeSpecs.join('|') : undefined,
       deal: featuredCategory.id === 'deal-hoi-hom-nay',
       combo: featuredCategory.id === 'combo-gia-tot',
+      inStock: localFilters.inStockOnly ? true : undefined,
+      onSale: localFilters.onSaleOnly ? true : undefined,
+      minRating: localFilters.minRating && localFilters.minRating > 0 ? localFilters.minRating : undefined,
       minPrice: priceBounds.minPrice,
       maxPrice: priceBounds.maxPrice,
       sort: localFilters.sortBy,
@@ -739,15 +717,7 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
     featuredCategory.categoryId,
     featuredCategory.id,
     liveCatalogLoaded,
-    localFilters.brand,
-    localFilters.categoryId,
-    localFilters.maxPrice,
-    localFilters.minPrice,
-    localFilters.priceRange,
-    localFilters.searchQuery,
-    localFilters.sortBy,
-    localFilters.specFilter,
-    localFilters.subCategory,
+    localFilters,
   ]);
 
   // Chức năng: Ưu tiên dùng phân trang phía máy chủ (/api/public/products), dự phòng mượt bằng dữ liệu client.
@@ -848,6 +818,7 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
         ignoreSubCategoryFilter={Boolean(initialFilters?.subCategory)}
         availableSubCategories={categoryDirectoryItems.map((item) => item.subCategory)}
         availableSpecGroups={serverPageData?.facets.specs?.length ? serverPageData.facets.specs : localSpecGroups}
+        facets={computedFacets}
         selectedSubCategory={initialFilters?.subCategory}
         onSelectSubCategory={onSelectSubCategory}
         quickFilterSlot={
