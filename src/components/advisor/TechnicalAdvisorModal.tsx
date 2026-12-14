@@ -133,17 +133,17 @@ export const TechnicalAdvisorModal: React.FC<TechnicalAdvisorModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="advisor-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+        className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2E8F0] bg-white px-5 py-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <Compass className="h-5 w-5 text-[#DC2626]" aria-hidden="true" />
-            <h2 id="advisor-title" className="text-lg font-bold text-[#0F172A]">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white px-3.5 py-3 sm:px-6 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <Compass className="h-4 w-4 shrink-0 text-[#DC2626] sm:h-5 sm:w-5" aria-hidden="true" />
+            <h2 id="advisor-title" className="truncate text-sm font-bold text-[#0F172A] sm:text-lg">
               Tư vấn kỹ thuật chọn máy phù hợp
             </h2>
           </div>
@@ -151,24 +151,24 @@ export const TechnicalAdvisorModal: React.FC<TechnicalAdvisorModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại tư vấn"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#334155] hover:bg-[#F1F5F9] cursor-pointer"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#334155] hover:bg-[#F1F5F9] cursor-pointer sm:h-10 sm:w-10"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         </div>
 
-        <div className="space-y-5 p-5 sm:p-6">
-          <p className="text-sm leading-relaxed text-[#475569]">
+        <div className="space-y-4 p-3.5 sm:space-y-5 sm:p-6">
+          <p className="text-xs leading-relaxed text-[#475569] sm:text-sm">
             Mô tả công việc bạn cần làm (chất liệu tường/gỗ/sắt, tần suất sử dụng, ngân sách), hệ
             thống sẽ phân tích thông số an toàn và chọn ra thiết bị phù hợp nhất từ kho hàng.
           </p>
 
           {/* Bước 1: Chọn nhóm đối tượng người dùng */}
           <div className="space-y-2">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B] sm:text-xs">
               1. Đối tượng sử dụng chính
             </span>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3 sm:gap-2">
               {[
                 { id: 'beginner', label: 'Người mới / Lớn tuổi (Ưu tiên nhẹ, dễ dùng)' },
                 { id: 'diy', label: 'Gia đình tự sửa chữa (DIY)' },
@@ -178,7 +178,7 @@ export const TechnicalAdvisorModal: React.FC<TechnicalAdvisorModalProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => setUserLevel(opt.id as 'beginner' | 'diy' | 'pro')}
-                  className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-[40px] rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer sm:min-h-[44px] ${
                     userLevel === opt.id
                       ? 'border-[#DC2626] bg-[#FEF2F2] text-[#DC2626]'
                       : 'border-[#CBD5E1] bg-white text-[#334155] hover:bg-[#F8FAFC]'
@@ -192,7 +192,7 @@ export const TechnicalAdvisorModal: React.FC<TechnicalAdvisorModalProps> = ({
 
           {/* Bước 2: Nhập mô tả hoặc chọn ví dụ nhanh */}
           <div className="space-y-2">
-            <label htmlFor="advisor-input" className="block text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+            <label htmlFor="advisor-input" className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B] sm:text-xs">
               2. Mô tả nhu cầu công việc của bạn
             </label>
             <textarea
@@ -201,9 +201,9 @@ export const TechnicalAdvisorModal: React.FC<TechnicalAdvisorModalProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Ví dụ: Nhà tôi có tường gạch cũ, cần treo máy lạnh và khoan tắc kê, nên chọn khoan pin hay khoan điện?"
-              className="w-full rounded-xl border border-[#CBD5E1] p-3.5 text-sm text-[#0F172A] focus:border-[#DC2626] focus:outline-none"
+              className="w-full rounded-xl border border-[#CBD5E1] p-3 text-sm text-[#0F172A] focus:border-[#DC2626] focus:outline-none sm:p-3.5"
             />
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-1.5 pt-0.5 sm:gap-2 sm:pt-1">
               {PRESET_SCENARIOS.map((preset) => (
                 <button
                   key={preset}
@@ -212,7 +212,7 @@ export const TechnicalAdvisorModal: React.FC<TechnicalAdvisorModalProps> = ({
                     setQuery(preset);
                     handleAnalyze(preset);
                   }}
-                  className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-left text-xs text-[#334155] hover:border-[#DC2626] hover:text-[#DC2626] cursor-pointer"
+                  className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 text-left text-[11px] leading-snug text-[#334155] hover:border-[#DC2626] hover:text-[#DC2626] cursor-pointer sm:px-3 sm:text-xs"
                 >
                   {preset}
                 </button>
@@ -224,11 +224,11 @@ export const TechnicalAdvisorModal: React.FC<TechnicalAdvisorModalProps> = ({
             type="button"
             disabled={loading}
             onClick={() => handleAnalyze()}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-5 py-3 text-base font-semibold text-white hover:bg-[#B91C1C] disabled:opacity-60 transition-colors cursor-pointer"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#B91C1C] disabled:opacity-60 transition-colors cursor-pointer sm:min-h-[48px] sm:px-5 sm:py-3 sm:text-base"
           >
             {loading ? (
               <>
-                <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                <Loader2 className="h-4 w-4 animate-spin sm:h-5 sm:w-5" aria-hidden="true" />
                 <span>Đang phân tích thông số kỹ thuật...</span>
               </>
             ) : (

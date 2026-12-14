@@ -405,20 +405,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       <div
         className="mx-auto flex min-h-[calc(100vh-150px)] w-full max-w-[1360px] flex-col bg-[#F1F3F6]"
       >
-        <header className="flex shrink-0 items-center justify-between bg-white px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2">
+        <header className="flex shrink-0 items-center justify-between bg-white px-3 py-2.5 sm:px-6 sm:py-3">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             {step !== 'receipt' && (
               <button
                 type="button"
                 onClick={step === 'checkout' ? () => setStep('cart') : handleClose}
                 aria-label={step === 'checkout' ? 'Quay lại giỏ hàng' : 'Đóng giỏ hàng'}
-                className="inline-flex h-9 w-8 items-center justify-center text-[#172033] hover:text-[#287FE5]"
+                className="inline-flex h-8 w-7 shrink-0 items-center justify-center text-[#172033] hover:text-[#287FE5] sm:h-9 sm:w-8"
               >
-                <ChevronLeft className="h-6 w-6" />
+                <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
               </button>
             )}
-            {step !== 'checkout' && <ShoppingBag className="h-5 w-5 text-[#287FE5]" />}
-            <h2 id="cart-drawer-title" className="text-lg font-bold text-[#172033] sm:text-xl">
+            {step !== 'checkout' && <ShoppingBag className="h-4 w-4 shrink-0 text-[#287FE5] sm:h-5 sm:w-5" />}
+            <h2 id="cart-drawer-title" className="truncate text-base font-bold text-[#172033] sm:text-xl">
               {step === 'cart' && `Giỏ hàng (${totalQuantity} sản phẩm)`}
               {step === 'checkout' && 'Thông tin đặt hàng'}
               {step === 'receipt' && 'Đặt hàng thành công'}
@@ -428,9 +428,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             type="button"
             onClick={handleClose}
             aria-label="Đóng"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#334155] hover:bg-[#F1F5F9]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#334155] hover:bg-[#F1F5F9] sm:h-10 sm:w-10"
           >
-            <X className="h-6 w-6" />
+            <X className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
         </header>
 
@@ -510,20 +510,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         key={itemKey}
                         className={
                           cartViewMode === 'grid' && items.length >= 2
-                            ? 'rounded-xl border border-[#E8EBF0] p-3'
-                            : 'py-4'
+                            ? 'rounded-xl border border-[#E8EBF0] p-2.5 sm:p-3'
+                            : 'py-3 sm:py-4'
                         }
                       >
                         <div
-                          className={`flex gap-3 ${
+                          className={`flex gap-2.5 sm:gap-3 ${
                             cartViewMode === 'grid' && items.length >= 2 ? 'flex-col' : ''
                           }`}
                         >
                           <div
                             className={`shrink-0 overflow-hidden rounded-md bg-[#F8FAFC] ${
                               cartViewMode === 'grid' && items.length >= 2
-                                ? 'h-36 w-full'
-                                : 'h-[68px] w-[76px]'
+                                ? 'h-32 w-full sm:h-36'
+                                : 'h-14 w-16 sm:h-[68px] sm:w-[76px]'
                             }`}
                           >
                             <ProductImage
@@ -844,8 +844,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         )}
 
         {step === 'checkout' && (
-          <div className="min-h-0 flex-1 overflow-y-auto bg-[#F1F3F6] p-3 sm:p-5">
-            <div className="mx-auto grid w-full max-w-[1360px] items-start gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.8fr)]">
+          <div className="min-h-0 flex-1 overflow-y-auto bg-[#F1F3F6] p-2.5 sm:p-5">
+            <div className="mx-auto grid w-full max-w-[1360px] items-start gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.8fr)]">
             <form
               id="checkout-form"
               onSubmit={handleCheckoutSubmit}
@@ -854,20 +854,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {formError && (
                 <div
                   role="alert"
-                  className="mx-4 mt-4 rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] p-3 text-sm text-[#B91C1C]"
+                  className="mx-2 mt-2 rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] p-3 text-xs text-[#B91C1C] sm:mx-4 sm:mt-4 sm:text-sm"
                 >
                   {formError}
                 </div>
               )}
-              <section className="bg-white px-4 py-5 sm:px-6">
-                <h3 className="mb-4 text-lg font-bold text-[#172033]">Địa chỉ nhận hàng</h3>
+              <section className="rounded-lg bg-white px-3 py-4 sm:rounded-none sm:px-6 sm:py-5">
+                <h3 className="mb-3 text-base font-bold text-[#172033] sm:mb-4 sm:text-lg">Địa chỉ nhận hàng</h3>
                 <button
                   type="button"
                   onClick={handleUseCurrentLocation}
                   disabled={isLocating}
-                  className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-[#3989FF] bg-[#F1F8FF] px-4 text-base font-medium text-[#287FE5] hover:bg-[#E9F3FF] disabled:opacity-60"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-xl border border-[#3989FF] bg-[#F1F8FF] px-3 text-sm font-medium text-[#287FE5] hover:bg-[#E9F3FF] disabled:opacity-60 sm:min-h-[52px] sm:gap-3 sm:px-4 sm:text-base"
                 >
-                  <LocateFixed className="h-5 w-5" />
+                  <LocateFixed className="h-4 w-4 sm:h-5 sm:w-5" />
                   {isLocating ? 'Đang lấy vị trí...' : 'Dùng vị trí hiện tại'}
                 </button>
                 {locationHint && (
@@ -875,7 +875,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     {locationHint}
                   </p>
                 )}
-                <div className="my-4 flex items-center gap-3 text-sm text-[#94A3B8]">
+                <div className="my-3 flex items-center gap-3 text-xs text-[#94A3B8] sm:my-4 sm:text-sm">
                   <span className="h-px flex-1 bg-[#E1E6ED]" />
                   Hoặc
                   <span className="h-px flex-1 bg-[#E1E6ED]" />
@@ -884,19 +884,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowAddressInput(true)}
-                    className="flex min-h-[66px] w-full items-center justify-between rounded-xl border border-[#E1E6ED] px-4 text-left hover:border-[#3989FF]"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl border border-[#E1E6ED] px-3 py-2 text-left hover:border-[#3989FF] sm:min-h-[66px] sm:px-4"
                   >
                     <span>
-                      <span className="block font-medium text-[#287FE5]">
+                      <span className="block text-sm font-medium text-[#287FE5]">
                         {deliveryMethod === 'pickup' ? 'Chọn điểm nhận hàng' : 'Chọn địa chỉ'}
                       </span>
-                      <span className="mt-0.5 block text-sm text-[#94A3B8]">
+                      <span className="mt-0.5 block text-xs text-[#94A3B8] sm:text-sm">
                         {deliveryMethod === 'pickup'
                           ? 'Nhập chi nhánh hoặc khu vực nhận hàng'
                           : 'Nhập địa chỉ theo Tỉnh/TP, Phường/Xã'}
                       </span>
                     </span>
-                    <ChevronRight className="h-5 w-5 text-[#287FE5]" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#287FE5] sm:h-5 sm:w-5" />
                   </button>
                 )}
                 {showAddressInput && (
@@ -914,15 +914,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           ? 'Nhập khu vực/chi nhánh muốn nhận hàng'
                           : 'Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành'
                       }
-                      className="w-full rounded-xl border border-[#D2D9E3] px-4 py-3 text-sm text-[#172033] placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none"
+                      className="w-full rounded-xl border border-[#D2D9E3] px-3 py-2.5 text-sm text-[#172033] placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none sm:px-4 sm:py-3"
                     />
                   </div>
                 )}
               </section>
 
-              <section className="mt-2 bg-white px-4 py-5 sm:px-6">
-                <h3 className="mb-4 text-lg font-bold text-[#172033]">Thông tin người đặt</h3>
-                <div className="mb-4 flex items-center gap-6">
+              <section className="mt-2 rounded-lg bg-white px-3 py-4 sm:rounded-none sm:px-6 sm:py-5">
+                <h3 className="mb-3 text-base font-bold text-[#172033] sm:mb-4 sm:text-lg">Thông tin người đặt</h3>
+                <div className="mb-3 flex items-center gap-6 sm:mb-4">
                   {(['anh', 'chi'] as const).map((value) => (
                     <label key={value} className="flex cursor-pointer items-center gap-2 text-sm">
                       <input
@@ -930,13 +930,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         name="customer-gender"
                         checked={gender === value}
                         onChange={() => setGender(value)}
-                        className="h-5 w-5 accent-[#287FE5]"
+                        className="h-4 w-4 accent-[#287FE5] sm:h-5 sm:w-5"
                       />
                       {value === 'anh' ? 'Anh' : 'Chị'}
                     </label>
                   ))}
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
                   <input
                     type="text"
                     required
@@ -944,7 +944,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onChange={(event) => setCustomerName(event.target.value)}
                     placeholder={`Họ tên ${gender === 'anh' ? 'anh' : 'chị'} *`}
                     aria-label="Họ tên người đặt"
-                    className="h-12 min-w-0 rounded-xl border border-[#D2D9E3] px-4 text-sm text-[#172033] placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none"
+                    className="h-10 min-w-0 rounded-xl border border-[#D2D9E3] px-3 text-sm text-[#172033] placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none sm:h-12 sm:px-4"
                   />
                   <input
                     type="tel"
@@ -953,7 +953,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onChange={(event) => setCustomerPhone(event.target.value)}
                     placeholder="Số điện thoại *"
                     aria-label="Số điện thoại người đặt"
-                    className="h-12 min-w-0 rounded-xl border border-[#D2D9E3] px-4 text-sm text-[#172033] placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none"
+                    className="h-10 min-w-0 rounded-xl border border-[#D2D9E3] px-3 text-sm text-[#172033] placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none sm:h-12 sm:px-4"
                   />
                 </div>
                 <button
@@ -961,7 +961,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   role="switch"
                   aria-checked={hasOtherRecipient}
                   onClick={() => setHasOtherRecipient((value) => !value)}
-                  className="mt-4 flex min-h-9 w-full items-center justify-between text-sm text-[#172033]"
+                  className="mt-3 flex min-h-9 w-full items-center justify-between text-sm text-[#172033] sm:mt-4"
                 >
                   Người khác nhận hàng
                   <span
@@ -977,7 +977,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </span>
                 </button>
                 {hasOtherRecipient && (
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2 sm:gap-3">
                     <input
                       type="text"
                       required
@@ -985,7 +985,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       onChange={(event) => setRecipientName(event.target.value)}
                       placeholder="Họ tên người nhận *"
                       aria-label="Họ tên người nhận thay"
-                      className="h-12 min-w-0 rounded-xl border border-[#D2D9E3] px-4 text-sm placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none"
+                      className="h-10 min-w-0 rounded-xl border border-[#D2D9E3] px-3 text-sm placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none sm:h-12 sm:px-4"
                     />
                     <input
                       type="tel"
@@ -994,15 +994,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       onChange={(event) => setRecipientPhone(event.target.value)}
                       placeholder="Số điện thoại người nhận *"
                       aria-label="Số điện thoại người nhận thay"
-                      className="h-12 min-w-0 rounded-xl border border-[#D2D9E3] px-4 text-sm placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none"
+                      className="h-10 min-w-0 rounded-xl border border-[#D2D9E3] px-3 text-sm placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none sm:h-12 sm:px-4"
                     />
                   </div>
                 )}
               </section>
 
-              <section className="mt-2 space-y-3 bg-white px-4 py-5 sm:px-6">
-                <h3 className="text-lg font-bold text-[#172033]">Hình thức thanh toán</h3>
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E1E6ED] p-3 hover:border-[#3989FF]">
+              <section className="mt-2 space-y-2.5 rounded-lg bg-white px-3 py-4 sm:space-y-3 sm:rounded-none sm:px-6 sm:py-5">
+                <h3 className="text-base font-bold text-[#172033] sm:text-lg">Hình thức thanh toán</h3>
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#E1E6ED] p-2.5 hover:border-[#3989FF] sm:gap-3 sm:p-3">
                   <input
                     type="radio"
                     name="payment"
@@ -1019,7 +1019,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     </span>
                   </span>
                 </label>
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E1E6ED] p-3 hover:border-[#3989FF]">
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#E1E6ED] p-2.5 hover:border-[#3989FF] sm:gap-3 sm:p-3">
                   <input
                     type="radio"
                     name="payment"
@@ -1037,7 +1037,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </span>
                 </label>
                 <label className="block">
-                  <span className="mb-1.5 block text-sm font-medium text-[#526178]">
+                  <span className="mb-1 block text-xs font-medium text-[#526178] sm:mb-1.5 sm:text-sm">
                     Ghi chú cho đơn hàng
                   </span>
                   <input
@@ -1045,16 +1045,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     value={note}
                     onChange={(event) => setNote(event.target.value)}
                     placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao"
-                    className="h-11 w-full rounded-lg border border-[#D2D9E3] px-3 text-sm placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D2D9E3] px-3 text-sm placeholder:text-[#94A3B8] focus:border-[#3989FF] focus:outline-none sm:h-11"
                   />
                 </label>
               </section>
 
               {quickFillInfo ? (
-                <section className="m-4 rounded-xl border border-[#86EFAC] bg-[#F0FDF4] px-4 py-3.5 sm:mx-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+                <section className="mt-2 rounded-xl border border-[#86EFAC] bg-[#F0FDF4] px-3 py-3 sm:m-4 sm:mx-6 sm:px-4 sm:py-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-[#15803D]">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-[#15803D] sm:text-sm">
                         <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span className="truncate">
                           Đã đăng nhập: {quickFillInfo.name} · {quickFillInfo.phone}
@@ -1074,22 +1074,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <button
                       type="button"
                       onClick={() => applyQuickFill(true)}
-                      className="shrink-0 rounded-lg border border-[#16A34A] bg-white px-3.5 py-2 text-xs font-semibold text-[#15803D] transition-colors hover:bg-[#DCFCE7] cursor-pointer"
+                      className="shrink-0 rounded-lg border border-[#16A34A] bg-white px-3 py-1.5 text-xs font-semibold text-[#15803D] transition-colors hover:bg-[#DCFCE7] cursor-pointer sm:px-3.5 sm:py-2"
                     >
                       Lấy nhanh thông tin
                     </button>
                   </div>
                 </section>
               ) : (
-                <section className="m-4 rounded-xl border border-[#9BC9FF] bg-[#F1F8FF] px-4 py-3 sm:mx-6">
-                  <div className="flex items-center gap-2 font-semibold text-[#287FE5]">
+                <section className="mt-2 rounded-xl border border-[#9BC9FF] bg-[#F1F8FF] px-3 py-3 sm:m-4 sm:mx-6 sm:px-4">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#287FE5]">
                     <UserRound className="h-4 w-4" />
                     Đăng nhập
                   </div>
                   <button
                     type="button"
                     onClick={onRequestLogin}
-                    className="mt-1 text-left text-sm text-[#287FE5] hover:underline"
+                    className="mt-1 text-left text-xs text-[#287FE5] hover:underline sm:text-sm"
                   >
                     để lấy nhanh thông tin đã mua trước đó
                   </button>
@@ -1162,11 +1162,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         )}
 
         {step === 'receipt' && confirmedOrder && (
-          <div className="min-h-0 flex-1 overflow-y-auto bg-[#F5F6F8] p-4 sm:p-8">
-            <div className="mx-auto grid w-full max-w-[1180px] gap-5 lg:grid-cols-[1.05fr_1fr] lg:items-start">
-              <section className="min-w-0 rounded-lg bg-white p-4 sm:p-6">
-                <h3 className="text-xl font-bold text-[#009B70]">Đặt hàng thành công!</h3>
-                <dl className="mt-3 space-y-2 text-sm text-[#202124]">
+          <div className="min-h-0 flex-1 overflow-y-auto bg-[#F5F6F8] p-3 sm:p-8">
+            <div className="mx-auto grid w-full max-w-[1180px] gap-3.5 sm:gap-5 lg:grid-cols-[1.05fr_1fr] lg:items-start">
+              <section className="min-w-0 rounded-lg bg-white p-3.5 sm:p-6">
+                <h3 className="text-lg font-bold text-[#009B70] sm:text-xl">Đặt hàng thành công!</h3>
+                <dl className="mt-2.5 space-y-1.5 text-xs text-[#202124] sm:mt-3 sm:space-y-2 sm:text-sm">
                   <div className="flex flex-wrap gap-x-2">
                     <dt className="font-medium">Mã đơn hàng:</dt>
                     <dd className="font-semibold">{confirmedOrder.orderCode}</dd>

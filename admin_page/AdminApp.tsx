@@ -90,7 +90,7 @@ const AdminShell: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] p-6">
+      <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] p-4 sm:p-6">
         <div className="w-full max-w-sm">
           <LoadingState label="Đang kiểm tra phiên quản trị GPA..." />
         </div>
@@ -124,7 +124,7 @@ const AdminShell: React.FC = () => {
     if (!hasRoutePermission) {
       const firstPermitted = ADMIN_ROUTES.find((r) => canView(r.id));
       return (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-[#FECACA] bg-white px-6 py-16 text-center">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-[#FECACA] bg-white px-4 py-10 sm:px-6 sm:py-16 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
             <ShieldAlert className="h-6 w-6" />
           </div>

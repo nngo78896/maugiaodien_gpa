@@ -11,10 +11,10 @@ export const AdminPageHeader: React.FC<{
   subtitle?: string;
   actions?: React.ReactNode;
 }> = ({ title, subtitle, actions }) => (
-  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+  <div className="flex flex-col gap-2.5 sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div className="min-w-0">
-      <h1 className="text-xl font-bold tracking-tight text-[#0F172A]">{title}</h1>
-      {subtitle && <p className="mt-1 text-xs leading-relaxed text-[#64748B]">{subtitle}</p>}
+      <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#0F172A]">{title}</h1>
+      {subtitle && <p className="mt-0.5 sm:mt-1 text-xs leading-relaxed text-[#64748B]">{subtitle}</p>}
     </div>
     {actions && <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>}
   </div>
@@ -43,18 +43,18 @@ export const StatCard: React.FC<{
   };
 
   return (
-    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 transition-colors hover:border-[#CBD5E1]">
+    <div className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-3 sm:p-4 transition-colors hover:border-[#CBD5E1]">
       <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-medium text-[#64748B]">{label}</span>
+        <span className="text-[11px] sm:text-xs font-medium text-[#64748B]">{label}</span>
         {icon && (
           <span
-            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${iconBgMap[tone]}`}
+            className={`inline-flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg ${iconBgMap[tone]}`}
           >
             {icon}
           </span>
         )}
       </div>
-      <div className={`mt-2 text-2xl font-bold tracking-tight tabular-nums ${valueColorMap[tone]}`}>
+      <div className={`mt-1.5 sm:mt-2 text-lg sm:text-2xl font-bold tracking-tight break-words tabular-nums ${valueColorMap[tone]}`}>
         {value}
       </div>
       {subText && <p className="mt-1 text-[11px] leading-snug text-[#64748B]">{subText}</p>}
@@ -79,8 +79,8 @@ export const DemoDataNotice: React.FC<{
 );
 
 export const LoadingState: React.FC<{ label?: string }> = ({ label = 'Đang tải dữ liệu...' }) => (
-  <div className="flex min-h-[220px] flex-col items-center justify-center gap-2.5 rounded-xl border border-[#E2E8F0] bg-white p-8 text-sm text-[#475569]">
-    <Loader2 className="h-6 w-6 animate-spin text-[#DC2626]" aria-hidden="true" />
+  <div className="flex min-h-[180px] sm:min-h-[220px] flex-col items-center justify-center gap-2.5 rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-8 text-xs sm:text-sm text-[#475569]">
+    <Loader2 className="h-5 w-5 sm:h-6 sm:w-6 animate-spin text-[#DC2626]" aria-hidden="true" />
     <span>{label}</span>
   </div>
 );
@@ -118,7 +118,7 @@ export const ToastBanner: React.FC<{
   return (
     <div
       role="status"
-      className={`fixed right-5 bottom-5 z-50 flex max-w-md items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg ${
+      className={`fixed inset-x-3 bottom-3 sm:inset-x-auto sm:right-5 sm:bottom-5 z-50 flex sm:max-w-md items-center gap-2 sm:gap-2.5 rounded-xl border px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium shadow-lg ${
         isSuccess
           ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
           : 'border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]'
@@ -166,11 +166,11 @@ export const ConfirmDialog: React.FC<{
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/45 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/45 p-3 sm:p-4 backdrop-blur-[1px]"
       onClick={onCancel}
     >
       <div
-        className="w-full max-w-md rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xl"
+        className="w-full max-w-md rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start gap-3">

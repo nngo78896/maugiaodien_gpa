@@ -458,16 +458,16 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
     <section
       id={config.id}
       aria-label={config.title}
-      className="scroll-mt-[124px] mx-auto max-w-[1360px] px-4 py-4 sm:px-6 lg:px-8"
+      className="scroll-mt-[100px] sm:scroll-mt-[124px] mx-auto max-w-[1360px] px-3 py-3 sm:px-6 sm:py-4 lg:px-8"
     >
-      <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-white p-3 sm:p-5">
         {/* Chức năng: Bố cục linh hoạt hỗ trợ đặt banner dọc bên trái cho mục Máy hút bụi (tương tự ảnh mẫu 2). */}
         {/* Liên quan: `isVacuumVerticalBand`, nút MUA NGAY gọi `onExploreGroup('may-hut-bui')`. */}
         {/* Vị trí: frontend/src/components/catalog/ProductShowcaseSections.tsx */}
         <div
           className={
             isVacuumVerticalBand
-              ? 'flex flex-col gap-5 lg:flex-row lg:items-stretch'
+              ? 'flex flex-col gap-3.5 sm:gap-5 lg:flex-row lg:items-stretch'
               : undefined
           }
         >
@@ -478,23 +478,23 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
             <button
               type="button"
               onClick={() => onExploreGroup(config.featuredGroupId)}
-              className="group relative flex w-full shrink-0 flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-b from-[#3E2716] via-[#26180E] to-[#111827] p-4 text-center text-white shadow-sm transition-transform hover:-translate-y-0.5 lg:w-[235px] xl:w-[255px] cursor-pointer"
+              className="group relative flex w-full shrink-0 flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-b from-[#3E2716] via-[#26180E] to-[#111827] p-3.5 sm:p-4 text-center text-white shadow-sm transition-transform hover:-translate-y-0.5 lg:w-[235px] xl:w-[255px] cursor-pointer"
             >
               <div>
-                <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-white">
+                <h3 className="text-lg sm:text-2xl font-extrabold leading-tight tracking-tight text-white">
                   Máy Hút Bụi
                   <span className="block">Công Nghiệp</span>
                 </h3>
 
-                <div className="mx-auto mt-3 inline-flex items-baseline gap-1 rounded-full bg-[#FEF9C3] px-3.5 py-1 text-[#0A0A0A] shadow-xs">
-                  <span className="text-[11px] font-bold">Chỉ từ</span>
-                  <span className="font-mono text-xl font-black tracking-tight tabular-nums">
+                <div className="mx-auto mt-2 sm:mt-3 inline-flex items-baseline gap-1 rounded-full bg-[#FEF9C3] px-3 sm:px-3.5 py-0.5 sm:py-1 text-[#0A0A0A] shadow-xs">
+                  <span className="text-[10px] sm:text-[11px] font-bold">Chỉ từ</span>
+                  <span className="font-mono text-base sm:text-xl font-black tracking-tight tabular-nums">
                     1.19
                   </span>
-                  <span className="text-xs font-extrabold">Triệu</span>
+                  <span className="text-[11px] sm:text-xs font-extrabold">Triệu</span>
                 </div>
 
-                <div className="mt-2.5 space-y-0.5 text-xs font-semibold text-white/95">
+                <div className="mt-2 space-y-0.5 text-[11px] sm:text-xs font-semibold text-white/95">
                   <div>Giao - Lắp tận nơi</div>
                   <div>Bảo hành 12–24 tháng</div>
                 </div>
@@ -503,8 +503,8 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
               {/* Chức năng: Hình sản phẩm minh họa đặt giữa banner dọc. */}
               {/* Liên quan: `ProductImage` (loại `vacuum`) ở frontend/src/components/common/ProductImage.tsx. */}
               {/* Vị trí: frontend/src/components/catalog/ProductShowcaseSections.tsx */}
-              <div className="my-4 flex flex-1 items-center justify-center">
-                <div className="aspect-square w-36 overflow-hidden rounded-2xl border border-white/15 bg-white p-2 shadow-lg lg:w-44">
+              <div className="my-2.5 sm:my-4 flex flex-1 items-center justify-center">
+                <div className="aspect-square w-24 sm:w-36 overflow-hidden rounded-2xl border border-white/15 bg-white p-1.5 sm:p-2 shadow-lg lg:w-44">
                   <ProductImage
                     alt="Máy hút bụi công nghiệp GPA Tools"
                     visualKind="vacuum"
@@ -518,7 +518,7 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
               {/* Chức năng: Nút CTA "MUA NGAY" nổi bật ở đáy banner dọc theo ảnh mẫu 2. */}
               {/* Liên quan: `onExploreGroup('may-hut-bui')`. */}
               {/* Vị trí: frontend/src/components/catalog/ProductShowcaseSections.tsx */}
-              <div className="mx-auto border-y border-white/75 px-4 py-1 text-sm font-black tracking-wider text-white uppercase transition-colors group-hover:bg-white group-hover:text-[#0A0A0A]">
+              <div className="mx-auto border-y border-white/75 px-3.5 sm:px-4 py-1 text-xs sm:text-sm font-black tracking-wider text-white uppercase transition-colors group-hover:bg-white group-hover:text-[#0A0A0A]">
                 MUA NGAY
               </div>
             </button>
@@ -531,10 +531,10 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
             {/* Chức năng: Thanh đầu khối hiển thị tiêu đề danh mục và liên kết "Xem tất cả". */}
             {/* Liên quan: `config.title`, `groupUrl`, callback `onExploreGroup`. */}
             {/* Vị trí: frontend/src/components/catalog/ProductShowcaseSections.tsx */}
-            <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#F4F4F5] pb-3">
-              <div className="flex items-center gap-2.5">
-                <span className="h-6 w-1.5 rounded-full bg-[#DC2626]" aria-hidden="true" />
-                <h2 className="text-lg font-bold text-[#0A0A0A] sm:text-xl">{config.title}</h2>
+            <div className="mb-3 sm:mb-4 flex items-center justify-between gap-2 sm:gap-3 border-b border-[#F4F4F5] pb-2.5 sm:pb-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-5 sm:h-6 w-1 sm:w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+                <h2 className="truncate text-base font-bold text-[#0A0A0A] sm:text-xl">{config.title}</h2>
               </div>
 
               <a
@@ -543,7 +543,7 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
                   e.preventDefault();
                   onExploreGroup(activeConfig.featuredGroupId);
                 }}
-                className="inline-flex items-center text-xs sm:text-sm font-semibold text-[#DC2626] hover:underline cursor-pointer"
+                className="inline-flex shrink-0 items-center whitespace-nowrap text-xs sm:text-sm font-semibold text-[#DC2626] hover:underline cursor-pointer"
               >
                 Xem tất cả →
               </a>
@@ -568,7 +568,7 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
                       setActiveWeldingSection(section.id);
                       setActiveTab('Tất cả');
                     }}
-                    className={`min-h-11 rounded-lg px-3 py-2 text-sm font-bold transition-colors ${
+                    className={`min-h-10 sm:min-h-11 rounded-lg px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold transition-colors ${
                       activeWeldingSection === section.id
                         ? 'bg-white text-[#DC2626] shadow-sm'
                         : 'text-[#52525B] hover:bg-white/70 hover:text-[#0A0A0A]'
@@ -637,7 +637,7 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
               <div
                 role="tablist"
                 aria-label={`Chọn nhanh trong mục ${config.title}`}
-                className="mb-5 flex flex-wrap items-start justify-center gap-3.5 sm:gap-6"
+                className="mb-4 sm:mb-5 flex flex-nowrap overflow-x-auto no-scrollbar items-start justify-start pb-1 sm:flex-wrap sm:justify-center gap-2.5 sm:gap-6"
               >
                 {tabThumbnails.map(({ tab, thumb }) => {
                   const selected = activeTab === tab;
@@ -650,10 +650,10 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
                       onClick={() =>
                         setActiveTab(selected && tab !== 'Tất cả' ? 'Tất cả' : tab)
                       }
-                      className="group flex w-[76px] cursor-pointer flex-col items-center text-center sm:w-[88px]"
+                      className="group flex w-[66px] shrink-0 cursor-pointer flex-col items-center text-center sm:w-[88px]"
                     >
                       <span
-                        className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white p-1.5 transition-all duration-200 sm:h-16 sm:w-16 ${
+                        className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white p-1.5 transition-all duration-200 sm:h-16 sm:w-16 ${
                           selected
                             ? 'border-2 border-[#DC2626] shadow-[0_6px_16px_rgba(220,38,38,0.18)] ring-4 ring-[#DC2626]/10'
                             : 'border border-[#E4E4E7] shadow-[0_2px_10px_rgba(10,10,10,0.07)] group-hover:-translate-y-0.5 group-hover:border-[#DC2626] group-hover:shadow-[0_6px_14px_rgba(10,10,10,0.12)]'
@@ -671,7 +671,7 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
                         />
                       </span>
                       <span
-                        className={`mt-1.5 line-clamp-2 text-[11px] leading-tight transition-colors sm:text-xs ${
+                        className={`mt-1.5 line-clamp-2 text-[10.5px] leading-tight transition-colors sm:text-xs ${
                           selected
                             ? 'font-bold text-[#DC2626]'
                             : 'font-medium text-[#27272A] group-hover:text-[#0A0A0A]'
@@ -707,8 +707,8 @@ const ShowcaseBand: React.FC<ShowcaseBandProps> = ({
               <div
                 className={
                   isVacuumVerticalBand
-                    ? 'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4'
-                    : 'grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4'
+                    ? 'grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-3 xl:grid-cols-4'
+                    : 'grid grid-cols-2 gap-2 sm:gap-5 md:grid-cols-3 xl:grid-cols-4'
                 }
               >
                 {items.map((product) => {
@@ -810,19 +810,19 @@ export const ProductShowcaseSections: React.FC<ProductShowcaseSectionsProps> = (
         <section
           id="khu-trung-bay-noi-bat"
           aria-label="Khu vực trưng bày sản phẩm trang chủ"
-          className="scroll-mt-[124px] mx-auto max-w-[1360px] px-4 py-4 sm:px-6 lg:px-8"
+          className="scroll-mt-[100px] sm:scroll-mt-[124px] mx-auto max-w-[1360px] px-3 py-3 sm:px-6 sm:py-4 lg:px-8"
         >
-          <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#F4F4F5] pb-3">
-              <div className="flex items-center gap-2.5">
-                <span className="h-6 w-1.5 rounded-full bg-[#DC2626]" aria-hidden="true" />
-                <div>
-                  <h2 className="flex items-center gap-2 text-lg font-bold text-[#0A0A0A] sm:text-xl">
-                    <Layers className="h-4 w-4 text-[#DC2626]" aria-hidden="true" />
-                    <span>{activeZone.title}</span>
+          <div className="rounded-2xl border border-[#E4E4E7] bg-white p-3 sm:p-5">
+            <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-[#F4F4F5] pb-2.5 sm:pb-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-5 sm:h-6 w-1 sm:w-1.5 shrink-0 rounded-full bg-[#DC2626]" aria-hidden="true" />
+                <div className="min-w-0">
+                  <h2 className="flex items-center gap-1.5 sm:gap-2 text-base font-bold text-[#0A0A0A] sm:text-xl">
+                    <Layers className="h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
+                    <span className="truncate">{activeZone.title}</span>
                   </h2>
                   {activeZone.subtitle && (
-                    <p className="mt-0.5 text-xs text-[#52525B]">{activeZone.subtitle}</p>
+                    <p className="mt-0.5 text-[11px] sm:text-xs text-[#52525B]">{activeZone.subtitle}</p>
                   )}
                 </div>
               </div>
@@ -837,7 +837,7 @@ export const ProductShowcaseSections: React.FC<ProductShowcaseSectionsProps> = (
                         : 'tat-ca-ket-qua')
                   )
                 }
-                className="inline-flex items-center text-xs font-semibold text-[#DC2626] hover:underline sm:text-sm cursor-pointer"
+                className="inline-flex shrink-0 items-center whitespace-nowrap text-xs font-semibold text-[#DC2626] hover:underline sm:text-sm cursor-pointer"
               >
                 Xem tất cả →
               </button>
@@ -847,7 +847,7 @@ export const ProductShowcaseSections: React.FC<ProductShowcaseSectionsProps> = (
               <div
                 role="tablist"
                 aria-label="Chọn khu vực trưng bày"
-                className="mb-4 flex flex-wrap items-center gap-2"
+                className="mb-3.5 sm:mb-4 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 pb-1 sm:pb-0"
               >
                 {activeHomepageZones.map((zone) => {
                   const selected = zone.key === activeZone.key;
@@ -858,7 +858,7 @@ export const ProductShowcaseSections: React.FC<ProductShowcaseSectionsProps> = (
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setSelectedZoneKey(zone.key)}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         selected
                           ? 'border-[#DC2626] bg-[#FEF2F2] text-[#DC2626]'
                           : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#3F3F46] hover:border-[#DC2626] hover:text-[#DC2626]'
@@ -874,7 +874,7 @@ export const ProductShowcaseSections: React.FC<ProductShowcaseSectionsProps> = (
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {activeZoneProducts.map((product) => {
                 const baseViews = product.viewCount ?? product.reviewCount * 16 + 340;
                 const liveViews = baseViews + (extraViewsById[product.id] ?? 0);
@@ -906,14 +906,14 @@ export const ProductShowcaseSections: React.FC<ProductShowcaseSectionsProps> = (
           {band.id === 'khu-may-siet-bulong' && (
             <section
               aria-label="Banner ưu đãi Máy khoan pin"
-              className="mx-auto max-w-[1360px] px-4 py-2 sm:px-6 lg:px-8"
+              className="mx-auto max-w-[1360px] px-3 py-2 sm:px-6 lg:px-8"
             >
               <button
                 type="button"
                 onClick={() => onExploreGroup('may-khoan-pin')}
-                className="promo-banner-animate group relative mx-auto flex w-full max-w-[920px] flex-col items-center justify-between gap-3.5 rounded-2xl border border-[#FDE047]/45 bg-gradient-to-r from-[#0A0A0A] via-[#18181B] to-[#991B1B] px-4 py-3 text-left text-white shadow-sm transition-all hover:shadow-md sm:flex-row sm:px-6 cursor-pointer"
+                className="promo-banner-animate group relative mx-auto flex w-full max-w-[920px] flex-col items-start justify-between gap-2.5 sm:gap-3.5 rounded-2xl border border-[#FDE047]/45 bg-gradient-to-r from-[#0A0A0A] via-[#18181B] to-[#991B1B] px-3.5 py-2.5 text-left text-white shadow-sm transition-all hover:shadow-md sm:flex-row sm:items-center sm:px-6 sm:py-3 cursor-pointer"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-3">
                   <div className="hidden h-14 w-16 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white sm:block">
                     <img
                       src={PUBLIC_IMAGES.cordlessDrill}
@@ -922,12 +922,12 @@ export const ProductShowcaseSections: React.FC<ProductShowcaseSectionsProps> = (
                       loading="lazy"
                     />
                   </div>
-                  <div>
-                    <div className="promo-badge-blink inline-flex items-center gap-1.5 rounded bg-[#DC2626] px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-white uppercase">
-                      <Zap className="h-3 w-3 text-[#FDE047]" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <div className="promo-badge-blink inline-flex items-center gap-1 rounded bg-[#DC2626] px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-white uppercase">
+                      <Zap className="h-3 w-3 shrink-0 text-[#FDE047]" aria-hidden="true" />
                       <span>ĐỘNG CƠ KHÔNG CHỔI THAN 12V – 21V</span>
                     </div>
-                    <h3 className="mt-1 text-sm font-extrabold tracking-tight text-white sm:text-base">
+                    <h3 className="mt-1 text-xs sm:text-base font-extrabold tracking-tight text-white">
                       Siêu Sale Máy Khoan Pin Chính Hãng — Makita · DeWalt · Milwaukee · Dekton
                     </h3>
                     <p className="mt-0.5 text-[11px] text-white/80 sm:text-xs">
@@ -936,7 +936,7 @@ export const ProductShowcaseSections: React.FC<ProductShowcaseSectionsProps> = (
                   </div>
                 </div>
 
-                <span className="promo-badge-blink inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#FDE047] px-3.5 py-2 text-xs font-extrabold text-[#7F1D1D] shadow-xs transition-colors group-hover:bg-white group-hover:text-[#DC2626]">
+                <span className="promo-badge-blink inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#FDE047] px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-extrabold text-[#7F1D1D] shadow-xs transition-colors group-hover:bg-white group-hover:text-[#DC2626]">
                   <span>Khám phá ngay</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>

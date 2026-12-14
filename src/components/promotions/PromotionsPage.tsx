@@ -463,48 +463,48 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
     campaigns.length > 0 || promoBanners.length > 0 || promoBlocks.length > 0;
 
   return (
-    <div className="mx-auto max-w-[1360px] space-y-8 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-[1360px] space-y-5 px-3 py-4 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8">
       {/* 1. Banner tiêu đề Trang Ưu đãi nổi bật */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#7F1D1D]/30 bg-gradient-to-br from-[#0A0A0A] via-[#2A0808] to-[#B91C1C] p-6 text-white shadow-sm sm:p-8">
-        <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-[#FACC15] px-2.5 py-1 text-[11px] font-black tracking-wider text-[#450A0A] uppercase">
-              <Flame className="h-3.5 w-3.5 fill-[#B91C1C] text-[#B91C1C]" aria-hidden="true" />
-              <span>TRUNG TÂM KHUYẾN MÃI CHÍNH HÃNG GPA TOOLS</span>
+      <section className="relative overflow-hidden rounded-2xl border border-[#7F1D1D]/30 bg-gradient-to-br from-[#0A0A0A] via-[#2A0808] to-[#B91C1C] p-4 text-white shadow-sm sm:p-8">
+        <div className="relative z-10 flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl space-y-2 sm:space-y-2.5">
+            <div className="inline-flex items-center gap-1.5 rounded-md bg-[#FACC15] px-2 py-0.5 text-[10px] font-black tracking-wider text-[#450A0A] uppercase sm:px-2.5 sm:py-1 sm:text-[11px]">
+              <Flame className="h-3 w-3 shrink-0 fill-[#B91C1C] text-[#B91C1C] sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <span>TRUNG TÂM KHUYẾN MÃI GPA TOOLS</span>
             </div>
             <h1
-              className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl"
+              className="text-xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl"
               style={{ textWrap: 'balance' }}
             >
               Ưu đãi nổi bật &amp; Chương trình khuyến mãi
             </h1>
-            <p className="text-sm leading-relaxed text-[#F4F4F5] sm:text-[15px]">
+            <p className="text-xs leading-relaxed text-[#F4F4F5] sm:text-[15px]">
               Tổng hợp toàn bộ chiến dịch giảm giá, mã voucher và các thiết bị đang có mức giá ưu đãi tốt nhất tại GPA Tools — Gia Phúc Ân.
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:shrink-0">
-            <div className="rounded-xl border border-white/15 bg-black/35 px-3.5 py-3 text-center backdrop-blur-xs">
-              <div className="font-mono text-xl font-black text-[#FDE047] tabular-nums sm:text-2xl">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:shrink-0">
+            <div className="rounded-xl border border-white/15 bg-black/35 px-2 py-2.5 text-center backdrop-blur-xs sm:px-3.5 sm:py-3">
+              <div className="font-mono text-lg font-black text-[#FDE047] tabular-nums sm:text-2xl">
                 {campaigns.length + promoBanners.length}
               </div>
-              <div className="mt-0.5 text-[11px] font-semibold text-white/85">
+              <div className="mt-0.5 text-[10px] font-semibold leading-tight text-white/85 sm:text-[11px]">
                 Chương trình
               </div>
             </div>
-            <div className="rounded-xl border border-white/15 bg-black/35 px-3.5 py-3 text-center backdrop-blur-xs">
-              <div className="font-mono text-xl font-black text-[#FDE047] tabular-nums sm:text-2xl">
+            <div className="rounded-xl border border-white/15 bg-black/35 px-2 py-2.5 text-center backdrop-blur-xs sm:px-3.5 sm:py-3">
+              <div className="font-mono text-lg font-black text-[#FDE047] tabular-nums sm:text-2xl">
                 {coupons.length}
               </div>
-              <div className="mt-0.5 text-[11px] font-semibold text-white/85">
+              <div className="mt-0.5 text-[10px] font-semibold leading-tight text-white/85 sm:text-[11px]">
                 Mã giảm giá
               </div>
             </div>
-            <div className="rounded-xl border border-white/15 bg-black/35 px-3.5 py-3 text-center backdrop-blur-xs">
-              <div className="font-mono text-xl font-black text-[#FDE047] tabular-nums sm:text-2xl">
+            <div className="rounded-xl border border-white/15 bg-black/35 px-2 py-2.5 text-center backdrop-blur-xs sm:px-3.5 sm:py-3">
+              <div className="font-mono text-lg font-black text-[#FDE047] tabular-nums sm:text-2xl">
                 {promoProducts.length}
               </div>
-              <div className="mt-0.5 text-[11px] font-semibold text-white/85">
+              <div className="mt-0.5 text-[10px] font-semibold leading-tight text-white/85 sm:text-[11px]">
                 Sản phẩm ưu đãi
               </div>
             </div>
@@ -777,9 +777,9 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
 
                     <div className="flex flex-1 items-stretch">
                       {/* Cột trái: Ảnh vé hoặc giá trị giảm */}
-                      <div className="flex w-[124px] shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-[#B91C1C]/35 bg-[#DC2626] p-3 text-center text-white sm:w-[144px]">
+                      <div className="flex w-[94px] shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-[#B91C1C]/35 bg-[#DC2626] p-2 text-center text-white sm:w-[144px] sm:p-3">
                         {coupon.ticketImageUrl ? (
-                          <div className="h-16 w-full overflow-hidden rounded-lg border border-white/40 bg-white p-0.5">
+                          <div className="h-14 w-full overflow-hidden rounded-lg border border-white/40 bg-white p-0.5 sm:h-16">
                             <img
                               src={coupon.ticketImageUrl}
                               alt={`Vé ${coupon.code}`}
@@ -789,24 +789,24 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
                           </div>
                         ) : (
                           <>
-                            <TicketPercent className="h-5 w-5 text-[#FDE047]" aria-hidden="true" />
-                            <div className="mt-1 text-[10px] font-bold tracking-wider text-[#FEF08A] uppercase">
+                            <TicketPercent className="h-4 w-4 text-[#FDE047] sm:h-5 sm:w-5" aria-hidden="true" />
+                            <div className="mt-1 text-[9px] font-bold tracking-wider text-[#FEF08A] uppercase sm:text-[10px]">
                               GIẢM NGAY
                             </div>
-                            <div className="font-mono text-2xl font-black leading-none tracking-tight text-white tabular-nums">
+                            <div className="font-mono text-lg font-black leading-none tracking-tight text-white tabular-nums sm:text-2xl">
                               {formatDiscountShort(coupon.discountType, coupon.discountValue)}
                             </div>
                           </>
                         )}
-                        <div className="mt-2 rounded bg-black/30 px-2 py-0.5 font-mono text-[11px] font-extrabold tracking-wider text-[#FEF08A]">
+                        <div className="mt-1.5 max-w-full truncate rounded bg-black/30 px-1.5 py-0.5 font-mono text-[10px] font-extrabold tracking-wider text-[#FEF08A] sm:mt-2 sm:px-2 sm:text-[11px]">
                           {coupon.code}
                         </div>
                       </div>
 
                       {/* Cột phải: Thông tin mã & nút lưu */}
-                      <div className="flex min-w-0 flex-1 flex-col justify-between gap-2.5 p-3.5 sm:p-4">
+                      <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-2.5 sm:gap-2.5 sm:p-4">
                         <div>
-                          <div className="text-sm font-extrabold leading-snug text-[#7F1D1D] sm:text-[15px]">
+                          <div className="text-xs font-extrabold leading-snug text-[#7F1D1D] sm:text-[15px]">
                             {coupon.name}
                           </div>
                           <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#52525B]">
@@ -913,30 +913,29 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
         aria-labelledby="promo-products-heading"
         className="scroll-mt-24 space-y-4"
       >
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#E4E4E7] bg-white p-3 sm:p-5">
+          <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#DC2626] uppercase">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#DC2626] uppercase sm:text-xs">
                 <Percent className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Giá ưu đãi chính hãng</span>
               </p>
               <h2
                 id="promo-products-heading"
-                className="mt-0.5 text-xl font-bold tracking-tight text-[#0A0A0A] sm:text-2xl"
+                className="mt-0.5 text-lg font-bold tracking-tight text-[#0A0A0A] sm:text-2xl"
               >
                 Sản phẩm đang được ưu đãi &amp; khuyến mãi ({filteredProducts.length})
               </h2>
               {filteredProducts.length > 0 && (
-                <p className="mt-0.5 text-xs font-medium text-[#52525B]">
+                <p className="mt-0.5 text-[11px] font-medium text-[#52525B] sm:text-xs">
                   Trang <strong className="font-mono text-[#0A0A0A]">{safeCurrentPage}</strong>/
                   <strong className="font-mono text-[#0A0A0A]">{totalPages}</strong> · Hiển thị{' '}
-                  {paginatedProducts.length} / {filteredProducts.length} sản phẩm (tối đa{' '}
-                  {PROMO_ITEMS_PER_PAGE} sản phẩm/trang)
+                  {paginatedProducts.length} / {filteredProducts.length} sản phẩm
                 </p>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
               <label className="sr-only" htmlFor="promo-brand-select">
                 Lọc theo thương hiệu
               </label>
@@ -951,7 +950,7 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
                     selectedBrands: val === 'all' ? [] : [val],
                   }));
                 }}
-                className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
+                className="h-9 w-full min-w-0 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none sm:w-auto"
               >
                 <option value="all">Tất cả thương hiệu ({availableBrands.length})</option>
                 {availableBrands.map((brand) => (
@@ -962,7 +961,7 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
               </select>
 
               {/* Cụm Sắp xếp + Bộ lọc (cạnh bên nút Sắp xếp theo kiểu Sydney Tools) */}
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 items-center gap-2">
                 <label className="sr-only" htmlFor="promo-sort-select">
                   Sắp xếp sản phẩm ưu đãi
                 </label>
@@ -978,7 +977,7 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
                         | 'popular'
                     )
                   }
-                  className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
+                  className="h-9 min-w-0 flex-1 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none sm:flex-none"
                 >
                   <option value="discount-desc">Giảm % sâu nhất</option>
                   <option value="savings-desc">Tiết kiệm nhiều tiền nhất</option>
@@ -1011,11 +1010,11 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
           </div>
 
           {/* Bộ lọc theo danh mục sản phẩm đang có khuyến mãi */}
-          <div className="flex flex-wrap items-center gap-2 border-t border-[#F4F4F5] pt-3">
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-[#F4F4F5] pt-2.5 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pt-3">
             <button
               type="button"
               onClick={() => setSelectedCategoryId('all')}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`shrink-0 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer sm:px-3 sm:text-xs ${
                 selectedCategoryId === 'all'
                   ? 'border-[#DC2626] bg-[#DC2626] text-white'
                   : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#27272A] hover:border-[#DC2626] hover:text-[#DC2626]'
@@ -1028,7 +1027,7 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategoryId(cat.id)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer sm:px-3 sm:text-xs ${
                   selectedCategoryId === cat.id
                     ? 'border-[#DC2626] bg-[#DC2626] text-white'
                     : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#27272A] hover:border-[#DC2626] hover:text-[#DC2626]'
@@ -1042,7 +1041,7 @@ export const PromotionsPage: React.FC<PromotionsPageProps> = ({
 
         {filteredProducts.length > 0 ? (
           <>
-            <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
               {paginatedProducts.map((product) => {
                 const baseViews = product.viewCount ?? product.reviewCount * 16 + 340;
                 const liveViews = baseViews + (extraViewsById[product.id] ?? 0);

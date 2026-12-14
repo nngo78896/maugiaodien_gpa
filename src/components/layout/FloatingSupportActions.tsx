@@ -123,8 +123,8 @@ export const FloatingSupportActions: React.FC<FloatingSupportActionsProps> = ({ 
   // Vị trí: frontend/src/components/layout/FloatingSupportActions.tsx
   return createPortal(
     <div
-      style={{ position: 'fixed', right: '16px', zIndex: 45 }}
-      className="bottom-[74px] md:bottom-5"
+      style={{ position: 'fixed', right: '12px', zIndex: 45 }}
+      className="bottom-[58px] md:bottom-5"
     >
       {/* Chức năng: Nút màu đen "Lên đầu" giúp cuộn nhanh về đầu trang. */}
       {/* Liên quan: Hàm `scrollToTop` ở trên. */}
@@ -133,10 +133,10 @@ export const FloatingSupportActions: React.FC<FloatingSupportActionsProps> = ({ 
         type="button"
         onClick={scrollToTop}
         aria-label="Cuộn lên đầu trang"
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-black px-5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#27272A]"
+        className="inline-flex h-10 w-10 items-center justify-center gap-2 rounded-full bg-black text-xs font-bold text-white shadow-lg transition-colors hover:bg-[#27272A] sm:h-11 sm:w-auto sm:rounded-2xl sm:px-4 sm:text-sm"
       >
-        <span>Lên đầu</span>
-        <ChevronsUp className="h-5 w-5" aria-hidden="true" />
+        <span className="hidden sm:inline">Lên đầu</span>
+        <ChevronsUp className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
       </button>
 
     </div>,

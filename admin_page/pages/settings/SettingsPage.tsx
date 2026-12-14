@@ -84,7 +84,7 @@ export const SettingsPage: React.FC<{
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <AdminPageHeader
         title="Cài đặt hệ thống"
         subtitle="Quản lý thông tin cửa hàng, thuế VAT, vận chuyển, thanh toán, tài khoản nhân viên và bảo mật."
@@ -103,13 +103,13 @@ export const SettingsPage: React.FC<{
       />
 
       {availableTabs.length > 1 && (
-        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1.5">
+        <div className="flex w-full sm:inline-flex sm:w-auto overflow-x-auto no-scrollbar items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1 sm:p-1.5">
           {availableTabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 activeTab === tab.id
                   ? 'bg-[#0F172A] text-white'
                   : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
@@ -130,7 +130,7 @@ export const SettingsPage: React.FC<{
           {loading && !form && <LoadingState />}
 
       {form && (
-        <form onSubmit={handleSave} className="space-y-6">
+        <form onSubmit={handleSave} className="space-y-4 sm:space-y-6">
           {form.maintenanceMode && (
             <div className="flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#991B1B]">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
@@ -142,15 +142,15 @@ export const SettingsPage: React.FC<{
           )}
 
           {/* Nhóm 1: Thông tin cửa hàng */}
-          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-1 border-b border-[#F4F4F5] pb-3">
               <h2 className="text-sm font-semibold text-[#0A0A0A]">1. Thông tin cửa hàng & Liên hệ</h2>
               <span className="text-[11px] text-[#71717A]">
                 Cập nhật lần cuối: {formatDateTimeVN(form.updatedAt)}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
               <label className="block text-xs font-medium text-[#0A0A0A]">
                 Tên cửa hàng
                 <input
@@ -225,11 +225,11 @@ export const SettingsPage: React.FC<{
           </div>
 
           {/* Nhóm 2: Mạng xã hội */}
-          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 space-y-4">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
             <h2 className="border-b border-[#F4F4F5] pb-3 text-sm font-semibold text-[#0A0A0A]">
               2. Kênh mạng xã hội & CSKH
             </h2>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
               <label className="block text-xs font-medium text-[#0A0A0A]">
                 Facebook URL
                 <input
@@ -274,12 +274,12 @@ export const SettingsPage: React.FC<{
           </div>
 
           {/* Nhóm 3: Thuế, Vận chuyển & Thanh toán */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
+            <div className="rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
               <h2 className="border-b border-[#F4F4F5] pb-3 text-sm font-semibold text-[#0A0A0A]">
                 3. Thuế VAT, Định dạng & Vận chuyển
               </h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2">
                 <label className="block text-xs font-medium text-[#0A0A0A]">
                   Định dạng ngày
                   <select
@@ -333,7 +333,7 @@ export const SettingsPage: React.FC<{
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
               <h2 className="border-b border-[#F4F4F5] pb-3 text-sm font-semibold text-[#0A0A0A]">
                 4. Thanh toán, Cảnh báo & Bảo trì
               </h2>
@@ -403,11 +403,11 @@ export const SettingsPage: React.FC<{
           </div>
 
           {/* Nhóm 5: Chính sách bảo hành & đổi trả */}
-          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 space-y-4">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
             <h2 className="border-b border-[#F4F4F5] pb-3 text-sm font-semibold text-[#0A0A0A]">
               5. Chính sách bảo hành & Đổi trả
             </h2>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-4">
               <label className="block text-xs font-medium text-[#0A0A0A]">
                 Số ngày hỗ trợ đổi trả lỗi NSX
                 <input

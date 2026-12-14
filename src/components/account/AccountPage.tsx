@@ -302,18 +302,18 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   };
 
   return (
-    <div className="bg-[#F4F4F5] py-5 sm:py-6">
-      <div className="mx-auto max-w-[1360px] space-y-4 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#F4F4F5] py-3.5 sm:py-6">
+      <div className="mx-auto max-w-[1360px] space-y-3.5 px-3 sm:space-y-4 sm:px-6 lg:px-8">
         {/* Top Summary Card (no channel widget, no quick action strip below) */}
         <section
           aria-label="Thông tin tổng quan tài khoản"
-          className="rounded-2xl border border-[#E4E4E7] bg-white p-4 shadow-xs sm:px-6 sm:py-5"
+          className="rounded-2xl border border-[#E4E4E7] bg-white p-3.5 shadow-xs sm:px-6 sm:py-5"
         >
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3.5 sm:gap-5 lg:flex-row lg:items-center lg:justify-between">
             {/* User Identity */}
-            <div className="flex items-center gap-3.5 sm:gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#FECACA] bg-[#FEF2F2] text-[#DC2626] sm:h-16 sm:w-16">
-                <UserRound className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.8} aria-hidden="true" />
+            <div className="flex items-center gap-3 sm:gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#FECACA] bg-[#FEF2F2] text-[#DC2626] sm:h-16 sm:w-16">
+                <UserRound className="h-6 w-6 sm:h-8 sm:w-8" strokeWidth={1.8} aria-hidden="true" />
               </div>
 
               <div className="min-w-0 space-y-1">
@@ -351,44 +351,44 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </div>
 
             {/* Stats + Quick Action */}
-            <div className="flex flex-wrap items-center gap-5 border-t border-[#F4F4F5] pt-4 sm:gap-8 lg:border-t-0 lg:pt-0">
+            <div className="flex flex-wrap items-center gap-3.5 border-t border-[#F4F4F5] pt-3 sm:gap-8 sm:pt-4 lg:border-t-0 lg:pt-0">
               <div className="hidden h-12 w-px bg-[#E4E4E7] lg:block" aria-hidden="true" />
 
               {/* Total orders */}
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-[#DC2626]">
-                  <ShoppingCart className="h-5 w-5" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-[#DC2626] sm:h-11 sm:w-11">
+                  <ShoppingCart className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="font-mono text-xl font-bold leading-tight text-[#0A0A0A] tabular-nums">
+                  <div className="font-mono text-base font-bold leading-tight text-[#0A0A0A] tabular-nums sm:text-xl">
                     {totalOrdersCount}
                   </div>
-                  <div className="text-xs text-[#52525B]">Tổng số đơn hàng đã mua</div>
+                  <div className="text-[11px] text-[#52525B] sm:text-xs">Tổng số đơn hàng đã mua</div>
                 </div>
               </div>
 
               <div className="hidden h-12 w-px bg-[#E4E4E7] sm:block" aria-hidden="true" />
 
               {/* Total accumulated spend */}
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-[#DC2626]">
-                  <ReceiptText className="h-5 w-5" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-[#DC2626] sm:h-11 sm:w-11">
+                  <ReceiptText className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="font-mono text-xl font-bold leading-tight text-[#0A0A0A] tabular-nums">
+                  <div className="font-mono text-base font-bold leading-tight text-[#0A0A0A] tabular-nums sm:text-xl">
                     {formatVND(totalAccumulatedAmount)}
                   </div>
-                  <div className="text-xs text-[#52525B]">Tổng tiền tích lũy</div>
+                  <div className="text-[11px] text-[#52525B] sm:text-xs">Tổng tiền tích lũy</div>
                 </div>
               </div>
 
               {/* Action button */}
-              <div className="ml-auto flex items-center gap-2">
+              <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
                 {currentUser ? (
                   <button
                     type="button"
                     onClick={() => setActiveTab('profile')}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3.5 text-xs font-semibold text-[#18181B] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3 text-xs font-semibold text-[#18181B] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer sm:h-10 sm:px-3.5"
                   >
                     <Settings className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Cập nhật hồ sơ</span>
@@ -397,7 +397,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={onOpenLoginModal}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-xs font-bold text-white hover:bg-[#B91C1C] transition-colors cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-3.5 text-xs font-bold text-white hover:bg-[#B91C1C] transition-colors cursor-pointer sm:h-10 sm:px-4"
                   >
                     <LogIn className="h-4 w-4" aria-hidden="true" />
                     <span>Đăng nhập / Đăng ký</span>
@@ -409,7 +409,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         </section>
 
         {/* Mobile Tab Navigation */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:hidden">
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:hidden">
           {navItems.map(({ id, label, Icon }) => {
             const active = activeTab === id;
             return (
@@ -417,13 +417,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'border-[#DC2626] bg-[#FEF2F2] text-[#DC2626]'
                     : 'border-[#E4E4E7] bg-white text-[#3F3F46] hover:border-[#D4D4D8]'
                 }`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{label}</span>
               </button>
             );
@@ -432,18 +432,18 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <button
               type="button"
               onClick={onLogout}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#52525B] hover:text-[#DC2626] cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-white px-3 py-2 text-xs font-semibold text-[#52525B] hover:text-[#DC2626] cursor-pointer"
             >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Đăng xuất</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={onOpenLoginModal}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#DC2626] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#DC2626] cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#DC2626] bg-white px-3 py-2 text-xs font-semibold text-[#DC2626] cursor-pointer"
             >
-              <LogIn className="h-4 w-4" aria-hidden="true" />
+              <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Đăng nhập</span>
             </button>
           )}
@@ -591,7 +591,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                             return (
                               <div
                                 key={coupon.id}
-                                className="flex items-center justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2]/40 p-3"
+                                className="flex flex-col gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2]/40 p-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:p-3"
                               >
                                 <div className="min-w-0 flex-1">
                                   <div className="flex flex-wrap items-center gap-1.5">
@@ -613,7 +613,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleCopyCoupon(coupon.code)}
-                                  className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-2.5 text-[11px] font-semibold text-[#18181B] hover:border-[#DC2626] hover:text-[#DC2626] cursor-pointer"
+                                  className="inline-flex h-8 w-fit shrink-0 items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-2.5 text-[11px] font-semibold text-[#18181B] hover:border-[#DC2626] hover:text-[#DC2626] cursor-pointer"
                                 >
                                   {isCopied ? (
                                     <>

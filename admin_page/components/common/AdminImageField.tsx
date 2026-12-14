@@ -128,7 +128,7 @@ export const ImageInputField: React.FC<{
   return (
     <div className="space-y-1.5 text-xs">
       <span className="block font-medium text-[#0A0A0A]">{label}</span>
-      <div className="flex flex-col gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-2.5 sm:gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3 sm:flex-row sm:items-center">
         <AdminThumbnail src={value} alt={label} size="lg" fit={fit} className="bg-white" />
 
         <div className="min-w-0 flex-1 space-y-2">
@@ -142,7 +142,7 @@ export const ImageInputField: React.FC<{
                 onChange(e.target.value);
               }}
               placeholder={placeholder}
-              className="h-9 min-w-[180px] flex-1 rounded-lg border border-[#D4D4D8] bg-white px-3 text-xs text-[#0A0A0A] disabled:bg-[#F4F4F5]"
+              className="h-9 w-full min-w-0 sm:flex-1 sm:min-w-[180px] rounded-lg border border-[#D4D4D8] bg-white px-3 text-xs text-[#0A0A0A] disabled:bg-[#F4F4F5]"
             />
 
             {!disabled && (
@@ -239,7 +239,7 @@ export const GalleryImagesField: React.FC<{
       <span className="block font-medium text-[#0A0A0A]">
         {label} ({values.length} ảnh)
       </span>
-      <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 space-y-3">
+      <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3 space-y-2.5 sm:space-y-3">
         {values.length > 0 && (
           <div className="flex flex-wrap gap-2.5">
             {values.map((url, idx) => (
@@ -264,7 +264,7 @@ export const GalleryImagesField: React.FC<{
             value={urlDraft}
             onChange={(e) => setUrlDraft(e.target.value)}
             placeholder="Thêm URL ảnh phụ (/assets/images/... hoặc https://...)"
-            className="h-8 min-w-[200px] flex-1 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs"
+            className="h-8 w-full min-w-0 sm:flex-1 sm:min-w-[200px] rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs"
           />
           <button
             type="button"

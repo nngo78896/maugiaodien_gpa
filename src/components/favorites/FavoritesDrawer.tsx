@@ -60,14 +60,14 @@ export const FavoritesDrawer: React.FC<FavoritesDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+        className="flex h-full w-full max-w-[calc(100vw-24px)] flex-col bg-white shadow-2xl sm:max-w-md"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Đầu ngăn kéo */}
-        <div className="flex items-center justify-between border-b border-[#E4E4E7] px-5 py-4">
-          <div className="flex items-center gap-2.5">
-            <Heart className="h-5 w-5 fill-[#DC2626] text-[#DC2626]" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-[#0A0A0A]">
+        <div className="flex items-center justify-between gap-2 border-b border-[#E4E4E7] px-3.5 py-3 sm:px-5 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <Heart className="h-4 w-4 shrink-0 fill-[#DC2626] text-[#DC2626] sm:h-5 sm:w-5" aria-hidden="true" />
+            <h2 className="truncate text-base font-bold text-[#0A0A0A] sm:text-lg">
               Mục yêu thích ({products.length})
             </h2>
           </div>
@@ -75,34 +75,34 @@ export const FavoritesDrawer: React.FC<FavoritesDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng mục yêu thích"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4E4E7] text-[#27272A] hover:bg-[#F4F4F5] cursor-pointer"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] text-[#27272A] hover:bg-[#F4F4F5] cursor-pointer sm:h-10 sm:w-10"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         </div>
 
         {/* Danh sách sản phẩm yêu thích */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-5">
           {products.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center text-center py-12">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FEF2F2] text-[#DC2626]">
-                <Heart className="h-7 w-7" aria-hidden="true" />
+            <div className="flex h-full flex-col items-center justify-center py-10 text-center sm:py-12">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FEF2F2] text-[#DC2626] sm:h-14 sm:w-14">
+                <Heart className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
               </div>
-              <p className="mt-4 text-base font-bold text-[#0A0A0A]">
+              <p className="mt-3 text-sm font-bold text-[#0A0A0A] sm:mt-4 sm:text-base">
                 Chưa có sản phẩm nào trong mục yêu thích
               </p>
-              <p className="mt-1.5 max-w-xs text-sm text-[#52525B]">
+              <p className="mt-1.5 max-w-xs text-xs text-[#52525B] sm:text-sm">
                 Hãy nhấn biểu tượng trái tim trên các sản phẩm bạn quan tâm để lưu lại xem sau hoặc đặt mua nhanh.
               </p>
             </div>
           ) : (
-            <ul className="space-y-3">
+            <ul className="space-y-2.5 sm:space-y-3">
               {products.map((product) => {
                 const discount = calcDiscountPercent(product.price, product.originalPrice);
                 return (
                   <li
                     key={product.id}
-                    className="flex gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3"
+                    className="flex gap-2.5 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:gap-3 sm:p-3"
                   >
                     <button
                       type="button"
@@ -110,7 +110,7 @@ export const FavoritesDrawer: React.FC<FavoritesDrawerProps> = ({
                         onClose();
                         onSelectProduct(product);
                       }}
-                      className="h-20 w-24 shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-white cursor-pointer"
+                      className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-white cursor-pointer sm:h-20 sm:w-24"
                     >
                       <ProductImage
                         src={product.imageUrl}
@@ -122,9 +122,9 @@ export const FavoritesDrawer: React.FC<FavoritesDrawerProps> = ({
                       />
                     </button>
 
-                    <div className="min-w-0 flex-1 flex flex-col justify-between">
+                    <div className="flex min-w-0 flex-1 flex-col justify-between">
                       <div>
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#52525B]">
+                        <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#52525B] sm:text-[11px]">
                           <BrandLogoMark brand={product.brand} size="xs" />
                           <span>{product.brand}</span>
                         </div>
@@ -134,19 +134,19 @@ export const FavoritesDrawer: React.FC<FavoritesDrawerProps> = ({
                             onClose();
                             onSelectProduct(product);
                           }}
-                          className="mt-1 line-clamp-2 text-left text-sm font-semibold leading-snug text-[#0A0A0A] hover:text-[#DC2626] cursor-pointer"
+                          className="mt-0.5 line-clamp-2 text-left text-xs font-semibold leading-snug text-[#0A0A0A] hover:text-[#DC2626] cursor-pointer sm:mt-1 sm:text-sm"
                         >
                           {product.name}
                         </button>
                       </div>
 
-                      <div className="mt-2 flex items-center justify-between gap-2">
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-baseline gap-1.5">
-                          <span className="font-mono text-sm font-bold text-[#DC2626] tabular-nums">
+                          <span className="font-mono text-xs font-bold text-[#DC2626] tabular-nums sm:text-sm">
                             {formatVND(product.price)}
                           </span>
                           {discount && (
-                            <span className="text-[11px] font-semibold text-[#15803D]">
+                            <span className="text-[10.5px] font-semibold text-[#15803D] sm:text-[11px]">
                               -{discount}%
                             </span>
                           )}
@@ -157,7 +157,7 @@ export const FavoritesDrawer: React.FC<FavoritesDrawerProps> = ({
                             type="button"
                             onClick={() => onAddToCart(product)}
                             aria-label={`Thêm ${product.name} vào giỏ hàng`}
-                            className="inline-flex h-9 items-center gap-1 rounded-lg bg-[#0A0A0A] px-2.5 text-xs font-semibold text-white hover:bg-[#DC2626] transition-colors cursor-pointer"
+                            className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#0A0A0A] px-2 text-[11px] font-semibold text-white hover:bg-[#DC2626] transition-colors cursor-pointer sm:h-9 sm:px-2.5 sm:text-xs"
                           >
                             <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Thêm</span>
@@ -166,7 +166,7 @@ export const FavoritesDrawer: React.FC<FavoritesDrawerProps> = ({
                             type="button"
                             onClick={() => onRemoveFavorite(product.id)}
                             aria-label={`Bỏ ${product.name} khỏi mục yêu thích`}
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer sm:h-9 sm:w-9"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>

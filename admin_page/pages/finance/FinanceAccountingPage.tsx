@@ -21,7 +21,9 @@ import {
   LoadingState,
   StatCard,
 } from '../../components/common/AdminUi';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import {
   AdminOrder,
@@ -117,6 +119,12 @@ export const FinanceAccountingPage: React.FC<{
   });
   const [deleteTarget, setDeleteTarget] = useState<FinanceExpenseEntry | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const expensesPagination = usePagination(data?.expenses ?? []);
+
+  useEffect(() => {
+    expensesPagination.setPage(1);
+  }, [range, customFrom, customTo, expensesPagination.setPage]);
 
   const loadFinance = useCallback(async () => {
     setLoading(true);
@@ -239,19 +247,19 @@ export const FinanceAccountingPage: React.FC<{
     : 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Tiêu đề & hành động */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {embedded ? (
           <div>
-            <h2 className="text-base font-bold text-[#0F172A]">Tài chính, Đối soát & Chi phí</h2>
+            <h2 className="text-sm sm:text-base font-bold text-[#0F172A]">Tài chính, Đối soát & Chi phí</h2>
             <p className="mt-0.5 text-xs text-[#64748B]">
               Theo dõi doanh thu đã thu, công nợ COD/chuyển khoản, giá vốn và sổ chi phí vận hành.
             </p>
           </div>
         ) : (
           <div>
-            <h1 className="text-xl font-bold text-[#0A0A0A]">Tài chính & Kế toán</h1>
+            <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Tài chính & Kế toán</h1>
             <p className="mt-0.5 text-xs text-[#71717A]">
               Theo dõi doanh thu đặt hàng, đã thanh toán, đối soát COD/chuyển khoản, giá vốn, chi phí và lợi nhuận ước tính.
             </p>
@@ -292,13 +300,13 @@ export const FinanceAccountingPage: React.FC<{
       </div>
 
       {/* Bộ lọc thời gian */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5">
         {TIME_FILTERS.map((f) => (
           <button
             key={f.id}
             type="button"
             onClick={() => setRange(f.id)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 rounded-lg px-2.5 py-1.5 sm:px-3 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
               range === f.id
                 ? 'bg-[#0A0A0A] text-white'
                 : 'border border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#0A0A0A] hover:text-[#0A0A0A]'
@@ -359,7 +367,7 @@ export const FinanceAccountingPage: React.FC<{
       {data && (
         <>
           {/* Hàng KPI tài chính */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2.5 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
               label="Doanh thu đặt hàng"
               value={formatCurrencyVND(data.summary.orderedRevenue)}
@@ -395,7 +403,7 @@ export const FinanceAccountingPage: React.FC<{
           </div>
 
           {/* Chi tiết cơ cấu giá vốn, ship và chi phí */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2.5 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
               label="Giá vốn hàng bán (COGS)"
               value={
@@ -430,38 +438,38 @@ export const FinanceAccountingPage: React.FC<{
 
           {/* Bảng đối soát theo phương thức thanh toán */}
           <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
-            <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3.5">
+            <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-3 sm:px-5 sm:py-3.5">
               <h2 className="text-sm font-semibold text-[#0A0A0A]">
                 Đối soát theo phương thức thanh toán (Kỳ lọc)
               </h2>
             </div>
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-sm">
-                <thead className="bg-white text-xs font-semibold uppercase text-[#52525B]">
+              <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs sm:text-sm">
+                <thead className="bg-white text-[11px] sm:text-xs font-semibold uppercase text-[#52525B]">
                   <tr>
-                    <th className="px-5 py-3">Phương thức</th>
-                    <th className="px-5 py-3 text-right">Số đơn</th>
-                    <th className="px-5 py-3 text-right">Đã thu (Đã thanh toán)</th>
-                    <th className="px-5 py-3 text-right">Chờ đối soát / Chưa thu</th>
-                    <th className="px-5 py-3 text-right">Đã hoàn tiền</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3">Phương thức</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3 text-right">Số đơn</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3 text-right">Đã thu (Đã thanh toán)</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3 text-right">Chờ đối soát / Chưa thu</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3 text-right">Đã hoàn tiền</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F4F4F5]">
                   {data.paymentBreakdown.map((row) => (
                     <tr key={row.method} className="hover:bg-[#FAFAFA]">
-                      <td className="px-5 py-3 font-medium text-[#0A0A0A]">
+                      <td className="px-3 py-2.5 sm:px-5 sm:py-3 font-medium text-[#0A0A0A]">
                         {PAYMENT_METHOD_LABELS[row.method]}
                       </td>
-                      <td className="px-5 py-3 text-right tabular-nums text-[#52525B]">
+                      <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-right tabular-nums text-[#52525B]">
                         {formatNumberVN(row.count)}
                       </td>
-                      <td className="px-5 py-3 text-right font-semibold text-[#15803D] tabular-nums">
+                      <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-right font-semibold text-[#15803D] tabular-nums">
                         {formatCurrencyVND(row.paidAmount)}
                       </td>
-                      <td className="px-5 py-3 text-right font-medium text-[#B45309] tabular-nums">
+                      <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-right font-medium text-[#B45309] tabular-nums">
                         {formatCurrencyVND(row.pendingAmount)}
                       </td>
-                      <td className="px-5 py-3 text-right text-[#DC2626] tabular-nums">
+                      <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-right text-[#DC2626] tabular-nums">
                         {formatCurrencyVND(row.refundedAmount)}
                       </td>
                     </tr>
@@ -473,7 +481,7 @@ export const FinanceAccountingPage: React.FC<{
 
           {/* Sổ chi phí */}
           <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-3 sm:px-5 sm:py-3.5">
               <div>
                 <h2 className="text-sm font-semibold text-[#0A0A0A]">
                   Sổ chi phí cửa hàng ({data.expenses.length} khoản chi)
@@ -484,31 +492,31 @@ export const FinanceAccountingPage: React.FC<{
               </div>
             </div>
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-sm">
-                <thead className="bg-white text-xs font-semibold uppercase text-[#52525B]">
+              <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs sm:text-sm">
+                <thead className="bg-white text-[11px] sm:text-xs font-semibold uppercase text-[#52525B]">
                   <tr>
-                    <th className="px-5 py-3">Ngày chi</th>
-                    <th className="px-5 py-3">Khoản chi</th>
-                    <th className="px-5 py-3">Nhóm chi phí</th>
-                    <th className="px-5 py-3">Người ghi nhận</th>
-                    <th className="px-5 py-3 text-right">Số tiền</th>
-                    <th className="px-5 py-3 text-right">Thao tác</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3">Ngày chi</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3">Khoản chi</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3">Nhóm chi phí</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3">Người ghi nhận</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3 text-right">Số tiền</th>
+                    <th className="px-3 py-2.5 sm:px-5 sm:py-3 text-right">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F4F4F5]">
                   {data.expenses.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-5 py-8 text-center text-xs text-[#71717A]">
+                      <td colSpan={6} className="px-4 py-8 text-center text-xs text-[#71717A]">
                         Chưa có khoản chi phí nào được ghi nhận.
                       </td>
                     </tr>
                   ) : (
-                    data.expenses.map((exp) => (
+                    expensesPagination.pagedItems.map((exp) => (
                       <tr key={exp.id} className="hover:bg-[#FAFAFA]">
-                        <td className="px-5 py-3 text-xs text-[#52525B] tabular-nums whitespace-nowrap">
+                        <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-xs text-[#52525B] tabular-nums whitespace-nowrap">
                           {formatDateVN(exp.date)}
                         </td>
-                        <td className="px-5 py-3">
+                        <td className="px-3 py-2.5 sm:px-5 sm:py-3">
                           <div className="flex items-center gap-2 font-medium text-[#0A0A0A]">
                             <span>{exp.title}</span>
                             {exp.isDemoData && (
@@ -519,14 +527,14 @@ export const FinanceAccountingPage: React.FC<{
                           </div>
                           {exp.note && <div className="text-xs text-[#71717A]">{exp.note}</div>}
                         </td>
-                        <td className="px-5 py-3 text-xs text-[#52525B]">
+                        <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-xs text-[#52525B]">
                           {EXPENSE_CATEGORY_LABELS[exp.category]}
                         </td>
-                        <td className="px-5 py-3 text-xs text-[#52525B]">{exp.createdBy}</td>
-                        <td className="px-5 py-3 text-right font-semibold text-[#DC2626] tabular-nums whitespace-nowrap">
+                        <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-xs text-[#52525B]">{exp.createdBy}</td>
+                        <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-right font-semibold text-[#DC2626] tabular-nums whitespace-nowrap">
                           {formatCurrencyVND(exp.amount)}
                         </td>
-                        <td className="px-5 py-3 text-right">
+                        <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-right">
                           {can('finance', 'delete') && (
                             <button
                               type="button"
@@ -544,6 +552,13 @@ export const FinanceAccountingPage: React.FC<{
                 </tbody>
               </table>
             </div>
+            <PaginationBar
+              page={expensesPagination.page}
+              pageSize={expensesPagination.pageSize}
+              totalItems={expensesPagination.totalItems}
+              onPageChange={expensesPagination.setPage}
+              unitLabel="khoản chi"
+            />
           </div>
         </>
       )}
@@ -553,16 +568,16 @@ export const FinanceAccountingPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-2.5 sm:p-4"
           onClick={() => setExpenseModal(false)}
         >
           <form
             onSubmit={handleCreateExpense}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-xl border border-[#E4E4E7] bg-white p-6 shadow-xl space-y-4"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-xl space-y-3.5 sm:space-y-4"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
-              <h3 className="text-base font-semibold text-[#0A0A0A]">Ghi nhận khoản chi phí</h3>
+              <h3 className="text-sm sm:text-base font-semibold text-[#0A0A0A]">Ghi nhận khoản chi phí</h3>
               <button
                 type="button"
                 onClick={() => setExpenseModal(false)}

@@ -147,7 +147,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const renderSidebarContent = (isMobile = false) => (
     <div className="flex h-full flex-col bg-[#0F172A] text-[#E2E8F0]">
       {/* Logo thương hiệu GPA */}
-      <div className="flex h-16 items-center justify-between border-b border-[#1E293B] px-4">
+      <div className="flex h-14 sm:h-16 items-center justify-between border-b border-[#1E293B] px-3.5 sm:px-4">
         <button
           type="button"
           onClick={() => {
@@ -290,7 +290,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       {/* Sidebar Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="w-[268px] shrink-0 shadow-2xl">{renderSidebarContent(true)}</div>
+          <div className="w-[252px] max-w-[82vw] shrink-0 shadow-2xl">{renderSidebarContent(true)}</div>
           <div
             className="flex-1 bg-[#0F172A]/60"
             onClick={() => setMobileOpen(false)}
@@ -303,15 +303,15 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Header */}
         <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
-          <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Mở menu quản trị"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] lg:hidden cursor-pointer"
+                className="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] lg:hidden cursor-pointer"
               >
-                <Menu className="h-5 w-5" />
+                <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
               </button>
 
               {/* Breadcrumb */}
@@ -392,7 +392,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                   )}
                 </button>
                 {showNotif && (
-                  <div className="absolute right-0 top-[calc(100%+8px)] z-40 w-80 rounded-xl border border-[#E2E8F0] bg-white p-3 shadow-xl">
+                  <div className="fixed inset-x-3 top-15 z-40 rounded-xl border border-[#E2E8F0] bg-white p-3 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-80">
                     <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-2">
                       <span className="text-xs font-semibold text-[#0F172A]">
                         Cảnh báo vận hành ({alerts.length})
@@ -455,7 +455,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                 </button>
 
                 {showProfile && (
-                  <div className="absolute right-0 top-[calc(100%+8px)] z-40 w-60 rounded-xl border border-[#E2E8F0] bg-white p-2 shadow-xl">
+                  <div className="fixed inset-x-3 top-15 z-40 rounded-xl border border-[#E2E8F0] bg-white p-2 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-60">
                     <div className="border-b border-[#F1F5F9] px-3 py-2">
                       <div className="text-xs font-semibold text-[#0F172A]">{user?.name}</div>
                       <div className="text-[11px] text-[#64748B]">{user?.email}</div>
@@ -482,8 +482,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         </header>
 
         {/* Nội dung từng phân hệ */}
-        <main className="flex-1 p-4 sm:p-6">
-          <div className="mx-auto max-w-[1440px] space-y-6">{children}</div>
+        <main className="flex-1 p-3 sm:p-5 lg:p-6">
+          <div className="mx-auto max-w-[1440px] space-y-4 sm:space-y-6">{children}</div>
         </main>
       </div>
     </div>

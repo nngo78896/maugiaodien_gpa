@@ -8,7 +8,9 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, Edit3, Eye, EyeOff, Newspaper, Plus, Search, Trash2, X } from 'lucide-react';
 import { AdminThumbnail, ImageInputField } from '../../components/common/AdminImageField';
 import { ConfirmDialog, EmptyState, ErrorBanner, LoadingState, StatCard } from '../../components/common/AdminUi';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import { AdminArticleItem, AdminProduct, ArticleCategoryType } from '../../types/admin';
 import { formatDateTimeVN, isSafeMediaOrLinkUrl, normalizeTextVN, toSlug } from '../../utils/formatters';
@@ -77,6 +79,12 @@ export const ArticlesPage: React.FC<{
       return hay.includes(q);
     });
   }, [articles, search, categoryFilter]);
+
+  const articlesPagination = usePagination(filtered);
+
+  useEffect(() => {
+    articlesPagination.setPage(1);
+  }, [search, categoryFilter, articlesPagination.setPage]);
 
   const stats = useMemo(() => {
     const guideCount = articles.filter((a) => a.category === 'guide').length;
@@ -197,14 +205,14 @@ export const ArticlesPage: React.FC<{
       <div className="flex flex-wrap items-center justify-between gap-3">
         {embedded ? (
           <div>
-            <h2 className="text-base font-bold text-[#0F172A]">Bài viết & Tin tức</h2>
+            <h2 className="text-sm sm:text-base font-bold text-[#0F172A]">Bài viết & Tin tức</h2>
             <p className="mt-0.5 text-xs text-[#64748B]">
               Quản lý cẩm nang kỹ thuật, hướng dẫn chọn máy và tin tức khuyến mãi.
             </p>
           </div>
         ) : (
           <div>
-            <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý Bài viết & Tin tức</h1>
+            <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Quản lý Bài viết & Tin tức</h1>
             <p className="mt-0.5 text-xs text-[#71717A]">
               Quản lý cẩm nang kỹ thuật, hướng dẫn sử dụng thiết bị và tin tức khuyến mãi của GPA.
             </p>
@@ -222,7 +230,7 @@ export const ArticlesPage: React.FC<{
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <StatCard
           label="Tổng bài viết"
           value={String(stats.total)}
@@ -248,8 +256,8 @@ export const ArticlesPage: React.FC<{
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E4E7] bg-white p-3.5">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 rounded-xl border border-[#E4E4E7] bg-white p-2.5 sm:p-3.5">
+        <div className="flex w-full sm:w-auto items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap">
           {(
             [
               { id: 'all', label: 'Tất cả bài viết' },
@@ -261,7 +269,7 @@ export const ArticlesPage: React.FC<{
               key={tab.id}
               type="button"
               onClick={() => setCategoryFilter(tab.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+              className={`shrink-0 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                 categoryFilter === tab.id
                   ? 'bg-[#0A0A0A] text-white'
                   : 'bg-[#F4F4F5] text-[#52525B] hover:text-[#0A0A0A]'
@@ -298,29 +306,29 @@ export const ArticlesPage: React.FC<{
             <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
               <thead className="bg-[#FAFAFA] font-semibold uppercase text-[#52525B]">
                 <tr>
-                  <th className="px-4 py-3">Hình ảnh</th>
-                  <th className="px-4 py-3">Tiêu đề & Tóm tắt</th>
-                  <th className="px-4 py-3">Phân loại & Tag</th>
-                  <th className="px-4 py-3">Ngày đăng & Tác giả</th>
-                  <th className="px-4 py-3">Trạng thái</th>
-                  <th className="px-4 py-3 text-right">Thao tác</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Hình ảnh</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Tiêu đề & Tóm tắt</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Phân loại & Tag</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Ngày đăng & Tác giả</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Trạng thái</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F4F4F5]">
-                {filtered.map((article) => {
+                {articlesPagination.pagedItems.map((article) => {
                   const catMeta = CATEGORY_META[article.category] ?? CATEGORY_META.guide;
                   return (
                     <tr key={article.id} className="hover:bg-[#FAFAFA]">
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <AdminThumbnail
                           src={article.thumbnailUrl}
                           alt={article.title}
                           size="banner"
                         />
                       </td>
-                      <td className="px-4 py-3">
-                        <div className="text-sm font-semibold text-[#0A0A0A]">{article.title}</div>
-                        <p className="mt-0.5 max-w-md truncate text-[#52525B]">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
+                        <div className="text-xs sm:text-sm font-semibold text-[#0A0A0A]">{article.title}</div>
+                        <p className="mt-0.5 max-w-[180px] sm:max-w-md truncate text-[#52525B]">
                           {article.summary || article.content[0] || '—'}
                         </p>
                         {article.relatedProductId && (
@@ -332,9 +340,9 @@ export const ArticlesPage: React.FC<{
                           </div>
                         )}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <span
-                          className={`inline-block rounded border px-2 py-0.5 text-[11px] font-medium ${catMeta.badgeClass}`}
+                          className={`inline-block rounded border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${catMeta.badgeClass}`}
                         >
                           {catMeta.label}
                         </span>
@@ -345,14 +353,14 @@ export const ArticlesPage: React.FC<{
                           <span>· {article.readTime}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-[11px] text-[#71717A]">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[11px] text-[#71717A]">
                         <div className="font-medium text-[#0A0A0A]">{article.authorName}</div>
                         <div>Đăng: {article.publishedAt}</div>
                         <div>Cập nhật: {formatDateTimeVN(article.updatedAt)}</div>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <span
-                          className={`rounded border px-2 py-0.5 text-[11px] font-medium ${
+                          className={`rounded border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${
                             article.isPublished
                               ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
                               : 'border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B]'
@@ -361,7 +369,7 @@ export const ArticlesPage: React.FC<{
                           {article.isPublished ? 'Đã xuất bản' : 'Bản nháp'}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">
                         <div className="inline-flex shrink-0 items-center gap-1.5">
                           <button
                             type="button"
@@ -413,6 +421,13 @@ export const ArticlesPage: React.FC<{
               </tbody>
             </table>
           </div>
+          <PaginationBar
+            page={articlesPagination.page}
+            pageSize={articlesPagination.pageSize}
+            totalItems={articlesPagination.totalItems}
+            onPageChange={articlesPagination.setPage}
+            unitLabel="bài viết"
+          />
         </div>
       )}
 
@@ -421,13 +436,13 @@ export const ArticlesPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setEditing(null)}
         >
           <form
             onSubmit={handleSave}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-4 text-xs"
+            className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-4 text-xs"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
               <h2 className="text-base font-bold text-[#0A0A0A]">
@@ -615,12 +630,12 @@ export const ArticlesPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setPreviewItem(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-4"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-4"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
               <span className="text-xs font-semibold uppercase text-[#DC2626]">

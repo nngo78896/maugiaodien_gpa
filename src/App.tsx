@@ -30,6 +30,7 @@ import { DailyDealsCarousel } from './components/catalog/DailyDealsCarousel';
 import { FeaturedCategoryGrid } from './components/catalog/FeaturedCategoryGrid';
 import { HeroShowcase } from './components/catalog/HeroShowcase';
 import { MemberPrivilegeBanner } from './components/catalog/MemberPrivilegeBanner';
+import { MobileCategoryDrawer } from './components/catalog/MobileCategoryDrawer';
 import { ProductDetailModal } from './components/catalog/ProductDetailModal';
 import { ProductShowcaseSections } from './components/catalog/ProductShowcaseSections';
 import { ProductImage } from './components/common/ProductImage';
@@ -40,7 +41,7 @@ import { Footer } from './components/layout/Footer';
 import { BreadcrumbItem, Breadcrumbs } from './components/layout/Breadcrumbs';
 import { FloatingSupportActions } from './components/layout/FloatingSupportActions';
 import { Header } from './components/layout/Header';
-import { MobileQuickActions } from './components/layout/MobileQuickActions';
+import { MobileQuickActions, MobileTab } from './components/layout/MobileQuickActions';
 import { WarrantyLookupModal } from './components/warranty/WarrantyLookupModal';
 import { PromoPopupModal } from './components/promotions/PromoPopupModal';
 import { PromotionsPage } from './components/promotions/PromotionsPage';
@@ -148,6 +149,7 @@ export default function App() {
   const [warrantyOpen, setWarrantyOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [promoPopupOpen, setPromoPopupOpen] = useState(false);
+  const [mobileCategoryOpen, setMobileCategoryOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [extraViewsById, setExtraViewsById] = useState<Record<string, number>>({});
   const [suppressCategoryHover, setSuppressCategoryHover] = useState(false);
@@ -301,6 +303,7 @@ export default function App() {
 
   const handleGoHome = () => {
     productReturnPathRef.current = null;
+    setMobileCategoryOpen(false);
     setSuppressCategoryHover(true);
     applyQuickFilter({ categoryId: 'all', subCategory: '', brand: 'all', searchQuery: '' });
     updatePath('/');
@@ -321,6 +324,7 @@ export default function App() {
   };
 
   const handleOpenAccountPage = () => {
+    setMobileCategoryOpen(false);
     if (!currentUser) {
       setAccountOpen(true);
       return;
@@ -344,6 +348,7 @@ export default function App() {
   };
 
   const handleOpenPromotionsPage = () => {
+    setMobileCategoryOpen(false);
     productReturnPathRef.current = null;
     updatePath('/uu-dai-noi-bat');
     setCartOpen(false);
@@ -1043,6 +1048,12 @@ export default function App() {
   };
 
   const handleNavigateSection = (sectionId: string) => {
+    if (sectionId === 'danh-muc' && window.innerWidth < 768) {
+      setCartOpen(false);
+      setMobileCategoryOpen(true);
+      return;
+    }
+    setMobileCategoryOpen(false);
     productReturnPathRef.current = null;
     setNewsArchiveOpen(false);
     setPromotionsPageOpen(false);
@@ -1175,7 +1186,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen overflow-x-clip bg-[#FAFAFA] text-[#0A0A0A] flex flex-col pb-16 md:pb-0">
+    <div id="top" className="min-h-screen overflow-x-clip bg-[#FAFAFA] text-[#0A0A0A] flex flex-col pb-14 md:pb-0">
       {/* 1. Promo Banner + Dải tiện ích & Header tìm kiếm nâng cao + Tài khoản + Giỏ hàng */}
       <Header
         totalCartItems={totalCartItems}
@@ -1308,9 +1319,9 @@ export default function App() {
             />
           )
         ) : activeArticle ? (
-          <article className="mx-auto max-w-[960px] px-4 py-8 sm:px-6 lg:px-8">
-            <div className="rounded-2xl border border-[#E4E4E7] bg-white p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F4F4F5] pb-4">
+          <article className="mx-auto max-w-[960px] px-3 py-4 sm:px-6 sm:py-8 lg:px-8">
+            <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#F4F4F5] pb-3 sm:pb-4">
                 <a
                   href={activeArticleIsNews ? '/tin-tuc' : '/'}
                   onClick={(e) => {
@@ -1326,7 +1337,7 @@ export default function App() {
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{activeArticleIsNews ? 'Quay lại tin tức' : 'Về trang chủ GPA Tools'}</span>
                 </a>
-                <span className="inline-flex items-center gap-1.5 rounded bg-[#FEF2F2] px-2.5 py-1 text-xs font-bold text-[#DC2626]">
+                <span className="inline-flex items-center gap-1.5 rounded bg-[#FEF2F2] px-2.5 py-1 text-[11px] font-bold text-[#DC2626] sm:text-xs">
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     {activeArticle.categoryLabel}
@@ -1335,15 +1346,15 @@ export default function App() {
                 </span>
               </div>
 
-              <h1 className="mt-5 text-2xl font-bold leading-snug text-[#0A0A0A] sm:text-3xl">
+              <h1 className="mt-4 text-xl font-bold leading-snug text-[#0A0A0A] sm:mt-5 sm:text-3xl">
                 {activeArticle.title}
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#52525B]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#52525B] sm:mt-3 sm:text-base">
                 {activeArticle.summary}
               </p>
 
               {activeArticle.imageUrl && (
-                <div className="mt-5 aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#F4F4F5]">
+                <div className="mt-4 aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] sm:mt-5">
                   <ProductImage
                     src={activeArticle.imageUrl}
                     alt={activeArticle.title}
@@ -1357,11 +1368,11 @@ export default function App() {
                 </div>
               )}
 
-              <div className="mt-6 space-y-3 text-[15px] leading-relaxed text-[#27272A]">
+              <div className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#27272A] sm:mt-6 sm:space-y-3 sm:text-[15px]">
                 {activeArticle.content.map((para, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2.5 rounded-xl border border-[#F4F4F5] bg-[#FAFAFA] p-3.5"
+                    className="flex items-start gap-2.5 rounded-xl border border-[#F4F4F5] bg-[#FAFAFA] p-3 sm:p-3.5"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
                     <p>{para}</p>
@@ -1375,7 +1386,7 @@ export default function App() {
                   : undefined;
                 if (!linked) return null;
                 return (
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E4E4E7] bg-[#FEF2F2]/40 p-4">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E4E7] bg-[#FEF2F2]/40 p-3.5 sm:mt-6 sm:gap-4 sm:p-4">
                     <div>
                       <div className="text-xs font-bold uppercase text-[#DC2626]">
                         Thiết bị liên quan trong bài viết
@@ -1548,30 +1559,30 @@ export default function App() {
             <section
               id="lien-he"
               aria-label="Hỗ trợ chọn thiết bị và chính sách kỹ thuật"
-              className="mx-auto max-w-[1360px] px-4 py-10 sm:py-12 sm:px-6 lg:px-8"
+              className="mx-auto max-w-[1360px] px-3 py-6 sm:py-12 sm:px-6 lg:px-8"
             >
-              <div className="grid grid-cols-1 gap-8 rounded-2xl border border-[#E4E4E7] bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
-                <div className="space-y-4 lg:col-span-7">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#DC2626]">
+              <div className="grid grid-cols-1 gap-5 rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:gap-8 sm:p-8 lg:grid-cols-12 lg:items-center">
+                <div className="space-y-3 sm:space-y-4 lg:col-span-7">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#DC2626] sm:text-xs">
                     Hỗ trợ kỹ thuật tận tâm · GPA (Gia Phúc Ân) Tools
                   </p>
                   <h2
-                    className="text-2xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl"
+                    className="text-xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl"
                     style={{ textWrap: 'balance' }}
                   >
                     Chưa chắc nên chọn máy pin hay máy điện, công suất bao nhiêu là vừa tay?
                   </h2>
-                  <p className="text-[15px] leading-relaxed text-[#52525B]">
+                  <p className="text-xs leading-relaxed text-[#52525B] sm:text-[15px]">
                     Mua sai công suất vừa tốn chi phí, vừa dễ gây mỏi tay hoặc mất an toàn khi thi
                     công. GPA (Gia Phúc Ân) Tools cung cấp bảng so sánh thông số trực quan, công cụ
                     tư vấn kỹ thuật theo vật liệu thực tế và tổng đài hướng dẫn chi tiết cho người
                     lớn tuổi.
                   </p>
-                  <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+                  <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:gap-3">
                     <button
                       type="button"
                       onClick={() => setAdvisorOpen(true)}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#B91C1C] transition-colors cursor-pointer"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B91C1C] transition-colors cursor-pointer sm:min-h-[44px] sm:px-5 sm:py-2.5 sm:text-sm"
                     >
                       <Compass className="h-4 w-4" aria-hidden="true" />
                       <span>Mở công cụ tư vấn chọn máy</span>
@@ -1579,7 +1590,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setWarrantyOpen(true)}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D4D4D8] bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0A0A] hover:bg-[#FAFAFA] transition-colors cursor-pointer"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-[#D4D4D8] bg-white px-4 py-2 text-xs font-semibold text-[#0A0A0A] hover:bg-[#FAFAFA] transition-colors cursor-pointer sm:min-h-[44px] sm:px-5 sm:py-2.5 sm:text-sm"
                     >
                       <ShieldCheck className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
                       <span>Tra cứu đơn & Bảo hành</span>
@@ -1587,38 +1598,38 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
-                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4">
-                    <div className="font-mono text-2xl font-bold text-[#0A0A0A] tabular-nums">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:col-span-5">
+                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 sm:p-4">
+                    <div className="font-mono text-xl font-bold text-[#0A0A0A] tabular-nums sm:text-2xl">
                       100%
                     </div>
-                    <div className="mt-1 text-sm font-semibold text-[#0A0A0A]">
+                    <div className="mt-1 text-xs font-semibold text-[#0A0A0A] sm:text-sm">
                       Hàng chính hãng có tem chống giả
                     </div>
-                    <p className="mt-1 text-xs text-[#52525B]">
+                    <p className="mt-1 text-[11px] text-[#52525B] sm:text-xs">
                       Đền bù 200% giá trị nếu phát hiện hàng nhái, hàng kém chất lượng.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4">
-                    <div className="font-mono text-2xl font-bold text-[#DC2626] tabular-nums">
+                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 sm:p-4">
+                    <div className="font-mono text-xl font-bold text-[#DC2626] tabular-nums sm:text-2xl">
                       15 ngày
                     </div>
-                    <div className="mt-1 text-sm font-semibold text-[#0A0A0A]">
+                    <div className="mt-1 text-xs font-semibold text-[#0A0A0A] sm:text-sm">
                       Đổi mới tận nơi nếu lỗi kỹ thuật
                     </div>
-                    <p className="mt-1 text-xs text-[#52525B]">
+                    <p className="mt-1 text-[11px] text-[#52525B] sm:text-xs">
                       Thủ tục đơn giản theo số điện thoại, không cần giữ hộp giấy phức tạp.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 sm:col-span-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#0A0A0A]">
+                  <div className="col-span-2 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 sm:p-4">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#0A0A0A] sm:text-sm">
                       <PhoneCall className="h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
                       <span>
                         Kỹ thuật viên trực tổng đài:{' '}
                         {liveSettings?.hotline || liveSettings?.phone || '1800-6868'} (Miễn phí)
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-[#52525B]">
+                    <p className="mt-1 text-[11px] text-[#52525B] sm:text-xs">
                       Hướng dẫn lắp mũi khoan, thay đá cắt và bảo quản pin đúng cách qua điện thoại.
                     </p>
                   </div>
@@ -1704,18 +1715,66 @@ export default function App() {
         resolveProfileByPhone={resolveProfileByPhone}
       />
 
+      {/* Bảng danh mục 2 cột trên giao diện di động khi nhấn tab Danh mục */}
+      <MobileCategoryDrawer
+        open={mobileCategoryOpen && !cartOpen && !selectedProduct}
+        totalCartItems={totalCartItems}
+        onClose={() => setMobileCategoryOpen(false)}
+        onGoHome={handleGoHome}
+        onOpenCart={() => {
+          setMobileCategoryOpen(false);
+          setCartOpen(true);
+        }}
+        onSelectCategory={(catId, filterOverrides) => {
+          setMobileCategoryOpen(false);
+          handleExploreGroupById(catId, filterOverrides);
+        }}
+        onSelectBrand={(brand) => {
+          setMobileCategoryOpen(false);
+          handleOpenBrandPage(brand);
+        }}
+        onSelectProduct={(product) => {
+          setMobileCategoryOpen(false);
+          handleOpenProduct(product);
+        }}
+        onSearchSubmit={(q) => {
+          setMobileCategoryOpen(false);
+          const trimmed = q.trim();
+          setFilters((prev) => ({ ...prev, searchQuery: trimmed }));
+          handleOpenFeaturedCategory(
+            {
+              ...SPECIAL_SHOWCASE_CATEGORIES['tat-ca-ket-qua'],
+              name: trimmed
+                ? `Kết quả tìm kiếm cho “${trimmed}”`
+                : 'Tất cả sản phẩm theo bộ lọc',
+            },
+            { searchQuery: trimmed }
+          );
+        }}
+      />
+
       {/* Thanh công cụ nổi Quick Actions cố định phía dưới màn hình trên điện thoại */}
       {!cartOpen && !selectedProduct && (
         <MobileQuickActions
           currentUser={currentUser}
+          activeTab={
+            (mobileCategoryOpen
+              ? 'categories'
+              : promotionsPageOpen
+                ? 'notifications'
+                : accountPageOpen
+                  ? 'account'
+                  : 'home') as MobileTab
+          }
           onGoHome={handleGoHome}
-          onNavigateToCategories={() => handleNavigateSection('danh-muc')}
+          onNavigateToCategories={() => setMobileCategoryOpen((prev) => !prev)}
           onOpenNotifications={handleOpenPromotionsPage}
           onOpenAccount={handleOpenAccountPage}
         />
       )}
       <PromoPopupModal
         suppressed={
+          mobileCategoryOpen ||
           cartOpen ||
           Boolean(selectedProduct) ||
           promotionsPageOpen ||
@@ -1732,6 +1791,7 @@ export default function App() {
 
       <FloatingSupportActions
         visible={
+          !mobileCategoryOpen &&
           !cartOpen &&
           !selectedProduct &&
           !compareOpen &&

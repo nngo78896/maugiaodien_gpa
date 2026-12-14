@@ -389,25 +389,25 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
 
   if (!brand) {
     return (
-      <section className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-6 sm:p-8">
-          <div className="flex items-start gap-3">
-            <BadgeCheck className="mt-1 h-6 w-6 shrink-0 text-[#15803D]" aria-hidden="true" />
+      <section className="mx-auto max-w-[1360px] px-3 py-4 sm:px-6 sm:py-8 lg:px-8">
+        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-3.5 sm:p-8">
+          <div className="flex items-start gap-2.5 sm:gap-3">
+            <BadgeCheck className="mt-0.5 sm:mt-1 h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#15803D]" aria-hidden="true" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#15803D]">
+              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#15803D]">
                 GPA (Gia Phúc Ân) Tools
               </p>
-              <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl">
+              <h1 className="mt-1 text-xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl">
                 Tất cả thương hiệu ủy quyền
               </h1>
-              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#52525B]">
+              <p className="mt-1.5 sm:mt-2 max-w-3xl text-xs sm:text-sm leading-relaxed text-[#52525B]">
                 Lựa chọn sản phẩm chính hãng từ các thương hiệu dụng cụ được GPA Tools phân phối.
                 Nhấn vào thương hiệu để xem các danh mục và sản phẩm thuộc hãng đó.
               </p>
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-[2.25rem_minmax(0,1fr)] items-start gap-3">
+          <div className="mt-5 sm:mt-6 grid grid-cols-[1.75rem_minmax(0,1fr)] sm:grid-cols-[2.25rem_minmax(0,1fr)] items-start gap-2 sm:gap-3">
             <nav
               aria-label="Điều hướng thương hiệu theo chữ cái"
               className="sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col overflow-y-auto rounded-lg bg-[#F4F4F5] p-1 text-center"
@@ -459,7 +459,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                             e.preventDefault();
                             onSelectBrand(brandName);
                           }}
-                          className="group rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 text-left transition-colors hover:border-[#DC2626] hover:bg-[#FEF2F2]"
+                          className="group rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 sm:p-4 text-left transition-colors hover:border-[#DC2626] hover:bg-[#FEF2F2]"
                         >
                           <span className="flex items-center gap-3">
                             <BrandLogoMark brand={brandName} />
@@ -505,12 +505,12 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
 
   if (selectedCategory) {
     return (
-      <section className="mx-auto max-w-[1360px] px-4 pt-6 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
+      <section className="mx-auto max-w-[1360px] px-3 pt-4 sm:px-6 sm:pt-6 lg:px-8">
+        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-3.5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <BrandLogoMark brand={brand} size="md" />
-              <div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={getBrandUrl(brand)}
@@ -525,7 +525,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                   <span className="text-xs text-[#D4D4D8]">|</span>
                   <span className="text-xs font-medium text-[#71717A]">{brandTagline}</span>
                 </div>
-                <h1 className="mt-1 text-xl font-bold tracking-tight text-[#0A0A0A] sm:text-2xl">
+                <h1 className="mt-1 text-lg font-bold tracking-tight text-[#0A0A0A] sm:text-2xl">
                   {brand} — {selectedCategory}
                 </h1>
               </div>
@@ -566,42 +566,42 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
   }
 
   return (
-    <section className="mx-auto min-h-[60vh] max-w-[1360px] px-4 py-6 pb-20 sm:px-6 sm:py-8 md:pb-10 lg:px-8">
-      <div className="rounded-2xl border border-[#E4E4E7] bg-white p-5 sm:p-7">
+    <section className="mx-auto min-h-[60vh] max-w-[1360px] px-3 py-4 pb-14 sm:px-6 sm:py-8 md:pb-10 lg:px-8">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-white p-3.5 sm:p-7">
         <a
           href="/mua-sam-theo-thuong-hieu"
           onClick={(e) => {
             e.preventDefault();
             onSelectBrand('all');
           }}
-          className="mb-4 inline-block text-xs font-semibold text-[#DC2626] hover:underline"
+          className="mb-3 sm:mb-4 inline-block text-xs font-semibold text-[#DC2626] hover:underline"
         >
           ← Tất cả thương hiệu
         </a>
 
         {safeBannerUrl && (
-          <div className="mb-5 overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#18181B]">
+          <div className="mb-4 sm:mb-5 overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#18181B]">
             <img
               src={safeBannerUrl}
               alt={`Banner thương hiệu ${brand}`}
-              className="h-44 w-full object-cover sm:h-56"
+              className="h-32 w-full object-cover sm:h-56"
               loading="eager"
               referrerPolicy="no-referrer"
             />
           </div>
         )}
 
-        <div className="flex flex-col gap-4 border-b border-[#E4E4E7] pb-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-3.5 sm:items-center">
+        <div className="flex flex-col gap-3 sm:gap-4 border-b border-[#E4E4E7] pb-4 sm:pb-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-3 sm:gap-3.5 sm:items-center min-w-0">
             <BrandLogoMark brand={brand} size="md" />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">
+            <div className="min-w-0">
+              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#52525B]">
                 Thương hiệu chính hãng
               </p>
-              <h1 className="text-2xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl">
+              <h1 className="text-xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl">
                 {brand}
               </h1>
-              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#52525B]">
+              <p className="mt-1 sm:mt-1.5 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#52525B]">
                 {brandDescription}
               </p>
               {brandCollections.length > 0 && (
@@ -643,7 +643,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                 Chọn lọc theo hiệu năng & nhu cầu thợ
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {recommendedBrandProducts.map((product) => {
                 const baseViews = product.viewCount ?? product.reviewCount * 16 + 340;
                 const liveViews = baseViews + (extraViewsById[product.id] ?? 0);
@@ -689,7 +689,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
               Hiện chưa có danh mục sản phẩm nào cho thương hiệu {brand}.
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
               {brandCategories.map(
                 ({ subCategory, productCount, representativeProduct, visualKind, thumbnailUrl }) => {
                   const parentCategory = representativeProduct?.categoryId
@@ -707,7 +707,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                         e.preventDefault();
                         onSelectBrandCategory?.(brand, subCategory);
                       }}
-                      className="group flex min-w-0 flex-col rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3.5 text-left transition-all hover:border-[#DC2626] hover:bg-white hover:shadow-sm"
+                      className="group flex min-w-0 flex-col rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5 text-left transition-all hover:border-[#DC2626] hover:bg-white hover:shadow-sm"
                     >
                       <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#F4F4F5] bg-white p-2">
                         <ProductImage
@@ -774,7 +774,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                   selectedBrandSpecs.length === 1 ? selectedBrandSpecs[0] : '';
 
                 return (
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
                     {brandCategories.length > 1 && (
                       <select
                         aria-label={`Lọc danh mục của ${brand}`}
@@ -787,7 +787,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                             selectedSubCategories: val === 'all' ? [] : [val],
                           }));
                         }}
-                        className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
+                        className="h-9 w-full min-w-0 sm:w-auto rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
                       >
                         <option value="all">Tất cả danh mục</option>
                         {brandCategories.map((c) => (
@@ -811,7 +811,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                           maxPrice: bounds.maxPrice,
                         }));
                       }}
-                      className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
+                      className="h-9 w-full min-w-0 sm:w-auto rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
                     >
                       <option value="all">Tất cả mức giá</option>
                       <option value="under-1m">Dưới 1 triệu</option>
@@ -832,7 +832,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                             selectedSpecs: val ? [val] : [],
                           }));
                         }}
-                        className="h-9 max-w-[210px] rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
+                        className="h-9 w-full min-w-0 sm:w-auto sm:max-w-[210px] rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
                       >
                         <option value="">Thông số kỹ thuật: Tất cả</option>
                         {(serverBrandPage?.facets.specs?.length
@@ -854,7 +854,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                     )}
 
                     {/* Cụm Sắp xếp + Bộ lọc (cạnh bên nút Sắp xếp theo kiểu Sydney Tools) */}
-                    <div className="flex items-center gap-2">
+                    <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
                       <select
                         id="brand-sort"
                         aria-label="Sắp xếp sản phẩm"
@@ -863,7 +863,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                           const nextSort = e.target.value as FilterState['sortBy'];
                           setBrandFilters((prev) => ({ ...prev, sortBy: nextSort }));
                         }}
-                        className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
+                        className="h-9 min-w-0 flex-1 sm:flex-initial rounded-lg border border-[#D4D4D8] bg-white px-2.5 text-xs font-semibold text-[#18181B] focus:border-[#DC2626] focus:outline-none"
                       >
                         <option value="featured">Sắp xếp: Nổi bật</option>
                         <option value="price-asc">Giá thấp đến cao</option>
@@ -897,7 +897,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                       <button
                         type="button"
                         onClick={() => setBrandFilters(createBrandInitialFilters(brand))}
-                        className="h-9 whitespace-nowrap rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
+                        className="h-9 w-full sm:w-auto whitespace-nowrap rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
                       >
                         Xóa lọc
                       </button>
@@ -912,7 +912,7 @@ export const BrandCatalogLanding: React.FC<BrandCatalogLandingProps> = ({
                 Chưa có sản phẩm {brand} khớp với điều kiện lọc hiện tại.
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {pagedBrandProducts.map((product) => {
                 const baseViews = product.viewCount ?? product.reviewCount * 16 + 340;
                 const liveViews = baseViews + (extraViewsById[product.id] ?? 0);

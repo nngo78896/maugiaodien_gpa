@@ -8,7 +8,9 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Edit3, ExternalLink, Eye, EyeOff, PlayCircle, Plus, Search, Trash2, Video, X } from 'lucide-react';
 import { AdminThumbnail, ImageInputField } from '../../components/common/AdminImageField';
 import { ConfirmDialog, EmptyState, ErrorBanner, LoadingState, StatCard } from '../../components/common/AdminUi';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import { AdminProduct, AdminVideoReviewItem, VideoReviewPlatform } from '../../types/admin';
 import { formatDateTimeVN, isSafeMediaOrLinkUrl, normalizeTextVN } from '../../utils/formatters';
@@ -75,6 +77,12 @@ export const VideoReviewsPage: React.FC<{
       return hay.includes(q);
     });
   }, [videos, search, platformFilter]);
+
+  const videosPagination = usePagination(filtered);
+
+  useEffect(() => {
+    videosPagination.setPage(1);
+  }, [search, platformFilter, videosPagination.setPage]);
 
   const stats = useMemo(() => {
     const tiktokCount = videos.filter((v) => v.platform === 'tiktok').length;
@@ -195,14 +203,14 @@ export const VideoReviewsPage: React.FC<{
       <div className="flex flex-wrap items-center justify-between gap-3">
         {embedded ? (
           <div>
-            <h2 className="text-base font-bold text-[#0F172A]">Video Review thực tế</h2>
+            <h2 className="text-sm sm:text-base font-bold text-[#0F172A]">Video Review thực tế</h2>
             <p className="mt-0.5 text-xs text-[#64748B]">
               Quản lý video test máy trên TikTok, YouTube Shorts và Facebook Reels.
             </p>
           </div>
         ) : (
           <div>
-            <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý Video Review</h1>
+            <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Quản lý Video Review</h1>
             <p className="mt-0.5 text-xs text-[#71717A]">
               Quản lý video test thực tế sản phẩm trên TikTok, YouTube Shorts và Facebook Reels.
             </p>
@@ -220,7 +228,7 @@ export const VideoReviewsPage: React.FC<{
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <StatCard
           label="Tổng Video Review"
           value={String(stats.total)}
@@ -245,8 +253,8 @@ export const VideoReviewsPage: React.FC<{
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E4E7] bg-white p-3.5">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 rounded-xl border border-[#E4E4E7] bg-white p-2.5 sm:p-3.5">
+        <div className="flex w-full sm:w-auto items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap">
           {(
             [
               { id: 'all', label: 'Tất cả nền tảng' },
@@ -259,7 +267,7 @@ export const VideoReviewsPage: React.FC<{
               key={tab.id}
               type="button"
               onClick={() => setPlatformFilter(tab.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+              className={`shrink-0 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                 platformFilter === tab.id
                   ? 'bg-[#0A0A0A] text-white'
                   : 'bg-[#F4F4F5] text-[#52525B] hover:text-[#0A0A0A]'
@@ -296,32 +304,32 @@ export const VideoReviewsPage: React.FC<{
             <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
               <thead className="bg-[#FAFAFA] font-semibold uppercase text-[#52525B]">
                 <tr>
-                  <th className="px-4 py-3">Hình ảnh</th>
-                  <th className="px-4 py-3">Tiêu đề & Kênh review</th>
-                  <th className="px-4 py-3">Nền tảng & Thời lượng</th>
-                  <th className="px-4 py-3">Tương tác & SP liên kết</th>
-                  <th className="px-4 py-3">Trạng thái</th>
-                  <th className="px-4 py-3 text-right">Thao tác</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Hình ảnh</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Tiêu đề & Kênh review</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Nền tảng & Thời lượng</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Tương tác & SP liên kết</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Trạng thái</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F4F4F5]">
-                {filtered.map((video) => {
+                {videosPagination.pagedItems.map((video) => {
                   const platMeta = PLATFORM_META[video.platform] ?? PLATFORM_META.tiktok;
                   return (
                     <tr key={video.id} className="hover:bg-[#FAFAFA]">
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <AdminThumbnail src={video.thumbnailUrl} alt={video.title} size="md" />
                       </td>
-                      <td className="px-4 py-3">
-                        <div className="text-sm font-semibold text-[#0A0A0A]">{video.title}</div>
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
+                        <div className="text-xs sm:text-sm font-semibold text-[#0A0A0A]">{video.title}</div>
                         <div className="mt-0.5 text-[11px] font-medium text-[#71717A]">
                           Kênh: <span className="text-[#0A0A0A]">{video.reviewer}</span> · #
                           {video.sortOrder}
                         </div>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <span
-                          className={`inline-block rounded border px-2 py-0.5 text-[11px] font-semibold ${platMeta.badgeClass}`}
+                          className={`inline-block rounded border px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${platMeta.badgeClass}`}
                         >
                           {platMeta.label}
                         </span>
@@ -329,12 +337,12 @@ export const VideoReviewsPage: React.FC<{
                           Thời lượng: <span className="font-medium text-[#0A0A0A]">{video.duration}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-[11px] text-[#52525B]">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[11px] text-[#52525B]">
                         <div className="font-medium text-[#0A0A0A]">
                           {video.viewsLabel} · {video.likesLabel} thích
                         </div>
                         {video.productName && (
-                          <div className="mt-0.5 max-w-xs truncate text-[#71717A]">
+                          <div className="mt-0.5 max-w-[180px] sm:max-w-xs truncate text-[#71717A]">
                             SP: {video.productName}
                           </div>
                         )}
@@ -342,9 +350,9 @@ export const VideoReviewsPage: React.FC<{
                           {formatDateTimeVN(video.updatedAt)}
                         </div>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <span
-                          className={`rounded border px-2 py-0.5 text-[11px] font-medium ${
+                          className={`rounded border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${
                             video.isPublished
                               ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
                               : 'border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B]'
@@ -353,7 +361,7 @@ export const VideoReviewsPage: React.FC<{
                           {video.isPublished ? 'Đang hiển thị' : 'Đang ẩn'}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">
                         <div className="inline-flex shrink-0 items-center gap-1.5">
                           <button
                             type="button"
@@ -405,6 +413,13 @@ export const VideoReviewsPage: React.FC<{
               </tbody>
             </table>
           </div>
+          <PaginationBar
+            page={videosPagination.page}
+            pageSize={videosPagination.pageSize}
+            totalItems={videosPagination.totalItems}
+            onPageChange={videosPagination.setPage}
+            unitLabel="video"
+          />
         </div>
       )}
 
@@ -413,13 +428,13 @@ export const VideoReviewsPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setEditing(null)}
         >
           <form
             onSubmit={handleSave}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-4 text-xs"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-4 text-xs"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
               <h2 className="text-base font-bold text-[#0A0A0A]">
@@ -599,12 +614,12 @@ export const VideoReviewsPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setPreviewItem(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-4"
+            className="w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-4"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
               <span className="text-xs font-semibold uppercase text-[#DC2626]">

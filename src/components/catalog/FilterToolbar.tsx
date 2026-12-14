@@ -263,7 +263,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
     <div
       id={sectionId}
       key={arrivalKey}
-      className={`scroll-mt-[132px] space-y-4 rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-5 transition-colors ${
+      className={`scroll-mt-[104px] sm:scroll-mt-[132px] space-y-3 sm:space-y-4 rounded-xl border border-[#E4E4E7] bg-white p-3 sm:p-5 transition-colors ${
         arrivalKey > 0 ? 'animate-category-arrive' : ''
       }`}
     >
@@ -271,16 +271,16 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
       {/* Liên quan: `quickFilterSlot` truyền từ frontend/src/components/catalog/CategoryExplorerPage.tsx. */}
       {/* Vị trí: frontend/src/components/catalog/FilterToolbar.tsx */}
       {quickFilterSlot && (
-        <div className="border-b border-[#F4F4F5] pb-4">{quickFilterSlot}</div>
+        <div className="border-b border-[#F4F4F5] pb-3 sm:pb-4">{quickFilterSlot}</div>
       )}
 
       {/* Chức năng: Hàng tiêu đề bộ lọc, chế độ xem Lưới/Danh sách và nút Yêu thích (đã xóa mục chọn cỡ chữ). */}
       {/* Liên quan: `viewMode`, `onChangeViewMode`, `favoriteCount`, `onOpenFavorites`. */}
       {/* Vị trí: frontend/src/components/catalog/FilterToolbar.tsx */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-medium text-[#52525B]">
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+      <div className="flex flex-col gap-2.5 sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-medium text-[#52525B]">
+            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Bộ lọc tìm kiếm</span>
             {filters.subCategory && (
               <>
@@ -289,9 +289,9 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
               </>
             )}
           </div>
-          <h2 className="mt-0.5 text-xl font-bold text-[#0A0A0A] sm:text-2xl">
+          <h2 className="mt-0.5 text-base font-bold text-[#0A0A0A] sm:text-2xl">
             {activeCategoryName}{' '}
-            <span className="font-mono text-base font-medium text-[#52525B] tabular-nums">
+            <span className="font-mono text-sm sm:text-base font-medium text-[#52525B] tabular-nums">
               ({totalResults})
             </span>
           </h2>
@@ -310,7 +310,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
               type="button"
               onClick={() => onChangeViewMode('grid')}
               aria-pressed={viewMode === 'grid'}
-              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[34px] items-center gap-1 rounded-md px-2 py-1 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'grid'
                   ? 'bg-[#0A0A0A] text-white shadow-sm'
                   : 'text-[#52525B] hover:text-[#0A0A0A]'
@@ -323,7 +323,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
               type="button"
               onClick={() => onChangeViewMode('list')}
               aria-pressed={viewMode === 'list'}
-              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[34px] items-center gap-1 rounded-md px-2 py-1 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'list'
                   ? 'bg-[#0A0A0A] text-white shadow-sm'
                   : 'text-[#52525B] hover:text-[#0A0A0A]'
@@ -337,7 +337,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
           <button
             type="button"
             onClick={onOpenFavorites}
-            className="inline-flex min-h-[42px] sm:min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-[#0A0A0A] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer"
           >
             <Heart
               className={`h-3.5 w-3.5 ${
@@ -353,20 +353,20 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
       {/* Chức năng: Hàng chọn Thương hiệu, Mức giá, Sắp xếp, danh mục con và nút Xóa lọc. */}
       {/* Liên quan: `brandDropdownRef`, `#filter-price`, `#filter-sort`, `onResetFilters`. */}
       {/* Vị trí: frontend/src/components/catalog/FilterToolbar.tsx */}
-      <div className="flex flex-col gap-3 border-t border-[#E4E4E7] pt-4">
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-between">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-center">
+      <div className="flex flex-col gap-2.5 sm:gap-3 border-t border-[#E4E4E7] pt-3 sm:pt-4">
+        <div className="grid grid-cols-1 gap-2 sm:gap-2.5 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-between">
+          <div className="grid grid-cols-1 gap-2 sm:gap-2.5 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-center">
             {/* Chức năng: Dropdown chọn Thương hiệu hiển thị logo nhận diện của từng hãng. */}
             {/* Liên quan: `availableBrands`, `BrandLogoMark`, `brandMenuOpen`. */}
             {/* Vị trí: frontend/src/components/catalog/FilterToolbar.tsx */}
-            <div ref={brandDropdownRef} className="relative w-full lg:w-auto">
+            <div ref={brandDropdownRef} className="relative w-full min-w-0 lg:w-auto">
               <button
                 id="filter-brand"
                 type="button"
                 aria-haspopup="listbox"
                 aria-expanded={brandMenuOpen}
                 onClick={() => setBrandMenuOpen((prev) => !prev)}
-                className="flex min-h-[42px] w-full lg:min-w-[205px] items-center justify-between gap-2 rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm font-medium text-[#0A0A0A] hover:border-[#0A0A0A] focus:border-[#DC2626] focus:outline-none cursor-pointer"
+                className="flex min-h-[38px] sm:min-h-[42px] w-full lg:min-w-[205px] items-center justify-between gap-2 rounded-lg border border-[#D4D4D8] bg-white px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] hover:border-[#0A0A0A] focus:border-[#DC2626] focus:outline-none cursor-pointer"
               >
                 <span className="flex min-w-0 items-center gap-2">
                   {activeBrands.length === 0 ? (
@@ -400,7 +400,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                 <div
                   role="listbox"
                   aria-label="Danh sách thương hiệu có hình thumbnail"
-                  className="absolute left-0 top-[calc(100%+6px)] z-40 max-h-80 w-full min-w-[240px] overflow-y-auto rounded-xl border border-[#E4E4E7] bg-white p-1.5 shadow-[0_18px_40px_rgba(10,10,10,0.18)]"
+                  className="absolute left-0 top-[calc(100%+6px)] z-40 max-h-80 w-full min-w-0 sm:min-w-[240px] overflow-y-auto rounded-xl border border-[#E4E4E7] bg-white p-1.5 shadow-[0_18px_40px_rgba(10,10,10,0.18)]"
                 >
                   <button
                     type="button"
@@ -498,7 +498,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                   ...bounds,
                 }));
               }}
-              className="min-h-[42px] w-full lg:w-auto rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm font-medium text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
+              className="min-h-[38px] sm:min-h-[42px] w-full lg:w-auto rounded-lg border border-[#D4D4D8] bg-white px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
             >
               <option value="all">Tất cả mức giá</option>
               <option value="under-1m">Dưới 1 triệu</option>
@@ -509,7 +509,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
             </select>
 
             {/* Cụm Sắp xếp + nút Bộ lọc cạnh nhau kiểu Sydney Tools */}
-            <div className="flex items-center gap-2 w-full lg:w-auto">
+            <div className="flex items-center gap-2 w-full min-w-0 lg:w-auto">
               <label className="sr-only" htmlFor="filter-sort">
                 Sắp xếp sản phẩm
               </label>
@@ -522,7 +522,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                     sortBy: e.target.value as FilterState['sortBy'],
                   }))
                 }
-                className="min-h-[42px] flex-1 lg:w-auto rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm font-medium text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
+                className="min-h-[38px] sm:min-h-[42px] min-w-0 flex-1 lg:w-auto rounded-lg border border-[#D4D4D8] bg-white px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
               >
                 <option value="featured">Sắp xếp: Nổi bật</option>
                 <option value="price-asc">Giá: Thấp đến cao</option>
@@ -536,13 +536,13 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                 onClick={() => setFilterDrawerOpen(true)}
                 aria-expanded={filterDrawerOpen}
                 aria-controls="gpa-filter-drawer"
-                className={`inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`inline-flex min-h-[38px] sm:min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   activeDrawerCount > 0
                     ? 'border-[#DC2626] bg-[#FEF2F2] text-[#DC2626]'
                     : 'border-[#0A0A0A] bg-[#0A0A0A] text-white hover:bg-[#DC2626] hover:border-[#DC2626]'
                 }`}
               >
-                <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <SlidersHorizontal className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
                 <span>Bộ lọc</span>
                 {activeDrawerCount > 0 && (
                   <span className="font-mono text-xs font-bold tabular-nums">
@@ -563,7 +563,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                     id="filter-subcategory"
                     value={selectedSubCategory}
                     onChange={(event) => onSelectSubCategory(event.target.value)}
-                    className="min-h-[42px] w-full lg:w-auto lg:min-w-[210px] rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm font-medium text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
+                    className="min-h-[38px] sm:min-h-[42px] w-full min-w-0 lg:w-auto lg:min-w-[210px] rounded-lg border border-[#D4D4D8] bg-white px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
                   >
                     {availableSubCategories.map((subCategory) => (
                       <option key={subCategory} value={subCategory}>
@@ -589,7 +589,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                       selectedSpecs: e.target.value ? [e.target.value] : [],
                     }))
                   }
-                  className="min-h-[42px] w-full lg:w-auto lg:max-w-[230px] rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm font-medium text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
+                  className="min-h-[38px] sm:min-h-[42px] w-full min-w-0 lg:w-auto lg:max-w-[230px] rounded-lg border border-[#D4D4D8] bg-white px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] focus:border-[#DC2626] focus:outline-none"
                 >
                   <option value="">Thông số kỹ thuật: Tất cả</option>
                   {availableSpecGroups.map((group) => (
@@ -616,9 +616,9 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                 setPriceInputNotice(null);
                 onResetFilters();
               }}
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D4D4D8] px-3 py-2 text-sm font-medium text-[#27272A] hover:bg-[#F4F4F5] transition-colors cursor-pointer"
+              className="inline-flex min-h-[38px] sm:min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D4D4D8] px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-[#27272A] hover:bg-[#F4F4F5] transition-colors cursor-pointer"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               <span>Xóa lọc</span>
             </button>
           )}
@@ -627,7 +627,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
         {/* Chức năng: Một trường tự nhập giá tối đa, chặn số âm và ký tự vô nghĩa. */}
         {/* Liên quan: `handleCurrencyKeyDown`, `handleMaxPriceChange`. */}
         {/* Vị trí: frontend/src/components/catalog/FilterToolbar.tsx */}
-        <div className="rounded-xl border border-[#F4F4F5] bg-[#FAFAFA] p-3">
+        <div className="rounded-xl border border-[#F4F4F5] bg-[#FAFAFA] p-2.5 sm:p-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold text-[#0A0A0A] sm:text-sm">
               Tự nhập mức giá (₫):
@@ -647,7 +647,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                   onChange={(e) => handleMaxPriceChange(e.target.value)}
                   placeholder="Nhập giá tối đa"
                   aria-label="Giá tối đa (VNĐ)"
-                  className="h-9 w-36 rounded-lg border border-[#D4D4D8] bg-white px-2.5 pr-6 font-mono text-xs font-semibold text-[#0A0A0A] placeholder:font-sans placeholder:font-normal placeholder:text-[#A1A1AA] focus:border-[#DC2626] focus:outline-none sm:w-44"
+                  className="h-9 w-28 min-[400px]:w-36 rounded-lg border border-[#D4D4D8] bg-white px-2.5 pr-6 font-mono text-xs font-semibold text-[#0A0A0A] placeholder:font-sans placeholder:font-normal placeholder:text-[#A1A1AA] focus:border-[#DC2626] focus:outline-none sm:w-44"
                 />
                 <span className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-[11px] font-semibold text-[#71717A]">
                   ₫

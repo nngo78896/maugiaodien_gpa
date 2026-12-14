@@ -154,36 +154,36 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
     : null;
 
   return (
-    <div className="space-y-6 pb-4">
+    <div className="space-y-4 sm:space-y-6 pb-2 sm:pb-4">
       {/* 1. Giải pháp cho người thợ (5 cột) */}
       <section
         aria-label="Giải pháp cho người thợ"
-        className="mx-auto max-w-[1360px] px-4 pt-2 sm:px-6 lg:px-8"
+        className="mx-auto max-w-[1360px] px-3 pt-1.5 sm:px-6 sm:pt-2 lg:px-8"
       >
-        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0A] text-white">
-                <Wrench className="h-4 w-4 text-[#EF4444]" aria-hidden="true" />
+        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-3 sm:p-6">
+          <div className="mb-3 sm:mb-4 flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+              <span className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0A] text-white">
+                <Wrench className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#EF4444]" aria-hidden="true" />
               </span>
-              <div>
-                <h2 className="text-lg font-bold text-[#0A0A0A] sm:text-xl">
+              <div className="min-w-0">
+                <h2 className="text-base font-bold text-[#0A0A0A] sm:text-xl">
                   Giải pháp cho người thợ
                 </h2>
-                <p className="text-xs text-[#52525B]">
+                <p className="text-[11px] sm:text-xs text-[#52525B]">
                   Gợi ý bộ máy đồng bộ theo từng ngành nghề thi công thực tế
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
             {TRADE_SOLUTIONS.map((sol) => (
               <button
                 key={sol.id}
                 type="button"
                 onClick={() => onExploreGroup(sol.featuredGroup)}
-                className="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#DC2626] hover:bg-white hover:shadow-md cursor-pointer"
+                className="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#DC2626] hover:bg-white hover:shadow-md cursor-pointer"
               >
                 <div>
                   <div className="aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#E4E4E7] bg-white">
@@ -195,20 +195,20 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
                       className="h-full w-full"
                     />
                   </div>
-                  <div className="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-[#DC2626]">
+                  <div className="mt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#DC2626]">
                     {sol.audience}
                   </div>
-                  <h3 className="mt-1 text-sm font-bold leading-snug text-[#0A0A0A] group-hover:text-[#DC2626]">
+                  <h3 className="mt-0.5 text-xs sm:text-sm font-bold leading-snug text-[#0A0A0A] group-hover:text-[#DC2626]">
                     {sol.title}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#52525B]">
+                  <p className="mt-1 line-clamp-2 text-[11px] sm:text-xs leading-relaxed text-[#52525B]">
                     {sol.summary}
                   </p>
                 </div>
 
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#0A0A0A] group-hover:text-[#DC2626]">
+                <span className="mt-2 sm:mt-3 inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#0A0A0A] group-hover:text-[#DC2626]">
                   <span>Xem bộ thiết bị</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                 </span>
               </button>
             ))}
@@ -219,32 +219,32 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
       {/* 2. Kiến thức & Hướng dẫn (5 cột) */}
       <section
         aria-label="Kiến thức và Hướng dẫn"
-        className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8"
+        className="mx-auto max-w-[1360px] px-3 sm:px-6 lg:px-8"
       >
-        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#DC2626] text-white">
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
+        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-3 sm:p-6">
+          <div className="mb-3 sm:mb-4 flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+              <span className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-[#DC2626] text-white">
+                <BookOpen className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               </span>
-              <div>
-                <h2 className="text-lg font-bold text-[#0A0A0A] sm:text-xl">
+              <div className="min-w-0">
+                <h2 className="text-base font-bold text-[#0A0A0A] sm:text-xl">
                   Kiến thức & Hướng dẫn
                 </h2>
-                <p className="text-xs text-[#52525B]">
+                <p className="text-[11px] sm:text-xs text-[#52525B]">
                   Kinh nghiệm chọn máy chuẩn, phân biệt hàng thật giả và mẹo bảo dưỡng bền bỉ
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
             {guideItems.map((guide) => (
               <button
                 key={guide.id}
                 type="button"
                 onClick={() => setActiveGuide(guide)}
-                className="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-white p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#0A0A0A] hover:shadow-md cursor-pointer"
+                className="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-white p-2.5 sm:p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#0A0A0A] hover:shadow-md cursor-pointer"
               >
                 <div>
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#E4E4E7] bg-[#F4F4F5]">
@@ -256,21 +256,21 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
                       loading="lazy"
                       className="h-full w-full"
                     />
-                    <span className="absolute top-2 left-2 rounded bg-[#0A0A0A]/85 px-2 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="absolute top-1.5 left-1.5 rounded bg-[#0A0A0A]/85 px-1.5 py-0.5 text-[9.5px] sm:text-[10px] font-semibold text-white">
                       {guide.tag}
                     </span>
                   </div>
-                  <h3 className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-[#0A0A0A] group-hover:text-[#DC2626]">
+                  <h3 className="mt-2 line-clamp-2 text-xs sm:text-sm font-bold leading-snug text-[#0A0A0A] group-hover:text-[#DC2626]">
                     {guide.title}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#52525B]">
+                  <p className="mt-1 line-clamp-2 text-[11px] sm:text-xs leading-relaxed text-[#52525B]">
                     {guide.summary}
                   </p>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-[#F4F4F5] pt-2 text-[11px] font-semibold text-[#52525B]">
-                  <span>{guide.readTime}</span>
-                  <span className="text-[#DC2626] group-hover:underline">Đọc hướng dẫn →</span>
+                <div className="mt-2 sm:mt-3 flex items-center justify-between gap-1 border-t border-[#F4F4F5] pt-1.5 sm:pt-2 text-[10px] sm:text-[11px] font-semibold text-[#52525B]">
+                  <span className="truncate">{guide.readTime}</span>
+                  <span className="shrink-0 text-[#DC2626] group-hover:underline">Đọc →</span>
                 </div>
               </button>
             ))}
@@ -281,34 +281,34 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
       {/* 3. Review thực tế sản phẩm (TikTok) + Tin tức nổi bật (bên phải giống ảnh image_d59d845d.png) */}
       <section
         aria-label="Review thực tế sản phẩm và Tin tức nổi bật"
-        className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8"
+        className="mx-auto max-w-[1360px] px-3 sm:px-6 lg:px-8"
       >
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12 lg:items-stretch">
           {/* Cột trái (8 cột): Review thực tế sản phẩm (TikTok) - 4 thẻ video dọc */}
-          <div className="flex flex-col rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5 lg:col-span-8">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0A] text-white">
-                  <Play className="h-4 w-4 fill-white text-white" aria-hidden="true" />
+          <div className="flex flex-col rounded-2xl border border-[#E4E4E7] bg-white p-3 sm:p-5 lg:col-span-8">
+            <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+                <span className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0A] text-white">
+                  <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-white text-white" aria-hidden="true" />
                 </span>
-                <div>
-                  <h2 className="text-lg font-bold text-[#0A0A0A] sm:text-xl">
+                <div className="min-w-0">
+                  <h2 className="text-base font-bold text-[#0A0A0A] sm:text-xl">
                     Review thực tế sản phẩm <span className="text-[#DC2626]">(TikTok)</span>
                   </h2>
-                  <p className="text-xs text-[#52525B]">
-                    Thử tải thực tế tại xưởng & công trình — không chỉnh sửa, xem rõ hiệu năng trước khi mua
+                  <p className="text-[11px] sm:text-xs text-[#52525B]">
+                    Thử tải thực tế tại xưởng & công trình — xem rõ hiệu năng trước khi mua
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
               {videoReviewItems.slice(0, 8).map((video) => (
                 <button
                   key={video.id}
                   type="button"
                   onClick={() => setActiveTikTok(video)}
-                  className="group relative flex aspect-[9/15] flex-col justify-between overflow-hidden rounded-xl border border-[#27272A] bg-[#0A0A0A] p-3 text-left text-white shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
+                  className="group relative flex aspect-[9/14] sm:aspect-[9/15] flex-col justify-between overflow-hidden rounded-xl border border-[#27272A] bg-[#0A0A0A] p-2 sm:p-3 text-left text-white shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
                 >
                   {/* Ảnh minh họa thiết bị ở nền trên */}
                   <div className="absolute inset-0 opacity-85">
@@ -328,36 +328,36 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
 
                   {/* Hàng trên: Nhãn TikTok + Thời lượng */}
                   <div className="relative z-10 flex items-center justify-between gap-1">
-                    <span className="rounded bg-[#0A0A0A]/80 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white border border-white/20">
+                    <span className="rounded bg-[#0A0A0A]/80 px-1.5 py-0.5 text-[9.5px] sm:text-[10px] font-bold tracking-wide text-white border border-white/20">
                       TikTok
                     </span>
-                    <span className="rounded bg-black/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                    <span className="rounded bg-black/70 px-1.5 py-0.5 font-mono text-[9.5px] sm:text-[10px] font-semibold text-white">
                       {video.duration}
                     </span>
                   </div>
 
                   {/* Nút Play giữa khung hình */}
                   <div className="relative z-10 flex items-center justify-center">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#DC2626]/95 text-white shadow-lg ring-4 ring-white/20 transition-transform group-hover:scale-110">
-                      <Play className="h-5 w-5 fill-white ml-0.5" aria-hidden="true" />
+                    <span className="flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#DC2626]/95 text-white shadow-lg ring-4 ring-white/20 transition-transform group-hover:scale-110">
+                      <Play className="h-4 w-4 sm:h-5 sm:w-5 fill-white ml-0.5" aria-hidden="true" />
                     </span>
                   </div>
 
                   {/* Hàng dưới: Tiêu đề video + Lượt xem & Tim */}
-                  <div className="relative z-10 space-y-1.5">
-                    <div className="text-[11px] font-semibold text-[#FCA5A5]">
+                  <div className="relative z-10 space-y-1 sm:space-y-1.5">
+                    <div className="truncate text-[10px] sm:text-[11px] font-semibold text-[#FCA5A5]">
                       {video.reviewer}
                     </div>
-                    <h3 className="line-clamp-3 text-xs sm:text-[13px] font-bold leading-snug text-white">
+                    <h3 className="line-clamp-2 sm:line-clamp-3 text-[11px] sm:text-[13px] font-bold leading-snug text-white">
                       {video.title}
                     </h3>
-                    <div className="flex items-center gap-3 pt-1 font-mono text-[10.5px] text-[#D4D4D8]">
+                    <div className="flex items-center gap-2 sm:gap-3 pt-0.5 font-mono text-[9.5px] sm:text-[10.5px] text-[#D4D4D8]">
                       <span className="inline-flex items-center gap-1">
-                        <Eye className="h-3 w-3" aria-hidden="true" />
+                        <Eye className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
                         <span>{video.viewsLabel.replace(' lượt xem', '')}</span>
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Heart className="h-3 w-3 fill-[#EF4444] text-[#EF4444]" aria-hidden="true" />
+                        <Heart className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#EF4444] text-[#EF4444]" aria-hidden="true" />
                         <span>{video.likesLabel}</span>
                       </span>
                     </div>
@@ -370,12 +370,12 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
           {/* Cột phải (4 cột): Tin tức nổi bật giữ 4 bài ngang khung video review kèm khoảng trắng gọn gàng */}
           <aside
             aria-label="Tin tức nổi bật"
-            className="flex h-full flex-col rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5 lg:col-span-4"
+            className="flex h-full flex-col rounded-2xl border border-[#E4E4E7] bg-white p-3 sm:p-5 lg:col-span-4"
           >
             <div className="mb-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Newspaper className="h-5 w-5 text-[#DC2626]" aria-hidden="true" />
-                <h2 className="text-lg font-bold text-[#0A0A0A]">Tin tức nổi bật</h2>
+                <Newspaper className="h-4 w-4 sm:h-5 sm:w-5 text-[#DC2626]" aria-hidden="true" />
+                <h2 className="text-base sm:text-lg font-bold text-[#0A0A0A]">Tin tức nổi bật</h2>
               </div>
               <button
                 type="button"
@@ -387,15 +387,15 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
               </button>
             </div>
 
-            <div className="flex flex-1 flex-col justify-start gap-2.5 pb-3">
+            <div className="flex flex-1 flex-col justify-start gap-2 sm:gap-2.5 pb-1 sm:pb-3">
               {newsItems.slice(0, 4).map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setActiveNews(item)}
-                  className="group flex items-center gap-3 rounded-xl border border-[#E4E4E7] bg-white p-2 text-left shadow-[0_2px_8px_rgba(10,10,10,0.03)] transition-all hover:border-[#DC2626]/50 hover:shadow-md cursor-pointer"
+                  className="group flex items-center gap-2.5 sm:gap-3 rounded-xl border border-[#E4E4E7] bg-white p-2 text-left shadow-[0_2px_8px_rgba(10,10,10,0.03)] transition-all hover:border-[#DC2626]/50 hover:shadow-md cursor-pointer"
                 >
-                  <div className="h-[60px] w-[88px] shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-[#F4F4F5]">
+                  <div className="h-14 w-20 sm:h-[60px] sm:w-[88px] shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-[#F4F4F5]">
                     <ProductImage
                       src={item.imageUrl}
                       alt={item.title}
@@ -406,7 +406,7 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="line-clamp-3 text-[13px] font-semibold leading-snug text-[#0A0A0A] group-hover:text-[#DC2626] transition-colors">
+                    <h3 className="line-clamp-3 text-xs sm:text-[13px] font-semibold leading-snug text-[#0A0A0A] group-hover:text-[#DC2626] transition-colors">
                       {item.title}
                     </h3>
                   </div>
@@ -422,11 +422,11 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2.5 sm:p-4"
           onClick={() => setActiveGuide(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-5 sm:p-6 shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-3.5 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-[#E4E4E7] pb-3">
@@ -484,21 +484,21 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-2.5 sm:p-4"
           onClick={() => setActiveTikTok(null)}
         >
           <div
-            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 sm:p-6 shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-3.5 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#E4E4E7] pb-3">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded bg-[#0A0A0A] px-2.5 py-0.5 text-xs font-bold text-white">
+            <div className="flex items-start justify-between gap-3 sm:gap-4 border-b border-[#E4E4E7] pb-3">
+              <div className="min-w-0">
+                <span className="inline-flex items-center gap-1.5 rounded bg-[#0A0A0A] px-2.5 py-0.5 text-[11px] sm:text-xs font-bold text-white">
                   <span>Review Thực Tế TikTok</span>
                   <span>·</span>
                   <span>{activeTikTok.viewsLabel}</span>
                 </span>
-                <h3 className="mt-1.5 text-lg font-bold text-[#0A0A0A]">
+                <h3 className="mt-1.5 text-base sm:text-lg font-bold text-[#0A0A0A]">
                   {activeTikTok.title}
                 </h3>
               </div>
@@ -512,8 +512,8 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
               </button>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-12">
-              <div className="relative flex aspect-[9/14] items-center justify-center overflow-hidden rounded-xl bg-[#0A0A0A] sm:col-span-5">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-12">
+              <div className="relative flex aspect-[16/10] sm:aspect-[9/14] items-center justify-center overflow-hidden rounded-xl bg-[#0A0A0A] sm:col-span-5">
                 <ProductImage
                   src={activeTikTok.thumbnailUrl || tikTokLinkedProduct?.imageUrl}
                   alt={activeTikTok.title}
@@ -592,11 +592,11 @@ export const CommunityMediaSection: React.FC<CommunityMediaSectionProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2.5 sm:p-4"
           onClick={() => setActiveNews(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-5 sm:p-6 shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-3.5 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-[#E4E4E7] pb-3">

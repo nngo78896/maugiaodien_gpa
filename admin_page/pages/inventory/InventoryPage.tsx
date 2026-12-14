@@ -13,7 +13,9 @@ import {
   StatCard,
 } from '../../components/common/AdminUi';
 import { AdminThumbnail } from '../../components/common/AdminImageField';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import {
   AdminProduct,
@@ -130,6 +132,15 @@ export const InventoryPage: React.FC<{
 
   const productMap = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
 
+  const stockPagination = usePagination(filteredStock);
+  const slipsPagination = usePagination(slips);
+  const suppliersPagination = usePagination(suppliers);
+  const slowPagination = usePagination(slowMovingProducts);
+
+  useEffect(() => {
+    stockPagination.setPage(1);
+  }, [stockFilter, stockPagination.setPage]);
+
   const handleCreateSlip = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -174,10 +185,10 @@ export const InventoryPage: React.FC<{
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý kho & Tồn kho</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Quản lý kho & Tồn kho</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Mỗi lần nhập, xuất, kiểm kê hay điều chỉnh đều ghi nhận người thực hiện, thời gian và lý do.
           </p>
@@ -209,7 +220,7 @@ export const InventoryPage: React.FC<{
 
       <DemoDataNotice message="Phiếu kho khởi tạo và nhà cung cấp ban đầu là dữ liệu mẫu. Các phiếu mới bạn tạo sẽ lưu trực tiếp trên máy chủ." />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
         <StatCard label="Tổng đơn vị tồn kho" value={String(metrics.totalUnits)} />
         <StatCard
           label="Giá trị tồn theo giá vốn"
@@ -229,7 +240,7 @@ export const InventoryPage: React.FC<{
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E4E4E7] pb-2 text-xs font-medium">
+      <div className="flex overflow-x-auto no-scrollbar gap-1.5 sm:gap-2 border-b border-[#E4E4E7] pb-2 text-xs font-medium">
         {[
           { id: 'stock', label: 'Tồn kho hiện tại' },
           { id: 'slips', label: `Lịch sử phiếu nhập/xuất (${slips.length})` },
@@ -240,7 +251,7 @@ export const InventoryPage: React.FC<{
             key={t.id}
             type="button"
             onClick={() => setTab(t.id as typeof tab)}
-            className={`rounded-lg px-3.5 py-2 cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 sm:px-3.5 sm:py-2 cursor-pointer ${
               tab === t.id
                 ? 'bg-[#0A0A0A] text-white'
                 : 'bg-white text-[#52525B] border border-[#E4E4E7] hover:text-[#0A0A0A]'
@@ -256,7 +267,7 @@ export const InventoryPage: React.FC<{
         <LoadingState />
       ) : tab === 'stock' ? (
         <div className="space-y-3">
-          <div className="flex gap-2 text-xs">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 text-xs">
             {[
               { id: 'all', label: `Tất cả (${products.length})` },
               { id: 'low', label: `Sắp hết (${metrics.lowCount})` },
@@ -280,31 +291,31 @@ export const InventoryPage: React.FC<{
           <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
-                <thead className="bg-[#FAFAFA] font-semibold text-[#52525B]">
+                <thead className="bg-[#FAFAFA] text-[11px] font-semibold text-[#52525B]">
                   <tr>
-                    <th className="px-4 py-3">Hình ảnh</th>
-                    <th className="px-4 py-3">SKU & Tên thiết bị</th>
-                    <th className="px-4 py-3 text-right">Giá vốn</th>
-                    <th className="px-4 py-3 text-center">Tồn tối thiểu</th>
-                    <th className="px-4 py-3 text-center">Tồn hiện tại</th>
-                    <th className="px-4 py-3 text-right">Điều chỉnh nhanh</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Hình ảnh</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">SKU & Tên thiết bị</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Giá vốn</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Tồn tối thiểu</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Tồn hiện tại</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Điều chỉnh nhanh</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F4F4F5]">
-                  {filteredStock.slice(0, 30).map((p) => (
+                  {stockPagination.pagedItems.map((p) => (
                     <tr key={p.id} className="hover:bg-[#FAFAFA]">
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <AdminThumbnail src={p.imageUrl} alt={p.name} size="sm" />
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <div className="font-semibold text-[#0A0A0A]">{p.name}</div>
                         <div className="text-[#71717A]">{p.sku} · {p.brand}</div>
                       </td>
-                      <td className="px-4 py-3 text-right tabular-nums">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right tabular-nums">
                         {p.costPrice !== null ? formatCurrencyVND(p.costPrice) : 'Chưa có'}
                       </td>
-                      <td className="px-4 py-3 text-center tabular-nums">{p.minStockThreshold}</td>
-                      <td className="px-4 py-3 text-center">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center tabular-nums">{p.minStockThreshold}</td>
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">
                         <span
                           className={`rounded px-2 py-0.5 font-semibold tabular-nums ${
                             p.stockQuantity <= 0
@@ -317,7 +328,7 @@ export const InventoryPage: React.FC<{
                           {p.stockQuantity}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">
                         {can('inventory', 'create') && (
                           <button
                             type="button"
@@ -343,26 +354,33 @@ export const InventoryPage: React.FC<{
                 </tbody>
               </table>
             </div>
+            <PaginationBar
+              page={stockPagination.page}
+              pageSize={stockPagination.pageSize}
+              totalItems={stockPagination.totalItems}
+              onPageChange={stockPagination.setPage}
+              unitLabel="sản phẩm"
+            />
           </div>
         </div>
       ) : tab === 'slips' ? (
         <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
-              <thead className="bg-[#FAFAFA] font-semibold text-[#52525B]">
+              <thead className="bg-[#FAFAFA] text-[11px] font-semibold text-[#52525B]">
                 <tr>
-                  <th className="px-4 py-3">Mã phiếu & Loại</th>
-                  <th className="px-4 py-3">Hình ảnh</th>
-                  <th className="px-4 py-3">Sản phẩm / SKU</th>
-                  <th className="px-4 py-3 text-center">Biến động</th>
-                  <th className="px-4 py-3">Lý do & Nhà cung cấp</th>
-                  <th className="px-4 py-3">Người thực hiện & Thời gian</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Mã phiếu & Loại</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Hình ảnh</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Sản phẩm / SKU</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Biến động</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Lý do & Nhà cung cấp</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Người thực hiện & Thời gian</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F4F4F5]">
-                {slips.map((s) => (
+                {slipsPagination.pagedItems.map((s) => (
                   <tr key={s.id}>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <div className="font-bold text-[#0A0A0A]">{s.slipCode}</div>
                       <span
                         className={`mt-1 inline-block rounded border px-1.5 py-0.5 text-[10px] font-medium ${
@@ -372,18 +390,18 @@ export const InventoryPage: React.FC<{
                         {SLIP_TYPE_LABELS[s.type].label}
                       </span>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <AdminThumbnail
                         src={productMap.get(s.productId)?.imageUrl}
                         alt={s.productName}
                         size="sm"
                       />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <div className="font-medium text-[#0A0A0A]">{s.productName}</div>
                       <div className="text-[#71717A]">{s.sku}</div>
                     </td>
-                    <td className="px-4 py-3 text-center tabular-nums">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center tabular-nums">
                       <div className="font-bold text-[#0A0A0A]">
                         {s.quantityChange > 0 ? `+${s.quantityChange}` : s.quantityChange}
                       </div>
@@ -391,13 +409,13 @@ export const InventoryPage: React.FC<{
                         {s.previousStock} → {s.newStock}
                       </div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <div className="text-[#0A0A0A]">{s.reason}</div>
                       {s.supplierName && (
                         <div className="text-[11px] text-[#71717A]">NCC: {s.supplierName}</div>
                       )}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <div className="font-medium text-[#0A0A0A]">{s.performedBy}</div>
                       <div className="text-[11px] text-[#71717A]">{formatDateTimeVN(s.performedAt)}</div>
                     </td>
@@ -406,49 +424,69 @@ export const InventoryPage: React.FC<{
               </tbody>
             </table>
           </div>
+          <PaginationBar
+            page={slipsPagination.page}
+            pageSize={slipsPagination.pageSize}
+            totalItems={slipsPagination.totalItems}
+            onPageChange={slipsPagination.setPage}
+            unitLabel="phiếu kho"
+          />
         </div>
       ) : tab === 'suppliers' ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {suppliers.map((sup) => (
-            <div key={sup.id} className="rounded-xl border border-[#E4E4E7] bg-white p-5 text-xs space-y-1.5">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#0A0A0A]">
-                <Building className="h-4 w-4 text-[#DC2626]" />
-                <span>{sup.name}</span>
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
+            {suppliersPagination.pagedItems.map((sup) => (
+              <div key={sup.id} className="rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-5 text-xs space-y-1.5">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#0A0A0A]">
+                  <Building className="h-4 w-4 text-[#DC2626]" />
+                  <span>{sup.name}</span>
+                </div>
+                <div>Liên hệ: <strong>{sup.contactName}</strong> · {sup.phone}</div>
+                {sup.email && <div className="text-[#52525B]">Email: {sup.email}</div>}
+                <div className="text-[#52525B]">Địa chỉ: {sup.address}</div>
               </div>
-              <div>Liên hệ: <strong>{sup.contactName}</strong> · {sup.phone}</div>
-              {sup.email && <div className="text-[#52525B]">Email: {sup.email}</div>}
-              <div className="text-[#52525B]">Địa chỉ: {sup.address}</div>
+            ))}
+          </div>
+          {suppliers.length > 0 && (
+            <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+              <PaginationBar
+                page={suppliersPagination.page}
+                pageSize={suppliersPagination.pageSize}
+                totalItems={suppliersPagination.totalItems}
+                onPageChange={suppliersPagination.setPage}
+                unitLabel="nhà cung cấp"
+              />
             </div>
-          ))}
+          )}
         </div>
       ) : (
         <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
-              <thead className="bg-[#FAFAFA] font-semibold text-[#52525B]">
+              <thead className="bg-[#FAFAFA] text-[11px] font-semibold text-[#52525B]">
                 <tr>
-                  <th className="px-4 py-3">Hình ảnh</th>
-                  <th className="px-4 py-3">Sản phẩm tồn lâu / bán chậm</th>
-                  <th className="px-4 py-3 text-center">Tồn kho</th>
-                  <th className="px-4 py-3 text-center">Lượt bán ghi nhận</th>
-                  <th className="px-4 py-3 text-right">Giá trị tồn (Giá bán)</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Hình ảnh</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Sản phẩm tồn lâu / bán chậm</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Tồn kho</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Lượt bán ghi nhận</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Giá trị tồn (Giá bán)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F4F4F5]">
-                {slowMovingProducts.map((p) => (
+                {slowPagination.pagedItems.map((p) => (
                   <tr key={p.id}>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <AdminThumbnail src={p.imageUrl} alt={p.name} size="sm" />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <div className="font-semibold text-[#0A0A0A]">{p.name}</div>
                       <div className="text-[#71717A]">{p.sku} · {p.brand}</div>
                     </td>
-                    <td className="px-4 py-3 text-center font-semibold text-[#B45309] tabular-nums">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center font-semibold text-[#B45309] tabular-nums">
                       {p.stockQuantity}
                     </td>
-                    <td className="px-4 py-3 text-center tabular-nums">{p.salesCount}</td>
-                    <td className="px-4 py-3 text-right font-semibold tabular-nums">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center tabular-nums">{p.salesCount}</td>
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right font-semibold tabular-nums">
                       {formatCurrencyVND(p.stockQuantity * p.price)}
                     </td>
                   </tr>
@@ -456,6 +494,13 @@ export const InventoryPage: React.FC<{
               </tbody>
             </table>
           </div>
+          <PaginationBar
+            page={slowPagination.page}
+            pageSize={slowPagination.pageSize}
+            totalItems={slowPagination.totalItems}
+            onPageChange={slowPagination.setPage}
+            unitLabel="sản phẩm"
+          />
         </div>
       )}
 
@@ -464,22 +509,22 @@ export const InventoryPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setSlipModalOpen(false)}
         >
           <form
             onSubmit={handleCreateSlip}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-4 text-xs"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-3.5 sm:space-y-4 text-xs"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
-              <h2 className="text-base font-bold">Lập phiếu nhập / xuất / kiểm kê kho</h2>
+              <h2 className="text-sm sm:text-base font-bold">Lập phiếu nhập / xuất / kiểm kê kho</h2>
               <button type="button" onClick={() => setSlipModalOpen(false)} className="cursor-pointer">
                 <X className="h-5 w-5 text-[#71717A]" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
               {[
                 { id: 'stock_in', label: 'Nhập kho', icon: <ArrowDownToLine className="h-3.5 w-3.5" /> },
                 { id: 'stock_out', label: 'Xuất kho', icon: <ArrowUpFromLine className="h-3.5 w-3.5" /> },
@@ -519,7 +564,7 @@ export const InventoryPage: React.FC<{
               </select>
             </label>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="block">
                 <span className="mb-1 block font-medium">
                   {slipForm.type === 'stocktake'
@@ -606,15 +651,15 @@ export const InventoryPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setSupModalOpen(false)}
         >
           <form
             onSubmit={handleCreateSupplier}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-3 text-xs"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-3 text-xs"
           >
-            <h2 className="text-base font-bold">Thêm nhà cung cấp</h2>
+            <h2 className="text-sm sm:text-base font-bold">Thêm nhà cung cấp</h2>
             <input
               required
               placeholder="Tên công ty / Nhà cung cấp *"

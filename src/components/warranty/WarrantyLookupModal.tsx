@@ -60,17 +60,17 @@ export const WarrantyLookupModal: React.FC<WarrantyLookupModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="warranty-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="h-5 w-5 text-[#DC2626]" aria-hidden="true" />
-            <h2 id="warranty-title" className="text-lg font-bold text-[#0F172A]">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white px-3.5 py-3 sm:px-6 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#DC2626] sm:h-5 sm:w-5" aria-hidden="true" />
+            <h2 id="warranty-title" className="truncate text-sm font-bold text-[#0F172A] sm:text-lg">
               Tra cứu đơn hàng & Bảo hành điện tử
             </h2>
           </div>
@@ -78,14 +78,14 @@ export const WarrantyLookupModal: React.FC<WarrantyLookupModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng tra cứu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#334155] hover:bg-[#F1F5F9] cursor-pointer"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#334155] hover:bg-[#F1F5F9] cursor-pointer sm:h-10 sm:w-10"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         </div>
 
-        <div className="space-y-5 p-5 sm:p-6">
-          <p className="text-sm text-[#475569]">
+        <div className="space-y-4 p-3.5 sm:space-y-5 sm:p-6">
+          <p className="text-xs leading-relaxed text-[#475569] sm:text-sm">
             Nhập mã đơn hàng (ví dụ mẫu: <strong className="font-mono">VL-260891</strong>) hoặc số
             điện thoại đã dùng khi đặt hàng (<strong className="font-mono">0908123456</strong>).
           </p>
@@ -110,32 +110,32 @@ export const WarrantyLookupModal: React.FC<WarrantyLookupModalProps> = ({
                   setSearched(true);
                 }}
                 placeholder="Nhập mã đơn hàng hoặc số điện thoại..."
-                className="h-12 w-full rounded-xl border border-[#CBD5E1] pr-4 pl-10 text-sm text-[#0F172A] focus:border-[#DC2626] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#CBD5E1] pr-3 pl-9 text-sm text-[#0F172A] focus:border-[#DC2626] focus:outline-none sm:h-12 sm:pr-4 sm:pl-10"
               />
             </div>
             <button
               type="submit"
-              className="h-12 shrink-0 rounded-xl bg-[#0F172A] px-5 text-sm font-semibold text-white hover:bg-[#DC2626] transition-colors cursor-pointer"
+              className="h-10 shrink-0 rounded-xl bg-[#0F172A] px-4 text-xs font-semibold text-white hover:bg-[#DC2626] transition-colors cursor-pointer sm:h-12 sm:px-5 sm:text-sm"
             >
               Tra cứu ngay
             </button>
           </form>
 
           {cleanInput === '' ? (
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center text-sm text-[#475569]">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 text-center text-xs text-[#475569] sm:p-6 sm:text-sm">
               Vui lòng nhập mã đơn hàng hoặc số điện thoại để bắt đầu tra cứu.
             </div>
           ) : matchedOrders.length === 0 ? (
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center text-sm text-[#475569]">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 text-center text-xs text-[#475569] sm:p-6 sm:text-sm">
               Không tìm thấy đơn hàng khớp với <strong>&ldquo;{lookupInput}&rdquo;</strong>. Bạn có
               thể gọi tổng đài <strong>1800-6868</strong> để kiểm tra trực tiếp.
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {matchedOrders.map((order) => (
                 <div
                   key={order.orderCode}
-                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-3"
+                  className="space-y-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 sm:space-y-3 sm:p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
                     <div>

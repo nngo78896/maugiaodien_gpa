@@ -243,15 +243,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       className="flex-1 bg-white"
     >
       <div className="mx-auto min-h-full w-full max-w-[1360px] bg-white">
-        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-[#E4E4E7] bg-white px-4 py-3.5 sm:px-7">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#52525B]">
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-[#E4E4E7] bg-white px-3 py-2.5 sm:gap-4 sm:px-7 sm:py-3.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#52525B] sm:gap-2 sm:text-xs">
             <button
               type="button"
               onClick={onClose}
               aria-label="Quay lại"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#27272A] hover:bg-[#F4F4F5]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#27272A] hover:bg-[#F4F4F5] sm:h-9 sm:w-9"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
             <span className="inline-flex items-center gap-1.5 font-semibold text-[#0A0A0A]">
               <BrandLogoMark brand={product.brand} size="xs" />
@@ -262,31 +262,31 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </span>
             </span>
             <span aria-hidden="true">·</span>
-            <span>{product.subCategory}</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono">Mã: {activeVariant.sku}</span>
+            <span className="truncate">{product.subCategory}</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span className="hidden font-mono sm:inline">Mã: {activeVariant.sku}</span>
           </div>
         </div>
 
-        <div className="p-4 pb-48 sm:p-7 sm:pb-32">
+        <div className="p-3 pb-28 sm:p-7 sm:pb-32">
           {/* Khu vực mua hàng chính (2 cột cân đối) */}
-          <div className="grid grid-cols-1 gap-6 lg:gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Cột trái: Ảnh sản phẩm & 3 điểm nhấn kỹ thuật */}
-            <div className="space-y-4 lg:col-span-6">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <div className="flex w-[58px] shrink-0 flex-col items-center gap-1 sm:w-[84px]">
+            <div className="space-y-3 sm:space-y-4 lg:col-span-6">
+              <div className="flex items-center gap-1.5 sm:gap-3">
+                <div className="flex w-[48px] shrink-0 flex-col items-center gap-1 sm:w-[84px]">
                   <button
                     type="button"
                     onClick={() => scrollGallery(-1)}
                     disabled={activeGalleryIndex <= 0}
                     aria-label="Xem mục trước"
-                    className="inline-flex h-7 w-full items-center justify-center rounded-md text-[#475569] hover:bg-[#F4F4F5] disabled:opacity-35"
+                    className="inline-flex h-6 w-full items-center justify-center rounded-md text-[#475569] hover:bg-[#F4F4F5] disabled:opacity-35 sm:h-7"
                   >
-                    <ChevronUp className="h-4 w-4" />
+                    <ChevronUp className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </button>
                   <div
                     ref={galleryRailRef}
-                    className="flex max-h-[320px] w-full flex-col gap-2 overflow-y-auto no-scrollbar sm:max-h-[390px]"
+                    className="flex max-h-[210px] w-full flex-col gap-1.5 overflow-y-auto no-scrollbar sm:max-h-[390px] sm:gap-2"
                   >
                     <button
                       type="button"
@@ -365,7 +365,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     <ChevronDown className="h-4 w-4" />
                   </button>
                 </div>
-                <div className="relative aspect-[4/3] min-w-0 flex-1 overflow-hidden rounded-xl border border-[#E4E4E7] bg-white sm:aspect-auto sm:h-[390px] lg:h-[440px]">
+                <div className="relative aspect-[4/3] max-h-[250px] min-w-0 flex-1 overflow-hidden rounded-xl border border-[#E4E4E7] bg-white sm:aspect-auto sm:max-h-none sm:h-[390px] lg:h-[440px]">
                   {activeGalleryIndex === 0 ? (
                     product.videoUrl ? (
                       <video
@@ -476,39 +476,39 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
 
               {/* 3 ô thông số nổi bật giúp đọc lướt cực nhanh */}
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                <div className="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-3">
-                  <div className="text-[11px] font-medium text-[#52525B]">Nguồn năng lượng</div>
-                  <div className="mt-1 text-xs font-semibold text-[#0A0A0A]">
+              <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3 sm:gap-2.5">
+                <div className="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3">
+                  <div className="text-[10.5px] font-medium text-[#52525B] sm:text-[11px]">Nguồn năng lượng</div>
+                  <div className="mt-0.5 text-xs font-semibold text-[#0A0A0A] sm:mt-1">
                     {product.highlights.powerOrVoltage}
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-3">
-                  <div className="text-[11px] font-medium text-[#52525B]">Hiệu năng</div>
-                  <div className="mt-1 text-xs font-semibold text-[#0A0A0A]">
+                <div className="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3">
+                  <div className="text-[10.5px] font-medium text-[#52525B] sm:text-[11px]">Hiệu năng</div>
+                  <div className="mt-0.5 text-xs font-semibold text-[#0A0A0A] sm:mt-1">
                     {product.highlights.performance}
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-3">
-                  <div className="text-[11px] font-medium text-[#52525B]">Trọng lượng</div>
-                  <div className="mt-1 text-xs font-semibold text-[#0A0A0A]">
+                <div className="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3">
+                  <div className="text-[10.5px] font-medium text-[#52525B] sm:text-[11px]">Trọng lượng</div>
+                  <div className="mt-0.5 text-xs font-semibold text-[#0A0A0A] sm:mt-1">
                     {product.highlights.weight}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 space-y-2 text-sm text-[#27272A]">
+              <div className="space-y-1 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 text-xs text-[#27272A] sm:space-y-2 sm:p-4 sm:text-sm">
                 <div className="font-semibold text-[#0A0A0A]">Phù hợp cho công việc:</div>
                 <p>{product.recommendedFor}</p>
               </div>
             </div>
 
             {/* Cột phải: Khối chọn biến thể, giá bán và nút đặt mua */}
-            <div className="space-y-5 lg:col-span-6">
+            <div className="space-y-4 sm:space-y-5 lg:col-span-6">
               <div>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#52525B]">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#52525B] sm:gap-3 sm:text-xs">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#0A0A0A]">
-                    <Star className="h-4 w-4 fill-[#F59E0B] text-[#F59E0B]" aria-hidden="true" />
+                    <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B] sm:h-4 sm:w-4" aria-hidden="true" />
                     {product.rating.toFixed(1)} ({product.reviewCount} đánh giá)
                   </span>
                   <span aria-hidden="true">·</span>
@@ -517,7 +517,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <span>{product.origin}</span>
                 </div>
 
-                <h1 id="pdp-title" className="mt-2 text-xl font-bold leading-snug text-[#0A0A0A] sm:text-2xl">
+                <h1 id="pdp-title" className="mt-1.5 text-lg font-bold leading-snug text-[#0A0A0A] sm:mt-2 sm:text-2xl">
                   {product.name}
                 </h1>
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#52525B]">
@@ -554,15 +554,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               {(() => {
                 const effectiveInStock = product.inStock && activeVariant.inStock;
                 return (
-                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4">
-                    <div className="flex flex-wrap items-baseline gap-3">
-                      <span className="font-mono text-2xl font-bold text-[#DC2626] tabular-nums sm:text-3xl">
+                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 sm:p-4">
+                    <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
+                      <span className="font-mono text-xl font-bold text-[#DC2626] tabular-nums sm:text-3xl">
                         {formatVND(activeVariant.price)}
                       </span>
                       {activeVariant.originalPrice &&
                         activeVariant.originalPrice > activeVariant.price && (
                           <>
-                            <span className="font-mono text-sm text-[#52525B] line-through tabular-nums">
+                            <span className="font-mono text-xs text-[#52525B] line-through tabular-nums sm:text-sm">
                               {formatVND(activeVariant.originalPrice)}
                             </span>
                             {discount && (
@@ -573,19 +573,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           </>
                         )}
                     </div>
-                    <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#27272A]">
+                    <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-[#27272A] sm:gap-4 sm:text-xs">
                       {effectiveInStock ? (
-                        <span className="inline-flex items-center gap-1.5 text-[#15803D] font-medium">
-                          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 font-medium text-[#15803D]">
+                          <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                           Còn hàng sẵn kho
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-[#DC2626] font-semibold">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#DC2626]">
                           Tạm hết hàng — Liên hệ 1800-6868 đặt trước
                         </span>
                       )}
                       <span className="inline-flex items-center gap-1.5">
-                        <ShieldCheck className="h-4 w-4 text-[#0A0A0A]" aria-hidden="true" />
+                        <ShieldCheck className="h-3.5 w-3.5 text-[#0A0A0A] sm:h-4 sm:w-4" aria-hidden="true" />
                         Kiểm tra máy trước khi trả tiền
                       </span>
                     </div>
@@ -594,11 +594,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               })()}
 
               {/* Bộ chọn cấu hình sản phẩm (Variant) */}
-              <div className="space-y-2.5">
-                <div className="text-sm font-semibold text-[#0A0A0A]">
+              <div className="space-y-2">
+                <div className="text-xs font-semibold text-[#0A0A0A] sm:text-sm">
                   Chọn cấu hình đóng gói:
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-1.5 sm:space-y-2">
                   {product.variants.map((variant) => {
                     const active = variant.id === activeVariant.id;
                     return (
@@ -606,16 +606,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         key={variant.id}
                         type="button"
                         onClick={() => setSelectedVariant(variant)}
-                        className={`flex w-full min-h-[48px] items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
+                        className={`flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-xl border p-2.5 text-left transition-colors cursor-pointer sm:min-h-[48px] sm:gap-3 sm:p-3.5 ${
                           active
                             ? 'border-[#DC2626] bg-[#FEF2F2]'
                             : 'border-[#D4D4D8] bg-white hover:bg-[#FAFAFA]'
                         }`}
                       >
-                        <span className="text-sm font-medium text-[#0A0A0A]">
+                        <span className="text-xs font-medium text-[#0A0A0A] sm:text-sm">
                           {variant.label}
                         </span>
-                        <span className="shrink-0 font-mono text-sm font-bold text-[#DC2626] tabular-nums">
+                        <span className="shrink-0 font-mono text-xs font-bold text-[#DC2626] tabular-nums sm:text-sm">
                           {formatVND(variant.price)}
                         </span>
                       </button>
@@ -625,37 +625,36 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
 
               {/* Chọn số lượng & Các nút mua hàng */}
-              <div className="space-y-3">
+              <div className="space-y-2.5 sm:space-y-3">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-sm font-semibold text-[#0A0A0A]">Số lượng:</span>
+                  <span className="text-xs font-semibold text-[#0A0A0A] sm:text-sm">Số lượng:</span>
                   <div className="inline-flex items-center rounded-lg border border-[#D4D4D8] bg-white">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       aria-label="Giảm số lượng"
-                      className="inline-flex h-11 w-11 items-center justify-center text-[#0A0A0A] hover:bg-[#F4F4F5] cursor-pointer"
+                      className="inline-flex h-9 w-9 items-center justify-center text-[#0A0A0A] hover:bg-[#F4F4F5] cursor-pointer sm:h-11 sm:w-11"
                     >
-                      <Minus className="h-4 w-4" />
+                      <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </button>
-                    <span className="w-10 text-center font-mono text-base font-semibold tabular-nums">
+                    <span className="w-8 text-center font-mono text-sm font-semibold tabular-nums sm:w-10 sm:text-base">
                       {quantity}
                     </span>
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => q + 1)}
                       aria-label="Tăng số lượng"
-                      className="inline-flex h-11 w-11 items-center justify-center text-[#0A0A0A] hover:bg-[#F4F4F5] cursor-pointer"
+                      className="inline-flex h-9 w-9 items-center justify-center text-[#0A0A0A] hover:bg-[#F4F4F5] cursor-pointer sm:h-11 sm:w-11"
                     >
-                      <Plus className="h-4 w-4" />
+                      <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </button>
                   </div>
-
                 </div>
 
                 {(() => {
                   const effectiveInStock = product.inStock && activeVariant.inStock;
                   return (
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="grid grid-cols-2 gap-2 sm:gap-3">
                       <button
                         type="button"
                         disabled={!effectiveInStock}
@@ -663,7 +662,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           onBuyNow(product, activeVariant, quantity);
                           onClose();
                         }}
-                        className={`inline-flex min-h-[48px] items-center justify-center rounded-xl px-5 py-3 text-base font-semibold text-white transition-colors ${
+                        className={`inline-flex min-h-[42px] items-center justify-center rounded-xl px-3 py-2.5 text-sm font-semibold text-white transition-colors sm:min-h-[48px] sm:px-5 sm:py-3 sm:text-base ${
                           effectiveInStock
                             ? 'bg-[#DC2626] hover:bg-[#B91C1C] cursor-pointer'
                             : 'bg-[#A1A1AA] cursor-not-allowed'
@@ -678,14 +677,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           onAddToCart(product, activeVariant, quantity);
                           onClose();
                         }}
-                        className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-5 py-3 text-base font-semibold transition-colors ${
+                        className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors sm:min-h-[48px] sm:gap-2 sm:px-5 sm:py-3 sm:text-base ${
                           effectiveInStock
                             ? 'border-[#DC2626] bg-white text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer'
                             : 'border-[#E4E4E7] bg-[#F4F4F5] text-[#71717A] cursor-not-allowed'
                         }`}
                       >
-                        <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-                        <span>{effectiveInStock ? 'Thêm vào giỏ' : 'Liên hệ 1800-6868'}</span>
+                        <ShoppingCart className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span className="truncate">{effectiveInStock ? 'Thêm vào giỏ' : 'Liên hệ 1800-6868'}</span>
                       </button>
                     </div>
                   );
@@ -695,8 +694,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </div>
           </div>
 
-          <section className="mt-10 border-t border-[#E2E8F0] pt-6" aria-labelledby="product-info-title">
-            <h3 id="product-info-title" className="mb-4 text-xl font-bold text-[#0F172A]">
+          <section className="mt-7 border-t border-[#E2E8F0] pt-5 sm:mt-10 sm:pt-6" aria-labelledby="product-info-title">
+            <h3 id="product-info-title" className="mb-3 text-lg font-bold text-[#0F172A] sm:mb-4 sm:text-xl">
               Thông tin chi tiết
             </h3>
             <div role="tablist" aria-label="Thông tin sản phẩm" className="flex border-b border-[#E2E8F0]">
@@ -705,7 +704,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 role="tab"
                 aria-selected={activeInfoTab === 'specs'}
                 onClick={() => setActiveInfoTab('specs')}
-                className={`border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
+                className={`border-b-2 px-3 py-2.5 text-xs font-semibold transition-colors sm:px-4 sm:py-3 sm:text-sm ${
                   activeInfoTab === 'specs'
                     ? 'border-[#DC2626] text-[#DC2626]'
                     : 'border-transparent text-[#52525B] hover:text-[#0A0A0A]'
@@ -718,7 +717,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 role="tab"
                 aria-selected={activeInfoTab === 'product'}
                 onClick={() => setActiveInfoTab('product')}
-                className={`border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
+                className={`border-b-2 px-3 py-2.5 text-xs font-semibold transition-colors sm:px-4 sm:py-3 sm:text-sm ${
                   activeInfoTab === 'product'
                     ? 'border-[#DC2626] text-[#DC2626]'
                     : 'border-transparent text-[#52525B] hover:text-[#0A0A0A]'
@@ -729,18 +728,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </div>
 
             {activeInfoTab === 'specs' ? (
-              <div role="tabpanel" className="mt-4 overflow-hidden rounded-xl border border-[#E2E8F0]">
-                <table className="w-full border-collapse text-left text-sm">
+              <div role="tabpanel" className="mt-3 overflow-hidden rounded-xl border border-[#E2E8F0] sm:mt-4">
+                <table className="w-full border-collapse text-left text-xs sm:text-sm">
                   <tbody>
                     {product.specs.map((spec) => (
                       <tr key={spec.label} className="bg-white">
                         <th
                           scope="row"
-                          className="w-[36%] border-b border-r border-[#E2E8F0] bg-[#F5F6F8] px-3 py-2.5 font-medium text-[#475569] sm:px-4"
+                          className="w-[40%] border-b border-r border-[#E2E8F0] bg-[#F5F6F8] px-2.5 py-2 font-medium text-[#475569] sm:w-[36%] sm:px-4 sm:py-2.5"
                         >
                           {spec.label}
                         </th>
-                        <td className="border-b border-[#E2E8F0] px-3 py-2.5 font-medium text-[#0F172A] tabular-nums sm:px-4">
+                        <td className="border-b border-[#E2E8F0] px-2.5 py-2 font-medium text-[#0F172A] tabular-nums sm:px-4 sm:py-2.5">
                           {spec.value}
                         </td>
                       </tr>
@@ -749,9 +748,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </table>
               </div>
             ) : (
-              <div role="tabpanel" className="mt-4 space-y-5">
+              <div role="tabpanel" className="mt-3 space-y-4 sm:mt-4 sm:space-y-5">
                 <div className="overflow-hidden rounded-xl border border-[#E2E8F0]">
-                  <table className="w-full border-collapse text-left text-sm">
+                  <table className="w-full border-collapse text-left text-xs sm:text-sm">
                     <tbody>
                       {[
                         ['Tên sản phẩm', product.name],
@@ -779,11 +778,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         <tr key={label}>
                           <th
                             scope="row"
-                            className="w-[36%] border-b border-r border-[#E2E8F0] bg-[#F5F6F8] px-3 py-2.5 text-left font-medium text-[#475569] sm:px-4"
+                            className="w-[40%] border-b border-r border-[#E2E8F0] bg-[#F5F6F8] px-2.5 py-2 text-left font-medium text-[#475569] sm:w-[36%] sm:px-4 sm:py-2.5"
                           >
                             {label}
                           </th>
-                          <td className="border-b border-[#E2E8F0] px-3 py-2.5 font-medium text-[#0F172A] sm:px-4">
+                          <td className="border-b border-[#E2E8F0] px-2.5 py-2 font-medium text-[#0F172A] sm:px-4 sm:py-2.5">
                             {label === 'Danh mục' && onSelectCategory ? (
                               <button
                                 type="button"
@@ -801,7 +800,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     </tbody>
                   </table>
                 </div>
-                <div className="space-y-3 text-sm leading-7 text-[#3F3F46]">
+                <div className="space-y-3 text-xs leading-6 text-[#3F3F46] sm:text-sm sm:leading-7">
                   <p>{product.shortSummary}</p>
                   {showFullProductInfo && (
                     <>
@@ -832,18 +831,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             )}
           </section>
 
-          <section className="mt-10" aria-labelledby="similar-products-title">
-            <div className="mb-4 flex items-end justify-between gap-4">
+          <section className="mt-7 sm:mt-10" aria-labelledby="similar-products-title">
+            <div className="mb-3 flex items-end justify-between gap-3 sm:mb-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#DC2626]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#DC2626] sm:text-xs">
                   Gợi ý cho bạn
                 </p>
-                <h3 id="similar-products-title" className="mt-1 text-xl font-bold text-[#0A0A0A]">
+                <h3 id="similar-products-title" className="mt-0.5 text-base font-bold text-[#0A0A0A] sm:mt-1 sm:text-xl">
                   Sản phẩm tương tự, mua kèm giá sốc
                 </h3>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
               {similarProducts.map((item) => {
                 const variant = item.variants[0];
                 return (
@@ -862,14 +861,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           className="h-full w-full"
                         />
                       </div>
-                      <div className="p-3">
-                        <span className="text-[11px] font-semibold uppercase tracking-wide text-[#71717A]">
+                      <div className="p-2.5 sm:p-3">
+                        <span className="text-[10px] font-semibold uppercase tracking-wide text-[#71717A] sm:text-[11px]">
                           {item.brand}
                         </span>
-                        <h4 className="mt-1 line-clamp-2 min-h-10 text-sm font-semibold text-[#18181B]">
+                        <h4 className="mt-0.5 line-clamp-2 min-h-8 text-xs font-semibold text-[#18181B] sm:mt-1 sm:min-h-10 sm:text-sm">
                           {item.name}
                         </h4>
-                        <span className="mt-2 block font-mono text-sm font-bold text-[#DC2626]">
+                        <span className="mt-1.5 block font-mono text-xs font-bold text-[#DC2626] sm:mt-2 sm:text-sm">
                           {formatVND(variant.price)}
                         </span>
                       </div>
@@ -972,7 +971,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E4E4E7] bg-white/95 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-3 py-3 sm:px-7">
+        <div className="mx-auto flex max-w-[1360px] flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-7 sm:py-3">
           <div className="hidden min-w-0 items-center gap-3 sm:flex">
             <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[#F4F4F5]">
               <ProductImage
@@ -993,11 +992,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </p>
             </div>
           </div>
-          <div className="ml-auto grid w-full grid-cols-2 gap-2 sm:ml-0 sm:w-auto sm:flex">
-            <div className="col-span-2 min-w-0 text-right sm:hidden">
-              <p className="truncate text-xs font-semibold text-[#18181B]">{product.name}</p>
-              <p className="font-mono text-sm font-bold text-[#DC2626]">{formatVND(activeVariant.price)}</p>
-            </div>
+          <div className="flex w-full items-center justify-between gap-2 sm:hidden">
+            <p className="min-w-0 flex-1 truncate text-xs font-semibold text-[#18181B]">{product.name}</p>
+            <p className="shrink-0 font-mono text-xs font-bold text-[#DC2626]">{formatVND(activeVariant.price)}</p>
+          </div>
+          <div className="grid w-full grid-cols-2 gap-2 sm:ml-auto sm:flex sm:w-auto">
             <button
               type="button"
               onClick={() => {
@@ -1010,7 +1009,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   setAddedBottom(false);
                 }, 1600);
               }}
-              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 text-xs font-semibold transition-all duration-200 active:scale-95 sm:px-5 sm:text-sm cursor-pointer ${
+              className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-all duration-200 active:scale-95 sm:min-h-11 sm:gap-2 sm:px-5 sm:text-sm cursor-pointer ${
                 addedBottom
                   ? 'border-[#16A34A] bg-[#F0FDF4] text-[#15803D]'
                   : 'border-[#DC2626] bg-white text-[#DC2626] hover:bg-[#FEF2F2]'
@@ -1018,12 +1017,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             >
               {addedBottom ? (
                 <>
-                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
                   <span>Đã thêm vào giỏ</span>
                 </>
               ) : (
                 <>
-                  <ShoppingCart className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <ShoppingCart className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
                   <span>Thêm vào giỏ</span>
                 </>
               )}
@@ -1034,7 +1033,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 onBuyNow(product, activeVariant, quantity);
                 onClose();
               }}
-              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#DC2626] px-3 text-xs font-semibold text-white hover:bg-[#B91C1C] sm:px-6 sm:text-sm"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#DC2626] px-3 text-xs font-semibold text-white hover:bg-[#B91C1C] sm:min-h-11 sm:px-6 sm:text-sm"
             >
               Mua ngay
             </button>

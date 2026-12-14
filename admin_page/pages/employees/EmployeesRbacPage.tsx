@@ -18,7 +18,9 @@ import {
   ErrorBanner,
   LoadingState,
 } from '../../components/common/AdminUi';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import {
   AdminEmployee,
@@ -81,6 +83,7 @@ export const EmployeesRbacPage: React.FC<{
 
   const [deleteTarget, setDeleteTarget] = useState<AdminEmployee | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const employeesPagination = usePagination(employees);
 
   const loadEmployees = useCallback(async () => {
     setLoading(true);
@@ -227,7 +230,7 @@ export const EmployeesRbacPage: React.FC<{
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Nhân viên & Phân quyền (RBAC)</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Nhân viên & Phân quyền (RBAC)</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Quản lý tài khoản nội bộ theo 6 vai trò chuẩn và tinh chỉnh quyền chi tiết trên 16 phân hệ.
           </p>
@@ -261,29 +264,29 @@ export const EmployeesRbacPage: React.FC<{
       ) : (
         <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-sm">
+            <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs sm:text-sm">
               <thead className="bg-[#FAFAFA] text-xs font-semibold uppercase text-[#52525B]">
                 <tr>
-                  <th className="px-5 py-3">Nhân viên</th>
-                  <th className="px-5 py-3">Liên hệ</th>
-                  <th className="px-5 py-3">Vai trò</th>
-                  <th className="px-5 py-3">Trạng thái</th>
-                  <th className="px-5 py-3">Đăng nhập gần nhất</th>
-                  <th className="px-5 py-3 text-right">Thao tác</th>
+                  <th className="px-3 py-2.5 sm:px-5 sm:py-3">Nhân viên</th>
+                  <th className="px-3 py-2.5 sm:px-5 sm:py-3">Liên hệ</th>
+                  <th className="px-3 py-2.5 sm:px-5 sm:py-3">Vai trò</th>
+                  <th className="px-3 py-2.5 sm:px-5 sm:py-3">Trạng thái</th>
+                  <th className="px-3 py-2.5 sm:px-5 sm:py-3">Đăng nhập gần nhất</th>
+                  <th className="px-3 py-2.5 sm:px-5 sm:py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F4F4F5]">
-                {employees.map((emp) => (
+                {employeesPagination.pagedItems.map((emp) => (
                   <tr key={emp.id} className="hover:bg-[#FAFAFA]">
-                    <td className="px-5 py-3.5">
+                    <td className="px-3 py-2.5 sm:px-5 sm:py-3.5">
                       <div className="font-semibold text-[#0A0A0A]">{emp.name}</div>
                       <div className="text-xs text-[#71717A]">{emp.email}</div>
                     </td>
-                    <td className="px-5 py-3.5 text-xs text-[#52525B] tabular-nums">
+                    <td className="px-3 py-2.5 sm:px-5 sm:py-3.5 text-xs text-[#52525B] tabular-nums whitespace-nowrap">
                       {emp.phone || '—'}
                     </td>
-                    <td className="px-5 py-3.5">
-                      <div className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#0A0A0A]">
+                    <td className="px-3 py-2.5 sm:px-5 sm:py-3.5">
+                      <div className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#0A0A0A] whitespace-nowrap">
                         <ShieldCheck className="h-3.5 w-3.5 text-[#DC2626]" />
                         <span>{ROLE_LABELS[emp.roleId]}</span>
                       </div>
@@ -293,9 +296,9 @@ export const EmployeesRbacPage: React.FC<{
                         </div>
                       )}
                     </td>
-                    <td className="px-5 py-3.5">
+                    <td className="px-3 py-2.5 sm:px-5 sm:py-3.5">
                       <span
-                        className={`inline-block rounded border px-2 py-0.5 text-xs font-medium ${
+                        className={`inline-block rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap ${
                           emp.isActive
                             ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
                             : 'border-[#FECACA] bg-[#FEF2F2] text-[#DC2626]'
@@ -304,10 +307,10 @@ export const EmployeesRbacPage: React.FC<{
                         {emp.isActive ? 'Đang hoạt động' : 'Tạm khóa'}
                       </span>
                     </td>
-                    <td className="px-5 py-3.5 text-xs text-[#52525B] tabular-nums">
+                    <td className="px-3 py-2.5 sm:px-5 sm:py-3.5 text-xs text-[#52525B] tabular-nums whitespace-nowrap">
                       {formatDateTimeVN(emp.lastLoginAt)}
                     </td>
-                    <td className="px-5 py-3.5 text-right">
+                    <td className="px-3 py-2.5 sm:px-5 sm:py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
                         {can('employees', 'edit') && (
                           <>
@@ -350,6 +353,13 @@ export const EmployeesRbacPage: React.FC<{
               </tbody>
             </table>
           </div>
+          <PaginationBar
+            page={employeesPagination.page}
+            pageSize={employeesPagination.pageSize}
+            totalItems={employeesPagination.totalItems}
+            onPageChange={employeesPagination.setPage}
+            unitLabel="nhân viên"
+          />
         </div>
       )}
 
@@ -358,13 +368,13 @@ export const EmployeesRbacPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-2.5 sm:p-4"
           onClick={() => setCreateOpen(false)}
         >
           <form
             onSubmit={handleCreateEmployee}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-xl border border-[#E4E4E7] bg-white p-6 shadow-xl space-y-4"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-xl space-y-4"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
               <h3 className="text-base font-semibold text-[#0A0A0A]">Tạo tài khoản nhân viên</h3>
@@ -468,31 +478,31 @@ export const EmployeesRbacPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-2.5 sm:p-4"
           onClick={() => setEditingEmployee(null)}
         >
           <form
             onSubmit={handleSaveEdit}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[90vh] w-full max-w-4xl flex-col rounded-xl border border-[#E4E4E7] bg-white shadow-xl"
+            className="flex max-h-[90dvh] w-full max-w-4xl flex-col rounded-xl border border-[#E4E4E7] bg-white shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#E4E4E7] px-6 py-4">
-              <div>
-                <h3 className="text-base font-semibold text-[#0A0A0A]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#E4E4E7] px-4 py-3 sm:px-6 sm:py-4">
+              <div className="min-w-0">
+                <h3 className="truncate text-sm sm:text-base font-semibold text-[#0A0A0A]">
                   Chỉnh sửa & Phân quyền: {editingEmployee.name}
                 </h3>
-                <p className="text-xs text-[#71717A]">{editingEmployee.email}</p>
+                <p className="truncate text-xs text-[#71717A]">{editingEmployee.email}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingEmployee(null)}
-                className="rounded p-1 text-[#71717A] hover:bg-[#F4F4F5] cursor-pointer"
+                className="shrink-0 rounded p-1 text-[#71717A] hover:bg-[#F4F4F5] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-5">
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
                 <label className="block text-xs font-medium text-[#0A0A0A]">
                   Họ tên
@@ -575,9 +585,9 @@ export const EmployeesRbacPage: React.FC<{
                 <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
                   <thead className="bg-[#FAFAFA] font-semibold text-[#52525B]">
                     <tr>
-                      <th className="px-4 py-2.5">Phân hệ hệ thống</th>
+                      <th className="px-2.5 py-2 sm:px-4 sm:py-2.5">Phân hệ hệ thống</th>
                       {ALL_PERMISSION_ACTIONS.map((act) => (
-                        <th key={act.id} className="px-3 py-2.5 text-center">
+                        <th key={act.id} className="px-2 py-2 sm:px-3 sm:py-2.5 text-center whitespace-nowrap">
                           {act.label}
                         </th>
                       ))}
@@ -586,13 +596,13 @@ export const EmployeesRbacPage: React.FC<{
                   <tbody className="divide-y divide-[#F4F4F5] bg-white">
                     {(Object.keys(ADMIN_MODULE_LABELS) as AdminModuleId[]).map((modId) => (
                       <tr key={modId} className="hover:bg-[#FAFAFA]">
-                        <td className="px-4 py-2.5 font-medium text-[#0A0A0A]">
+                        <td className="px-2.5 py-2 sm:px-4 sm:py-2.5 font-medium text-[#0A0A0A] whitespace-nowrap">
                           {ADMIN_MODULE_LABELS[modId]}
                         </td>
                         {ALL_PERMISSION_ACTIONS.map((act) => {
                           const checked = editMatrix[modId]?.includes(act.id) ?? false;
                           return (
-                            <td key={act.id} className="px-3 py-2.5 text-center">
+                            <td key={act.id} className="px-2 py-2 sm:px-3 sm:py-2.5 text-center">
                               <input
                                 type="checkbox"
                                 aria-label={`${ADMIN_MODULE_LABELS[modId]} - ${act.label}`}
@@ -610,7 +620,7 @@ export const EmployeesRbacPage: React.FC<{
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 border-t border-[#E4E4E7] px-6 py-4">
+            <div className="flex items-center justify-end gap-2 border-t border-[#E4E4E7] px-4 py-3 sm:px-6 sm:py-4">
               <button
                 type="button"
                 onClick={() => setEditingEmployee(null)}
@@ -635,13 +645,13 @@ export const EmployeesRbacPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-2.5 sm:p-4"
           onClick={() => setPasswordTarget(null)}
         >
           <form
             onSubmit={handleResetPassword}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-xl border border-[#E4E4E7] bg-white p-6 shadow-xl space-y-4"
+            className="w-full max-w-sm rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-xl space-y-4"
           >
             <h3 className="text-base font-semibold text-[#0A0A0A]">
               Đặt lại mật khẩu: {passwordTarget.name}

@@ -25,10 +25,10 @@ function getWarrantyExpiry(createdAt: string, warrantyMonths: number): string {
 export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({ order }) => {
   const { products: liveProducts } = useLiveCatalog();
   return (
-  <main className="mx-auto min-h-[60vh] w-full max-w-[1280px] flex-1 px-4 py-6 pb-24 sm:px-6 md:pb-6 lg:px-8">
-    <section className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
-      <h1 className="text-xl font-bold text-[#009B70] sm:text-2xl">Chi tiết đơn hàng</h1>
-      <dl className="mt-3 space-y-1.5 text-sm text-[#172033]">
+  <main className="mx-auto min-h-[60vh] w-full max-w-[1280px] flex-1 px-3 py-4 pb-16 sm:px-6 sm:py-6 md:pb-6 lg:px-8">
+    <section className="rounded-xl bg-white p-3.5 shadow-sm sm:p-6">
+      <h1 className="text-lg font-bold text-[#009B70] sm:text-2xl">Chi tiết đơn hàng</h1>
+      <dl className="mt-2.5 space-y-1.5 text-xs text-[#172033] sm:mt-3 sm:text-sm">
         <div className="flex flex-wrap gap-x-2">
           <dt>Mã đơn hàng:</dt>
           <dd className="font-semibold">{order.orderCode}</dd>

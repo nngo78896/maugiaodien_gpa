@@ -64,18 +64,18 @@ export const OrderLookupPage: React.FC<OrderLookupPageProps> = ({
   };
 
   return (
-    <main className="mx-auto min-h-[60vh] w-full max-w-[1280px] flex-1 px-4 py-6 pb-24 sm:px-6 md:pb-6 lg:px-8">
-      <div className="mb-5 flex items-center gap-2">
-        <PackageSearch className="h-6 w-6 text-[#009B70]" aria-hidden="true" />
-        <h1 className="text-xl font-bold text-[#172033] sm:text-2xl">Tra cứu đơn hàng</h1>
+    <main className="mx-auto min-h-[60vh] w-full max-w-[1280px] flex-1 px-3 py-4 pb-16 sm:px-6 sm:py-6 md:pb-6 lg:px-8">
+      <div className="mb-3.5 flex items-center gap-2 sm:mb-5">
+        <PackageSearch className="h-5 w-5 text-[#009B70] sm:h-6 sm:w-6" aria-hidden="true" />
+        <h1 className="text-lg font-bold text-[#172033] sm:text-2xl">Tra cứu đơn hàng</h1>
       </div>
 
       <form
         onSubmit={handleSearch}
-        className="mb-5 flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 sm:flex-row sm:items-end"
+        className="mb-4 flex flex-col gap-2.5 rounded-xl border border-[#E2E8F0] bg-white p-3 sm:mb-5 sm:flex-row sm:items-end sm:gap-3 sm:p-4"
       >
         <label className="min-w-0 flex-1">
-          <span className="mb-1.5 block text-sm font-semibold text-[#334155]">
+          <span className="mb-1 block text-xs font-semibold text-[#334155] sm:mb-1.5 sm:text-sm">
             Số điện thoại đặt hàng
           </span>
           <span className="relative block">
@@ -94,14 +94,14 @@ export const OrderLookupPage: React.FC<OrderLookupPageProps> = ({
               }}
               placeholder="Nhập số điện thoại đã dùng khi đặt hàng"
               aria-invalid={Boolean(error)}
-              className="h-11 w-full rounded-lg border border-[#CBD5E1] pl-10 pr-3 text-sm text-[#172033] outline-none focus:border-[#009B70] focus:ring-2 focus:ring-[#009B70]/15"
+              className="h-10 w-full rounded-lg border border-[#CBD5E1] pl-9 pr-3 text-sm text-[#172033] outline-none focus:border-[#009B70] focus:ring-2 focus:ring-[#009B70]/15 sm:h-11 sm:pl-10"
             />
           </span>
           {error && <span className="mt-1 block text-xs text-red-600">{error}</span>}
         </label>
         <button
           type="submit"
-          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#009B70] px-5 text-sm font-semibold text-white hover:bg-[#00845F]"
+          className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#009B70] px-4 text-xs font-semibold text-white hover:bg-[#00845F] sm:h-11 sm:px-5 sm:text-sm"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
           Tra cứu
@@ -109,7 +109,7 @@ export const OrderLookupPage: React.FC<OrderLookupPageProps> = ({
       </form>
 
       {verificationMessage && (
-        <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+        <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 sm:text-sm">
           {verificationMessage}
         </p>
       )}
@@ -117,22 +117,22 @@ export const OrderLookupPage: React.FC<OrderLookupPageProps> = ({
       {normalizedSubmittedPhone && (
         matchedOrders.length > 0 ? (
           <>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#16A37A] bg-white px-4 py-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F1F3F6] text-[#94A3B8]">
-                  <UserRound className="h-6 w-6" aria-hidden="true" />
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#16A37A] bg-white px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F1F3F6] text-[#94A3B8] sm:h-10 sm:w-10">
+                  <UserRound className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#172033]">{firstOrder?.customerName}</p>
-                  <p className="text-xs text-[#64748B]">{firstOrder?.customerPhone}</p>
+                  <p className="truncate text-xs font-semibold text-[#172033] sm:text-sm">{firstOrder?.customerName}</p>
+                  <p className="text-[11px] text-[#64748B] sm:text-xs">{firstOrder?.customerPhone}</p>
                 </div>
               </div>
-              <p className="text-sm font-bold text-[#172033]">
+              <p className="text-xs font-bold text-[#172033] sm:text-sm">
                 {matchedOrders.length} <span className="font-normal text-[#64748B]">đơn hàng</span>
               </p>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {visibleOrders.map((order) => {
                 const firstItem = order.items[0];
                 const product = firstItem
@@ -144,9 +144,9 @@ export const OrderLookupPage: React.FC<OrderLookupPageProps> = ({
                     key={order.orderCode}
                     type="button"
                     onClick={() => onSelectOrder(order)}
-                    className="flex w-full items-center gap-3 rounded-lg bg-white p-3 text-left shadow-sm transition hover:shadow-md sm:gap-4 sm:px-4"
+                    className="flex w-full items-center gap-2.5 rounded-lg bg-white p-2.5 text-left shadow-sm transition hover:shadow-md sm:gap-4 sm:px-4 sm:py-3"
                   >
-                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md bg-[#F1F3F6]">
+                    <div className="h-11 w-11 shrink-0 overflow-hidden rounded-md bg-[#F1F3F6] sm:h-12 sm:w-12">
                       {firstItem && (
                         <ProductImage
                           src={product?.imageUrl}
@@ -158,22 +158,22 @@ export const OrderLookupPage: React.FC<OrderLookupPageProps> = ({
                       )}
                     </div>
                     <span className="min-w-0 flex-1">
-                      <span className="block line-clamp-2 text-xs font-medium leading-relaxed text-[#172033] sm:text-sm">
+                      <span className="block line-clamp-2 text-xs font-medium leading-snug text-[#172033] sm:text-sm sm:leading-relaxed">
                         {firstItem?.productName ?? `Đơn hàng #${order.orderCode}`}
                       </span>
-                      <span className="mt-1 block text-[11px] text-[#64748B]">
+                      <span className="mt-0.5 block text-[11px] text-[#64748B]">
                         {extraItemCount > 0 ? `Và ${extraItemCount} sản phẩm khác · ` : ''}
                         {formatOrderDate(order.createdAt)}
                       </span>
-                      <span className="mt-1 inline-flex rounded bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-semibold text-[#00845F]">
+                      <span className="mt-1 inline-flex rounded bg-[#ECFDF5] px-1.5 py-0.5 text-[10px] font-semibold text-[#00845F]">
                         {order.status}
                       </span>
                     </span>
-                    <span className="flex shrink-0 flex-col items-end gap-2">
+                    <span className="flex shrink-0 flex-col items-end gap-1.5 sm:gap-2">
                       <span className="font-mono text-xs font-semibold text-[#009B70] tabular-nums sm:text-sm">
                         {formatVND(order.total)}
                       </span>
-                      <span className="rounded border border-[#16A37A] px-2 py-1 text-[10px] font-semibold text-[#00845F] sm:text-xs">
+                      <span className="rounded border border-[#16A37A] px-2 py-0.5 text-[10px] font-semibold text-[#00845F] sm:py-1 sm:text-xs">
                         Xem chi tiết
                       </span>
                     </span>

@@ -33,6 +33,7 @@ import {
 import { MultiCategorySelector } from '../../components/products/MultiCategorySelector';
 import { DataTable, DataTableColumn } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import {
   AdminBrand,
@@ -85,8 +86,6 @@ export const ProductsPage: React.FC<{
   const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'hidden'>('all');
   const [stockFilter, setStockFilter] = useState<'all' | 'in_stock' | 'low_stock' | 'out_of_stock'>('all');
   const [sortBy, setSortBy] = useState<'created_desc' | 'name_asc' | 'price_asc' | 'price_desc' | 'sales_desc'>('created_desc');
-  const [page, setPage] = useState(1);
-  const pageSize = 10;
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   // Modal tạo/sửa sản phẩm
@@ -586,14 +585,16 @@ export const ProductsPage: React.FC<{
     categoryById,
   ]);
 
-  const pagedProducts = useMemo(
-    () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
-    [filteredProducts, page]
-  );
+  const {
+    page,
+    setPage,
+    pageSize,
+    pagedItems: pagedProducts,
+  } = usePagination(filteredProducts);
 
   useEffect(() => {
     setPage(1);
-  }, [query, categoryFilter, brandFilter, statusFilter, stockFilter, sortBy]);
+  }, [query, categoryFilter, brandFilter, statusFilter, stockFilter, sortBy, setPage]);
 
   const openNewModal = () => {
     const defaultRootId = level1Categories[0]?.id ?? 'dung-cu-dung-pin';
@@ -1063,7 +1064,7 @@ export const ProductsPage: React.FC<{
       render: (p) => {
         const allBrands = Array.from(new Set([p.brand, ...(p.brands ?? [])].filter(Boolean)));
         return (
-          <div className="max-w-[280px]">
+          <div className="max-w-[200px] sm:max-w-[280px]">
             <div className="truncate font-semibold text-[#0A0A0A]">{p.name}</div>
             <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#71717A]">
               <span className="font-mono font-medium text-[#0A0A0A]">{p.sku}</span>
@@ -1089,7 +1090,7 @@ export const ProductsPage: React.FC<{
           .map((id) => categoryById.get(id)?.name ?? id);
         const zoneCount = getProductZoneIds(p.id).length;
         return (
-          <div className="max-w-[240px] space-y-1 text-xs">
+          <div className="max-w-[180px] sm:max-w-[240px] space-y-1 text-xs">
             <div className="truncate font-semibold text-[#0F172A]">{primaryLabel}</div>
             {secondaryLabels.length > 0 && (
               <div className="truncate text-[11px] text-[#64748B]" title={secondaryLabels.join(' · ')}>
@@ -1238,7 +1239,7 @@ export const ProductsPage: React.FC<{
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý sản phẩm</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Quản lý sản phẩm</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Tổng cộng <strong className="text-[#0A0A0A]">{products.length}</strong> sản phẩm (bao gồm danh mục thực tế GPA Tools).
           </p>
@@ -1285,7 +1286,7 @@ export const ProductsPage: React.FC<{
       </div>
 
       {/* Bộ lọc */}
-      <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#E4E4E7] bg-white p-4 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#E4E4E7] bg-white p-3 sm:p-4 sm:grid-cols-2 lg:grid-cols-6">
         <div className="relative lg:col-span-2">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
           <input
@@ -1299,7 +1300,7 @@ export const ProductsPage: React.FC<{
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="h-9 rounded-lg border border-[#D4D4D8] px-2.5 text-xs"
+          className="h-9 w-full rounded-lg border border-[#D4D4D8] px-2.5 text-xs"
         >
           <option value="all">Tất cả danh mục</option>
           {orderedFilterCategories.map((c) => (
@@ -1311,7 +1312,7 @@ export const ProductsPage: React.FC<{
         <select
           value={brandFilter}
           onChange={(e) => setBrandFilter(e.target.value)}
-          className="h-9 rounded-lg border border-[#D4D4D8] px-2.5 text-xs"
+          className="h-9 w-full rounded-lg border border-[#D4D4D8] px-2.5 text-xs"
         >
           <option value="all">Tất cả thương hiệu</option>
           {brandsList.map((b) => (
@@ -1323,18 +1324,18 @@ export const ProductsPage: React.FC<{
         <select
           value={stockFilter}
           onChange={(e) => setStockFilter(e.target.value as typeof stockFilter)}
-          className="h-9 rounded-lg border border-[#D4D4D8] px-2.5 text-xs"
+          className="h-9 w-full rounded-lg border border-[#D4D4D8] px-2.5 text-xs"
         >
           <option value="all">Mọi tồn kho</option>
           <option value="in_stock">Còn hàng đủ</option>
           <option value="low_stock">Sắp hết hàng</option>
           <option value="out_of_stock">Hết hàng</option>
         </select>
-        <div className="flex gap-2">
+        <div className="flex flex-col min-[380px]:flex-row gap-2">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-            className="h-9 flex-1 rounded-lg border border-[#D4D4D8] px-2 text-xs"
+            className="h-9 w-full min-[380px]:flex-1 rounded-lg border border-[#D4D4D8] px-2 text-xs"
           >
             <option value="all">Tất cả TT</option>
             <option value="published">Đang bán</option>
@@ -1343,7 +1344,7 @@ export const ProductsPage: React.FC<{
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="h-9 flex-1 rounded-lg border border-[#D4D4D8] px-2 text-xs"
+            className="h-9 w-full min-[380px]:flex-1 rounded-lg border border-[#D4D4D8] px-2 text-xs"
           >
             <option value="created_desc">Mới nhất</option>
             <option value="name_asc">Tên A-Z</option>
@@ -1356,11 +1357,11 @@ export const ProductsPage: React.FC<{
 
       {/* Thanh thao tác hàng loạt */}
       {selectedIds.length > 0 && can('products', 'edit') && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 sm:px-4 sm:py-2.5 text-xs">
           <span className="font-semibold text-[#B91C1C]">
             Đang chọn {selectedIds.length} sản phẩm
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => handleBulkToggle(true)}
@@ -1420,28 +1421,28 @@ export const ProductsPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-6"
           onClick={() => setEditingProduct(null)}
         >
           <form
             onSubmit={handleSaveProduct}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-2xl"
+            className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#E4E4E7] px-6 py-4">
-              <h2 className="text-base font-bold text-[#0A0A0A]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#E4E4E7] px-4 py-3 sm:px-6 sm:py-4">
+              <h2 className="truncate text-sm sm:text-base font-bold text-[#0A0A0A]">
                 {editingProduct.id ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới'}
               </h2>
               <button
                 type="button"
                 onClick={() => setEditingProduct(null)}
-                className="rounded-lg p-1.5 text-[#71717A] hover:bg-[#F4F4F5] cursor-pointer"
+                className="shrink-0 rounded-lg p-1.5 text-[#71717A] hover:bg-[#F4F4F5] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-4 text-xs">
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 text-xs">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="block sm:col-span-2">
                   <span className="mb-1 block font-medium text-[#0A0A0A]">Tên sản phẩm *</span>
@@ -1718,7 +1719,7 @@ export const ProductsPage: React.FC<{
                         setEditingProduct({ ...editingProduct, origin: e.target.value })
                       }
                       placeholder="Xuất xứ"
-                      className="h-9 flex-1 rounded-lg border border-[#D4D4D8] px-3"
+                      className="h-9 min-w-0 flex-1 rounded-lg border border-[#D4D4D8] px-3"
                     />
                     <input
                       type="number"
@@ -1730,7 +1731,7 @@ export const ProductsPage: React.FC<{
                           warrantyMonths: Number(e.target.value),
                         })
                       }
-                      className="h-9 w-20 rounded-lg border border-[#D4D4D8] px-2"
+                      className="h-9 w-20 shrink-0 rounded-lg border border-[#D4D4D8] px-2"
                     />
                   </div>
                 </label>
@@ -1749,7 +1750,7 @@ export const ProductsPage: React.FC<{
                           weightKg: Number(e.target.value),
                         })
                       }
-                      className="h-9 w-24 rounded-lg border border-[#D4D4D8] px-2"
+                      className="h-9 w-20 sm:w-24 shrink-0 rounded-lg border border-[#D4D4D8] px-2"
                     />
                     <input
                       value={editingProduct.dimensionsCm ?? ''}
@@ -1757,7 +1758,7 @@ export const ProductsPage: React.FC<{
                         setEditingProduct({ ...editingProduct, dimensionsCm: e.target.value })
                       }
                       placeholder="30 x 20 x 10 cm"
-                      className="h-9 flex-1 rounded-lg border border-[#D4D4D8] px-3"
+                      className="h-9 min-w-0 flex-1 rounded-lg border border-[#D4D4D8] px-3"
                     />
                   </div>
                 </label>
@@ -2168,7 +2169,7 @@ export const ProductsPage: React.FC<{
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 border-t border-[#E4E4E7] bg-[#FAFAFA] px-6 py-3.5">
+            <div className="flex items-center justify-end gap-2 border-t border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 sm:px-6 sm:py-3.5">
               <button
                 type="button"
                 onClick={() => setEditingProduct(null)}
@@ -2193,30 +2194,30 @@ export const ProductsPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setImportOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-2xl"
+            className="flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#E4E4E7] px-6 py-4">
-              <div className="flex items-center gap-2">
-                <FileSpreadsheet className="h-5 w-5 text-[#DC2626]" />
-                <h2 className="text-base font-bold text-[#0A0A0A]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#E4E4E7] px-4 py-3 sm:px-6 sm:py-4">
+              <div className="flex items-center gap-2 min-w-0">
+                <FileSpreadsheet className="h-5 w-5 shrink-0 text-[#DC2626]" />
+                <h2 className="truncate text-sm sm:text-base font-bold text-[#0A0A0A]">
                   Nhập sản phẩm hàng loạt (CSV / Excel)
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setImportOpen(false)}
-                className="rounded-lg p-1.5 text-[#71717A] hover:bg-[#F4F4F5] cursor-pointer"
+                className="shrink-0 rounded-lg p-1.5 text-[#71717A] hover:bg-[#F4F4F5] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-4 text-xs">
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4">
                 <div>
                   <div className="font-semibold text-[#0A0A0A]">Bước 1: Tải file mẫu CSV chuẩn</div>
@@ -2424,7 +2425,7 @@ export const ProductsPage: React.FC<{
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-2 border-t border-[#E4E4E7] bg-[#FAFAFA] px-6 py-3.5">
+            <div className="flex items-center justify-end gap-2 border-t border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 sm:px-6 sm:py-3.5">
               <button
                 type="button"
                 onClick={() => setImportOpen(false)}
@@ -2454,7 +2455,7 @@ export const ProductsPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => {
             setPlacementTarget(null);
             setPlacementDraft(null);
@@ -2463,14 +2464,14 @@ export const ProductsPage: React.FC<{
           <form
             onSubmit={handleSavePlacement}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-2xl text-xs"
+            className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-2xl text-xs"
           >
-            <div className="flex items-center justify-between border-b border-[#E4E4E7] px-6 py-4">
-              <div>
-                <h2 className="text-base font-bold text-[#0A0A0A]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#E4E4E7] px-4 py-3 sm:px-6 sm:py-4">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm sm:text-base font-bold text-[#0A0A0A]">
                   Quản lý vị trí hiển thị (Product Placement)
                 </h2>
-                <p className="text-[11px] text-[#71717A]">
+                <p className="truncate text-[11px] text-[#71717A]">
                   Single Product – Multiple Categories – Multiple Display Locations
                 </p>
               </div>
@@ -2480,13 +2481,13 @@ export const ProductsPage: React.FC<{
                   setPlacementTarget(null);
                   setPlacementDraft(null);
                 }}
-                className="rounded-lg p-1.5 text-[#71717A] hover:bg-[#F4F4F5] cursor-pointer"
+                className="shrink-0 rounded-lg p-1.5 text-[#71717A] hover:bg-[#F4F4F5] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4">
               {/* Header thông tin Product Master */}
               <div className="flex items-center gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3.5">
                 <AdminThumbnail src={placementTarget.imageUrl} alt={placementTarget.name} size="md" />
@@ -2725,7 +2726,7 @@ export const ProductsPage: React.FC<{
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 border-t border-[#E4E4E7] bg-[#FAFAFA] px-6 py-3.5">
+            <div className="flex items-center justify-end gap-2 border-t border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 sm:px-6 sm:py-3.5">
               <button
                 type="button"
                 onClick={() => {

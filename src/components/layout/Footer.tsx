@@ -310,8 +310,8 @@ export const Footer: React.FC<FooterProps> = ({
       {/* Chức năng: Phần thân chính của Footer gồm 4 cột cân đối + khối Cửa hàng gần bạn tương tác bản đồ. */}
       {/* Liên quan: `PaymentMethodTiles`, `SHOWROOMS`, `openPolicyInfo`, `scrollToElement`. */}
       {/* Vị trí: frontend/src/components/layout/Footer.tsx */}
-      <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-[1360px] px-3 py-6 sm:px-6 sm:py-10 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {/* Chức năng: Cột 1 — Thông tin Công Ty TNHH Gia Phúc Ân, nút kết nối duy nhất Facebook và dải tem chứng nhận pháp lý. */}
           {/* Liên quan: Ảnh mẫu thứ 3 và yêu cầu chỉ giữ logo Facebook trong Kết nối với GPA Tools. */}
           {/* Vị trí: frontend/src/components/layout/Footer.tsx */}
@@ -698,9 +698,9 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Vị trí: frontend/src/components/layout/Footer.tsx */}
         <div
           id="showrooms"
-          className="mt-8 rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 sm:p-5"
+          className="mt-6 rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 sm:mt-8 sm:p-5"
         >
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2 lg:max-w-md">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-[#DC2626]" aria-hidden="true" />
@@ -718,13 +718,13 @@ export const Footer: React.FC<FooterProps> = ({
                 {activeShowroom.label}
               </div>
 
-              <div className="rounded-xl border border-[#E4E4E7] bg-white p-3 text-xs space-y-1.5">
+              <div className="rounded-xl border border-[#E4E4E7] bg-white p-2.5 sm:p-3 text-xs space-y-1.5">
                 <div className="font-bold text-[#0A0A0A]">{activeShowroom.address}</div>
                 <div className="flex items-center gap-1.5 text-[#52525B]">
-                  <Clock className="h-3.5 w-3.5 text-[#DC2626]" aria-hidden="true" />
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-[#DC2626]" aria-hidden="true" />
                   <span>{activeShowroom.hours}</span>
                 </div>
-                <div className="flex items-center justify-between pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <a
                     href={`tel:${activeShowroom.phone}`}
                     className="inline-flex items-center gap-1 font-mono font-bold text-[#0A0A0A] hover:text-[#DC2626]"
@@ -751,7 +751,7 @@ export const Footer: React.FC<FooterProps> = ({
                 title={`Bản đồ Showroom GPA Tools ${activeShowroom.city}`}
                 src={osmEmbedUrl}
                 loading="lazy"
-                className="h-48 sm:h-56 w-full border-0"
+                className="h-40 sm:h-56 w-full border-0"
               />
             </div>
           </div>
@@ -779,8 +779,8 @@ export const Footer: React.FC<FooterProps> = ({
       {/* Chức năng: Dải chân xám dưới cùng hiển thị thông tin pháp lý doanh nghiệp. */}
       {/* Liên quan: Thông tin liên hệ của Công Ty TNHH Gia Phúc Ân. */}
       {/* Vị trí: frontend/src/components/layout/Footer.tsx */}
-      <div className="border-t border-[#E4E4E7] bg-[#F4F4F5] py-7 text-[#52525B]">
-        <div className="mx-auto max-w-[1360px] px-4 text-center sm:px-6 lg:px-8">
+      <div className="border-t border-[#E4E4E7] bg-[#F4F4F5] py-5 sm:py-7 text-[#52525B]">
+        <div className="mx-auto max-w-[1360px] px-3 text-center sm:px-6 lg:px-8">
           {/* Chức năng: Thông tin pháp lý doanh nghiệp đồng bộ với địa chỉ và thông tin liên hệ của Công Ty TNHH Gia Phúc Ân. */}
           {/* Liên quan: Thông tin cột 1 của `Footer` và liên kết `/sitemap.xml`. */}
           {/* Vị trí: frontend/src/components/layout/Footer.tsx */}
@@ -811,11 +811,11 @@ export const Footer: React.FC<FooterProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="footer-policy-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
           onClick={() => setActivePolicyModal(null)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[#E4E4E7] bg-white p-5 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">

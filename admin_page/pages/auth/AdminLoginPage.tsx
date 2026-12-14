@@ -63,28 +63,28 @@ export const AdminLoginPage: React.FC<{
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] flex flex-col justify-center px-4 py-10">
+    <div className="min-h-screen bg-[#FAFAFA] flex flex-col justify-center px-3 py-6 sm:px-4 sm:py-10">
       <div className="mx-auto w-full max-w-md">
         <button
           type="button"
           onClick={onBackStorefront}
-          className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] hover:text-[#DC2626] cursor-pointer"
+          className="mb-4 sm:mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] hover:text-[#DC2626] cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Quay về website bán hàng GPA Tools</span>
         </button>
 
-        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-6 sm:p-8 shadow-sm">
-          <div className="flex items-center gap-3 border-b border-[#F4F4F5] pb-5">
+        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-8 shadow-sm">
+          <div className="flex items-center gap-3 border-b border-[#F4F4F5] pb-4 sm:pb-5">
             <img
               src="/assets/aistudio/Thi_t_k__ch_a_c__t_n_08ed3828.png"
               alt="Logo GPA Tools"
               width={1964}
               height={1964}
-              className="h-14 w-14 shrink-0 object-contain"
+              className="h-11 w-11 sm:h-14 sm:w-14 shrink-0 object-contain"
             />
-            <div>
-              <h1 className="text-lg font-bold text-[#0A0A0A]">
+            <div className="min-w-0">
+              <h1 className="text-base sm:text-lg font-bold text-[#0A0A0A]">
                 {isFirstRunSetup
                   ? 'Thiết lập Quản trị viên đầu tiên'
                   : 'Đăng nhập GPA Admin'}

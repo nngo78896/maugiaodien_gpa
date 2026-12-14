@@ -18,7 +18,9 @@ import {
   StatCard,
 } from '../../components/common/AdminUi';
 import { AdminThumbnail } from '../../components/common/AdminImageField';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import {
   AdminCustomer,
@@ -105,6 +107,25 @@ export const ReportsCenterPage: React.FC<{
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  const ordersPagination = usePagination(data?.financeSummary.ordersInRange ?? []);
+  const empPagination = usePagination(data?.employeeStats ?? []);
+  const topCustomersPagination = usePagination(data?.topCustomers ?? []);
+  const topProductsPagination = usePagination(data?.topSellingProducts ?? []);
+
+  useEffect(() => {
+    ordersPagination.setPage(1);
+    empPagination.setPage(1);
+    topCustomersPagination.setPage(1);
+    topProductsPagination.setPage(1);
+  }, [
+    range,
+    activeTab,
+    ordersPagination.setPage,
+    empPagination.setPage,
+    topCustomersPagination.setPage,
+    topProductsPagination.setPage,
+  ]);
+
   const loadReports = useCallback(async () => {
     setLoading(true);
     setError('');
@@ -186,7 +207,7 @@ export const ReportsCenterPage: React.FC<{
       {/* Tiêu đề & hành động */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Trung tâm Báo cáo tổng hợp</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Trung tâm Báo cáo tổng hợp</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Tách riêng bộ báo cáo đối soát sổ sách cho Kế toán và báo cáo hiệu quả kinh doanh cho Chủ cửa hàng.
           </p>
@@ -224,12 +245,12 @@ export const ReportsCenterPage: React.FC<{
       </div>
 
       {/* Tabs đối tượng báo cáo + kỳ báo cáo */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7] pb-3 print:hidden">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-[#E4E4E7] pb-3 print:hidden">
+        <div className="flex w-full sm:w-auto items-center gap-2 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setActiveTab('accountant')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 sm:px-3.5 py-2 text-xs font-semibold cursor-pointer ${
               activeTab === 'accountant'
                 ? 'bg-[#DC2626] text-white'
                 : 'border border-[#E4E4E7] bg-white text-[#52525B] hover:text-[#0A0A0A]'
@@ -241,7 +262,7 @@ export const ReportsCenterPage: React.FC<{
           <button
             type="button"
             onClick={() => setActiveTab('owner')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 sm:px-3.5 py-2 text-xs font-semibold cursor-pointer ${
               activeTab === 'owner'
                 ? 'bg-[#DC2626] text-white'
                 : 'border border-[#E4E4E7] bg-white text-[#52525B] hover:text-[#0A0A0A]'
@@ -252,13 +273,13 @@ export const ReportsCenterPage: React.FC<{
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex w-full sm:w-auto items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap">
           {PERIOD_OPTIONS.map((p) => (
             <button
               key={p.id}
               type="button"
               onClick={() => setRange(p.id)}
-              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
                 range === p.id
                   ? 'bg-[#0A0A0A] text-white'
                   : 'border border-[#E4E4E7] bg-white text-[#52525B] hover:text-[#0A0A0A]'
@@ -288,7 +309,7 @@ export const ReportsCenterPage: React.FC<{
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <StatCard
               label="Doanh thu đặt hàng"
               value={formatCurrencyVND(data.financeSummary.orderedRevenue)}
@@ -345,7 +366,7 @@ export const ReportsCenterPage: React.FC<{
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F4F4F5]">
-                  {data.financeSummary.ordersInRange.map((ord) => (
+                  {ordersPagination.pagedItems.map((ord) => (
                     <tr key={ord.id} className="hover:bg-[#FAFAFA]">
                       <td className="px-4 py-3 font-semibold text-[#0A0A0A]">
                         {ord.orderCode}
@@ -391,6 +412,13 @@ export const ReportsCenterPage: React.FC<{
                 </tbody>
               </table>
             </div>
+            <PaginationBar
+              page={ordersPagination.page}
+              pageSize={ordersPagination.pageSize}
+              totalItems={ordersPagination.totalItems}
+              onPageChange={ordersPagination.setPage}
+              unitLabel="đơn hàng"
+            />
           </div>
         </div>
       )}
@@ -398,7 +426,7 @@ export const ReportsCenterPage: React.FC<{
       {data && activeTab === 'owner' && (
         <div className="space-y-6">
           {/* Định giá tồn kho & chỉ số điều hành */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
               label="Tổng đơn vị hàng tồn kho"
               value={formatNumberVN(data.inventoryValuation.totalUnits)}
@@ -428,84 +456,108 @@ export const ReportsCenterPage: React.FC<{
           </div>
 
           {/* Hiệu suất nhân viên + Top khách hàng */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
-              <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3.5">
-                <h2 className="text-sm font-semibold text-[#0A0A0A]">
-                  Hiệu suất xử lý đơn theo nhân viên
-                </h2>
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
+            <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
+              <div>
+                <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-3 sm:px-5 sm:py-3.5">
+                  <h2 className="text-sm font-semibold text-[#0A0A0A]">
+                    Hiệu suất xử lý đơn theo nhân viên
+                  </h2>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
+                    <thead className="bg-white font-semibold uppercase text-[#52525B]">
+                      <tr>
+                        <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Nhân viên</th>
+                        <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Vai trò</th>
+                        <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Đơn phụ trách</th>
+                        <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Doanh số xử lý</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F4F4F5]">
+                      {empPagination.pagedItems.map((emp) => (
+                        <tr key={emp.id} className="hover:bg-[#FAFAFA]">
+                          <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium text-[#0A0A0A]">{emp.name}</td>
+                          <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[#52525B] whitespace-nowrap">{ROLE_LABELS[emp.roleId]}</td>
+                          <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right tabular-nums">{emp.ordersHandled}</td>
+                          <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right font-semibold text-[#DC2626] tabular-nums whitespace-nowrap">
+                            {formatCurrencyVND(emp.revenueHandled)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
-                <thead className="bg-white font-semibold uppercase text-[#52525B]">
-                  <tr>
-                    <th className="px-4 py-3">Nhân viên</th>
-                    <th className="px-4 py-3">Vai trò</th>
-                    <th className="px-4 py-3 text-right">Đơn phụ trách</th>
-                    <th className="px-4 py-3 text-right">Doanh số xử lý</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#F4F4F5]">
-                  {data.employeeStats.map((emp) => (
-                    <tr key={emp.id} className="hover:bg-[#FAFAFA]">
-                      <td className="px-4 py-3 font-medium text-[#0A0A0A]">{emp.name}</td>
-                      <td className="px-4 py-3 text-[#52525B]">{ROLE_LABELS[emp.roleId]}</td>
-                      <td className="px-4 py-3 text-right tabular-nums">{emp.ordersHandled}</td>
-                      <td className="px-4 py-3 text-right font-semibold text-[#DC2626] tabular-nums">
-                        {formatCurrencyVND(emp.revenueHandled)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <PaginationBar
+                compact
+                page={empPagination.page}
+                pageSize={empPagination.pageSize}
+                totalItems={empPagination.totalItems}
+                onPageChange={empPagination.setPage}
+                unitLabel="nhân viên"
+              />
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
-              <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3.5">
-                <h2 className="text-sm font-semibold text-[#0A0A0A]">
-                  Top khách hàng đóng góp doanh số
-                </h2>
+            <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
+              <div>
+                <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-3 sm:px-5 sm:py-3.5">
+                  <h2 className="text-sm font-semibold text-[#0A0A0A]">
+                    Top khách hàng đóng góp doanh số
+                  </h2>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
+                    <thead className="bg-white font-semibold uppercase text-[#52525B]">
+                      <tr>
+                        <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Khách hàng</th>
+                        <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Nhóm</th>
+                        <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Số đơn</th>
+                        <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Tổng chi tiêu</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F4F4F5]">
+                      {topCustomersPagination.pagedItems.map((cust) => (
+                        <tr key={cust.id} className="hover:bg-[#FAFAFA]">
+                          <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium text-[#0A0A0A]">
+                            {cust.name}
+                            {cust.isDemoData && (
+                              <span className="ml-1.5 rounded bg-[#FFFBEB] px-1 py-0.5 text-[10px] text-[#B45309]">
+                                Demo
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[#52525B] whitespace-nowrap">
+                            {cust.group === 'enterprise'
+                              ? 'Doanh nghiệp'
+                              : cust.group === 'loyal'
+                                ? 'Thân thiết'
+                                : 'Khách lẻ'}
+                          </td>
+                          <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right tabular-nums">{cust.totalOrders}</td>
+                          <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right font-semibold text-[#15803D] tabular-nums whitespace-nowrap">
+                            {formatCurrencyVND(cust.totalSpent)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
-                <thead className="bg-white font-semibold uppercase text-[#52525B]">
-                  <tr>
-                    <th className="px-4 py-3">Khách hàng</th>
-                    <th className="px-4 py-3">Nhóm</th>
-                    <th className="px-4 py-3 text-right">Số đơn</th>
-                    <th className="px-4 py-3 text-right">Tổng chi tiêu</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#F4F4F5]">
-                  {data.topCustomers.map((cust) => (
-                    <tr key={cust.id} className="hover:bg-[#FAFAFA]">
-                      <td className="px-4 py-3 font-medium text-[#0A0A0A]">
-                        {cust.name}
-                        {cust.isDemoData && (
-                          <span className="ml-1.5 rounded bg-[#FFFBEB] px-1 py-0.5 text-[10px] text-[#B45309]">
-                            Demo
-                          </span>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 text-[#52525B]">
-                        {cust.group === 'enterprise'
-                          ? 'Doanh nghiệp'
-                          : cust.group === 'loyal'
-                            ? 'Thân thiết'
-                            : 'Khách lẻ'}
-                      </td>
-                      <td className="px-4 py-3 text-right tabular-nums">{cust.totalOrders}</td>
-                      <td className="px-4 py-3 text-right font-semibold text-[#15803D] tabular-nums">
-                        {formatCurrencyVND(cust.totalSpent)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <PaginationBar
+                compact
+                page={topCustomersPagination.page}
+                pageSize={topCustomersPagination.pageSize}
+                totalItems={topCustomersPagination.totalItems}
+                onPageChange={topCustomersPagination.setPage}
+                unitLabel="khách hàng"
+              />
             </div>
           </div>
 
           {/* Top 10 sản phẩm bán chạy */}
           <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
-            <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3.5">
+            <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-3 sm:px-5 sm:py-3.5">
               <h2 className="text-sm font-semibold text-[#0A0A0A]">
                 Top 10 sản phẩm bán chạy (Dữ liệu catalog)
               </h2>
@@ -514,29 +566,29 @@ export const ReportsCenterPage: React.FC<{
               <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
                 <thead className="bg-white font-semibold uppercase text-[#52525B]">
                   <tr>
-                    <th className="px-4 py-3">Hình ảnh</th>
-                    <th className="px-4 py-3">SKU</th>
-                    <th className="px-4 py-3">Tên sản phẩm</th>
-                    <th className="px-4 py-3">Thương hiệu</th>
-                    <th className="px-4 py-3 text-right">Giá bán</th>
-                    <th className="px-4 py-3 text-right">Tồn kho</th>
-                    <th className="px-4 py-3 text-right">Lượt bán</th>
-                    <th className="px-4 py-3 text-right">Doanh số ước tính</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Hình ảnh</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">SKU</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Tên sản phẩm</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Thương hiệu</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Giá bán</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Tồn kho</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Lượt bán</th>
+                    <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Doanh số ước tính</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F4F4F5]">
-                  {data.topSellingProducts.map((p) => (
+                  {topProductsPagination.pagedItems.map((p) => (
                     <tr key={p.id} className="hover:bg-[#FAFAFA]">
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <AdminThumbnail src={p.imageUrl} alt={p.name} size="xs" />
                       </td>
-                      <td className="px-4 py-3 font-mono text-[#52525B]">{p.sku}</td>
-                      <td className="px-4 py-3 font-medium text-[#0A0A0A]">{p.name}</td>
-                      <td className="px-4 py-3 text-[#52525B]">{p.brand}</td>
-                      <td className="px-4 py-3 text-right tabular-nums">{formatCurrencyVND(p.price)}</td>
-                      <td className="px-4 py-3 text-right tabular-nums">{p.stockQuantity}</td>
-                      <td className="px-4 py-3 text-right font-semibold tabular-nums">{p.salesCount}</td>
-                      <td className="px-4 py-3 text-right font-semibold text-[#DC2626] tabular-nums">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-mono text-[#52525B]">{p.sku}</td>
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium text-[#0A0A0A]">{p.name}</td>
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[#52525B]">{p.brand}</td>
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right tabular-nums whitespace-nowrap">{formatCurrencyVND(p.price)}</td>
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right tabular-nums">{p.stockQuantity}</td>
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right font-semibold tabular-nums">{p.salesCount}</td>
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right font-semibold text-[#DC2626] tabular-nums whitespace-nowrap">
                         {formatCurrencyVND(p.price * p.salesCount)}
                       </td>
                     </tr>
@@ -544,6 +596,13 @@ export const ReportsCenterPage: React.FC<{
                 </tbody>
               </table>
             </div>
+            <PaginationBar
+              page={topProductsPagination.page}
+              pageSize={topProductsPagination.pageSize}
+              totalItems={topProductsPagination.totalItems}
+              onPageChange={topProductsPagination.setPage}
+              unitLabel="sản phẩm"
+            />
           </div>
         </div>
       )}

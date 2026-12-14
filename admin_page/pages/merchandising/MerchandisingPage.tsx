@@ -31,7 +31,9 @@ import {
   LoadingState,
 } from '../../components/common/AdminUi';
 import { AdminThumbnail } from '../../components/common/AdminImageField';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch, adminV1Fetch } from '../../services/apiClient';
 import {
   AdminBrand,
@@ -200,7 +202,7 @@ export const MerchandisingPage: React.FC<{
     setAuditLoading(true);
     setAuditError('');
     try {
-      const params = new URLSearchParams({ limit: '50', sort_by: 'position', sort_order: 'asc' });
+      const params = new URLSearchParams({ limit: '100', sort_by: 'position', sort_order: 'asc' });
       if (auditFilters.status) params.set('status', auditFilters.status);
       if (auditFilters.schedule_status) params.set('schedule_status', auditFilters.schedule_status);
       if (auditFilters.product_status) params.set('product_status', auditFilters.product_status);
@@ -255,6 +257,24 @@ export const MerchandisingPage: React.FC<{
       return true;
     });
   }, [zones, scopeFilter, zoneQuery]);
+
+  const zonesPagination = usePagination(visibleZones);
+  const draftItems = useMemo(() => draftZone?.items ?? [], [draftZone]);
+  const draftItemsPagination = usePagination(draftItems);
+  const auditPagination = usePagination(auditItems);
+
+  useEffect(() => {
+    zonesPagination.setPage(1);
+  }, [scopeFilter, zoneQuery, zonesPagination.setPage]);
+
+  useEffect(() => {
+    draftItemsPagination.setPage(1);
+    auditPagination.setPage(1);
+  }, [selectedZoneId, draftItemsPagination.setPage, auditPagination.setPage]);
+
+  useEffect(() => {
+    auditPagination.setPage(1);
+  }, [auditFilters, auditPagination.setPage]);
 
   const pickerMatches = useMemo(() => {
     const q = normalizeTextVN(productQuery);
@@ -462,8 +482,8 @@ export const MerchandisingPage: React.FC<{
       />
 
       {/* Bộ lọc phạm vi + Tìm kiếm khu vực */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-1 text-xs">
+      <div className="flex flex-col gap-2.5 sm:gap-3 rounded-xl border border-[#E2E8F0] bg-white p-2.5 sm:p-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full sm:w-auto items-center gap-1 overflow-x-auto no-scrollbar sm:flex-wrap text-xs">
           {(['all', 'homepage', 'brand', 'category', 'campaign'] as const).map((sc) => {
             const active = scopeFilter === sc;
             const count =
@@ -473,7 +493,7 @@ export const MerchandisingPage: React.FC<{
                 key={sc}
                 type="button"
                 onClick={() => setScopeFilter(sc)}
-                className={`rounded-lg px-3 py-1.5 font-medium whitespace-nowrap cursor-pointer transition-colors ${
+                className={`shrink-0 rounded-lg px-2.5 sm:px-3 py-1.5 font-medium whitespace-nowrap cursor-pointer transition-colors ${
                   active
                     ? 'bg-[#0F172A] text-white'
                     : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
@@ -504,7 +524,7 @@ export const MerchandisingPage: React.FC<{
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Cột trái: Danh sách khu vực trưng bày */}
           <div className="lg:col-span-4 space-y-2">
-            {visibleZones.map((zone) => {
+            {zonesPagination.pagedItems.map((zone) => {
               const active = zone.id === selectedZoneId;
               const fullIdx = zones.findIndex((z) => z.id === zone.id);
               return (
@@ -578,6 +598,18 @@ export const MerchandisingPage: React.FC<{
                 </div>
               );
             })}
+            {visibleZones.length > 0 && (
+              <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+                <PaginationBar
+                  compact
+                  page={zonesPagination.page}
+                  pageSize={zonesPagination.pageSize}
+                  totalItems={zonesPagination.totalItems}
+                  onPageChange={zonesPagination.setPage}
+                  unitLabel="khu vực"
+                />
+              </div>
+            )}
           </div>
 
           {/* Cột phải: Hai tab Cấu hình & Giám sát API v1 */}
@@ -590,11 +622,11 @@ export const MerchandisingPage: React.FC<{
                 </p>
               </div>
             ) : (
-              <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-5 text-xs">
+              <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 sm:p-5 space-y-4 sm:space-y-5 text-xs">
                 {/* Header khu vực đang chọn */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F1F5F9] pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-[#F1F5F9] pb-3.5 sm:pb-4">
                   <div className="min-w-0">
-                    <div className="text-base font-bold text-[#0F172A]">{draftZone.title}</div>
+                    <div className="text-sm sm:text-base font-bold text-[#0F172A]">{draftZone.title}</div>
                     <div className="mt-0.5 text-[11px] text-[#64748B]">
                       Code API:{' '}
                       <span className="font-mono font-medium text-[#0F172A]">
@@ -620,7 +652,7 @@ export const MerchandisingPage: React.FC<{
                         type="button"
                         disabled={saving}
                         onClick={handleSaveZone}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 py-1.5 font-medium text-white hover:bg-[#B91C1C] disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-3.5 sm:px-4 py-1.5 font-medium text-white hover:bg-[#B91C1C] disabled:opacity-50 whitespace-nowrap cursor-pointer"
                       >
                         <Save className="h-3.5 w-3.5" />
                         <span>{saving ? 'Đang lưu...' : 'Lưu vị trí hiển thị'}</span>
@@ -630,11 +662,11 @@ export const MerchandisingPage: React.FC<{
                 </div>
 
                 {/* Chuyển đổi Tab Cấu hình / Giám sát API v1 */}
-                <div className="flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1 w-fit">
+                <div className="flex w-full sm:w-fit items-center gap-1 overflow-x-auto no-scrollbar rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1">
                   <button
                     type="button"
                     onClick={() => setActiveTab('config')}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium cursor-pointer transition-colors ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 sm:px-3 py-1.5 font-medium cursor-pointer transition-colors ${
                       activeTab === 'config'
                         ? 'bg-white text-[#0F172A] shadow-xs'
                         : 'text-[#64748B] hover:text-[#0F172A]'
@@ -646,7 +678,7 @@ export const MerchandisingPage: React.FC<{
                   <button
                     type="button"
                     onClick={() => setActiveTab('audit')}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium cursor-pointer transition-colors ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 sm:px-3 py-1.5 font-medium cursor-pointer transition-colors ${
                       activeTab === 'audit'
                         ? 'bg-white text-[#0F172A] shadow-xs'
                         : 'text-[#64748B] hover:text-[#0F172A]'
@@ -920,115 +952,127 @@ export const MerchandisingPage: React.FC<{
                               : 'Tìm kiếm phía trên để gắn sản phẩm.'}
                           </div>
                         ) : (
-                          draftZone.items.map((it, idx) => {
-                            const prod = productById.get(it.productId);
-                            return (
-                              <div
-                                key={it.productId}
-                                className={`rounded-lg border p-2.5 bg-white space-y-2 ${
-                                  it.isEnabled ? 'border-[#E2E8F0]' : 'border-[#E2E8F0] opacity-65'
-                                }`}
-                              >
-                                <div className="flex items-center justify-between gap-2">
-                                  <div className="flex items-center gap-2.5 min-w-0">
-                                    <span className="w-5 text-center font-mono font-bold text-[#64748B] tabular-nums">
-                                      {idx + 1}
-                                    </span>
-                                    <AdminThumbnail
-                                      src={prod?.imageUrl}
-                                      alt={prod?.name ?? it.productId}
-                                      size="sm"
-                                    />
-                                    <div className="min-w-0">
-                                      <div className="truncate font-semibold text-[#0F172A]">
-                                        {prod?.name ?? `Sản phẩm (${it.productId})`}
+                          <>
+                            {draftItemsPagination.pagedItems.map((it, localIdx) => {
+                              const idx = draftItemsPagination.offset + localIdx;
+                              const prod = productById.get(it.productId);
+                              return (
+                                <div
+                                  key={it.productId}
+                                  className={`rounded-lg border p-2.5 bg-white space-y-2 ${
+                                    it.isEnabled ? 'border-[#E2E8F0]' : 'border-[#E2E8F0] opacity-65'
+                                  }`}
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                      <span className="w-5 text-center font-mono font-bold text-[#64748B] tabular-nums">
+                                        {idx + 1}
+                                      </span>
+                                      <AdminThumbnail
+                                        src={prod?.imageUrl}
+                                        alt={prod?.name ?? it.productId}
+                                        size="sm"
+                                      />
+                                      <div className="min-w-0">
+                                        <div className="truncate font-semibold text-[#0F172A]">
+                                          {prod?.name ?? `Sản phẩm (${it.productId})`}
+                                        </div>
+                                        <div className="text-[11px] text-[#64748B] tabular-nums">
+                                          {prod ? (
+                                            <>
+                                              <span className="font-mono">{prod.sku}</span> · {prod.brand} ·{' '}
+                                              {formatCurrencyVND(prod.price)}
+                                            </>
+                                          ) : (
+                                            it.productId
+                                          )}
+                                        </div>
                                       </div>
-                                      <div className="text-[11px] text-[#64748B] tabular-nums">
-                                        {prod ? (
-                                          <>
-                                            <span className="font-mono">{prod.sku}</span> · {prod.brand} ·{' '}
-                                            {formatCurrencyVND(prod.price)}
-                                          </>
+                                    </div>
+
+                                    <div className="flex shrink-0 items-center gap-1">
+                                      <button
+                                        type="button"
+                                        disabled={idx === 0}
+                                        onClick={() => moveDraftItem(idx, -1)}
+                                        title="Đưa lên"
+                                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E2E8F0] hover:border-[#0F172A] disabled:opacity-35 cursor-pointer"
+                                      >
+                                        <ArrowUp className="h-3.5 w-3.5" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        disabled={idx === draftZone.items.length - 1}
+                                        onClick={() => moveDraftItem(idx, 1)}
+                                        title="Đưa xuống"
+                                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E2E8F0] hover:border-[#0F172A] disabled:opacity-35 cursor-pointer"
+                                      >
+                                        <ArrowDown className="h-3.5 w-3.5" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleDraftItem(it.productId)}
+                                        title={it.isEnabled ? 'Tạm ẩn khỏi vị trí này' : 'Bật hiển thị'}
+                                        className={`inline-flex h-7 w-7 items-center justify-center rounded border cursor-pointer ${
+                                          it.isEnabled
+                                            ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
+                                            : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B]'
+                                        }`}
+                                      >
+                                        {it.isEnabled ? (
+                                          <Eye className="h-3.5 w-3.5" />
                                         ) : (
-                                          it.productId
+                                          <EyeOff className="h-3.5 w-3.5" />
                                         )}
-                                      </div>
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => removeDraftItem(it.productId)}
+                                        title="Gỡ khỏi vị trí trưng bày"
+                                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E2E8F0] text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
+                                      >
+                                        <X className="h-3.5 w-3.5" />
+                                      </button>
                                     </div>
                                   </div>
 
-                                  <div className="flex shrink-0 items-center gap-1">
-                                    <button
-                                      type="button"
-                                      disabled={idx === 0}
-                                      onClick={() => moveDraftItem(idx, -1)}
-                                      title="Đưa lên"
-                                      className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E2E8F0] hover:border-[#0F172A] disabled:opacity-35 cursor-pointer"
-                                    >
-                                      <ArrowUp className="h-3.5 w-3.5" />
-                                    </button>
-                                    <button
-                                      type="button"
-                                      disabled={idx === draftZone.items.length - 1}
-                                      onClick={() => moveDraftItem(idx, 1)}
-                                      title="Đưa xuống"
-                                      className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E2E8F0] hover:border-[#0F172A] disabled:opacity-35 cursor-pointer"
-                                    >
-                                      <ArrowDown className="h-3.5 w-3.5" />
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => toggleDraftItem(it.productId)}
-                                      title={it.isEnabled ? 'Tạm ẩn khỏi vị trí này' : 'Bật hiển thị'}
-                                      className={`inline-flex h-7 w-7 items-center justify-center rounded border cursor-pointer ${
-                                        it.isEnabled
-                                          ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
-                                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B]'
-                                      }`}
-                                    >
-                                      {it.isEnabled ? (
-                                        <Eye className="h-3.5 w-3.5" />
-                                      ) : (
-                                        <EyeOff className="h-3.5 w-3.5" />
-                                      )}
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => removeDraftItem(it.productId)}
-                                      title="Gỡ khỏi vị trí trưng bày"
-                                      className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E2E8F0] text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
-                                    >
-                                      <X className="h-3.5 w-3.5" />
-                                    </button>
+                                  <div className="grid grid-cols-1 gap-2 sm:pl-7 sm:grid-cols-2">
+                                    <label className="flex flex-col min-[420px]:flex-row min-[420px]:items-center gap-1 sm:gap-1.5 text-[11px] text-[#475569]">
+                                      <span className="shrink-0">Bắt đầu:</span>
+                                      <input
+                                        type="datetime-local"
+                                        value={toDatetimeLocalValue(it.startAt)}
+                                        onChange={(e) =>
+                                          updateDraftItemSchedule(it.productId, 'startAt', e.target.value)
+                                        }
+                                        className="h-7 w-full min-w-0 min-[420px]:flex-1 rounded border border-[#E2E8F0] px-1.5 text-[11px]"
+                                      />
+                                    </label>
+                                    <label className="flex flex-col min-[420px]:flex-row min-[420px]:items-center gap-1 sm:gap-1.5 text-[11px] text-[#475569]">
+                                      <span className="shrink-0">Kết thúc:</span>
+                                      <input
+                                        type="datetime-local"
+                                        value={toDatetimeLocalValue(it.endAt)}
+                                        onChange={(e) =>
+                                          updateDraftItemSchedule(it.productId, 'endAt', e.target.value)
+                                        }
+                                        className="h-7 w-full min-w-0 min-[420px]:flex-1 rounded border border-[#E2E8F0] px-1.5 text-[11px]"
+                                      />
+                                    </label>
                                   </div>
                                 </div>
-
-                                <div className="grid grid-cols-1 gap-2 pl-7 sm:grid-cols-2">
-                                  <label className="flex items-center gap-1.5 text-[11px] text-[#475569]">
-                                    <span className="shrink-0">Bắt đầu:</span>
-                                    <input
-                                      type="datetime-local"
-                                      value={toDatetimeLocalValue(it.startAt)}
-                                      onChange={(e) =>
-                                        updateDraftItemSchedule(it.productId, 'startAt', e.target.value)
-                                      }
-                                      className="h-7 flex-1 rounded border border-[#E2E8F0] px-1.5 text-[11px]"
-                                    />
-                                  </label>
-                                  <label className="flex items-center gap-1.5 text-[11px] text-[#475569]">
-                                    <span className="shrink-0">Kết thúc:</span>
-                                    <input
-                                      type="datetime-local"
-                                      value={toDatetimeLocalValue(it.endAt)}
-                                      onChange={(e) =>
-                                        updateDraftItemSchedule(it.productId, 'endAt', e.target.value)
-                                      }
-                                      className="h-7 flex-1 rounded border border-[#E2E8F0] px-1.5 text-[11px]"
-                                    />
-                                  </label>
-                                </div>
-                              </div>
-                            );
-                          })
+                              );
+                            })}
+                            <div className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
+                              <PaginationBar
+                                page={draftItemsPagination.page}
+                                pageSize={draftItemsPagination.pageSize}
+                                totalItems={draftItemsPagination.totalItems}
+                                onPageChange={draftItemsPagination.setPage}
+                                unitLabel="sản phẩm"
+                              />
+                            </div>
+                          </>
                         )}
                       </div>
                     </div>
@@ -1098,105 +1142,114 @@ export const MerchandisingPage: React.FC<{
                         Không có placement thủ công nào khớp bộ lọc hiện tại.
                       </div>
                     ) : (
-                      <div className="overflow-x-auto rounded-xl border border-[#E2E8F0]">
-                        <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                          <thead className="bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
-                            <tr>
-                              <th className="px-3 py-2.5">Vị trí</th>
-                              <th className="px-3 py-2.5">Sản phẩm</th>
-                              <th className="px-3 py-2.5 text-right">Giá / Tồn kho</th>
-                              <th className="px-3 py-2.5">Placement & Lịch UTC</th>
-                              <th className="px-3 py-2.5">SP Public</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-[#F1F5F9] bg-white">
-                            {auditItems.map((row) => {
-                              const schedLabel =
-                                row.placement.schedule_status === 'running'
-                                  ? 'Đang chạy'
-                                  : row.placement.schedule_status === 'scheduled'
-                                    ? 'Chờ lịch'
-                                    : 'Đã hết hạn';
-                              const schedClass =
-                                row.placement.schedule_status === 'running'
-                                  ? 'text-[#15803D]'
-                                  : row.placement.schedule_status === 'scheduled'
-                                    ? 'text-[#1D4ED8]'
-                                    : 'text-[#B45309]';
-                              return (
-                                <tr key={`${row.product.id}-${row.placement.position}`} className="hover:bg-[#F8FAFC]">
-                                  <td className="px-3 py-2.5 font-mono font-semibold text-[#0F172A] tabular-nums">
-                                    #{row.placement.position}
-                                  </td>
-                                  <td className="px-3 py-2.5">
-                                    <div className="flex items-center gap-2.5 min-w-0">
-                                      <AdminThumbnail
-                                        src={row.product.image_url ?? undefined}
-                                        alt={row.product.name}
-                                        size="xs"
-                                      />
-                                      <div className="min-w-0 max-w-[230px]">
-                                        <div className="truncate font-semibold text-[#0F172A]">
-                                          {row.product.name}
-                                        </div>
-                                        <div className="text-[11px] text-[#64748B]">
-                                          <span className="font-mono">{row.product.sku}</span>
-                                          {row.product.brand?.name ? ` · ${row.product.brand.name}` : ''}
+                      <div className="overflow-hidden rounded-xl border border-[#E2E8F0]">
+                        <div className="overflow-x-auto">
+                          <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
+                            <thead className="bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
+                              <tr>
+                                <th className="px-3 py-2.5">Vị trí</th>
+                                <th className="px-3 py-2.5">Sản phẩm</th>
+                                <th className="px-3 py-2.5 text-right">Giá / Tồn kho</th>
+                                <th className="px-3 py-2.5">Placement & Lịch UTC</th>
+                                <th className="px-3 py-2.5">SP Public</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#F1F5F9] bg-white">
+                              {auditPagination.pagedItems.map((row) => {
+                                const schedLabel =
+                                  row.placement.schedule_status === 'running'
+                                    ? 'Đang chạy'
+                                    : row.placement.schedule_status === 'scheduled'
+                                      ? 'Chờ lịch'
+                                      : 'Đã hết hạn';
+                                const schedClass =
+                                  row.placement.schedule_status === 'running'
+                                    ? 'text-[#15803D]'
+                                    : row.placement.schedule_status === 'scheduled'
+                                      ? 'text-[#1D4ED8]'
+                                      : 'text-[#B45309]';
+                                return (
+                                  <tr key={`${row.product.id}-${row.placement.position}`} className="hover:bg-[#F8FAFC]">
+                                    <td className="px-3 py-2.5 font-mono font-semibold text-[#0F172A] tabular-nums">
+                                      #{row.placement.position}
+                                    </td>
+                                    <td className="px-3 py-2.5">
+                                      <div className="flex items-center gap-2.5 min-w-0">
+                                        <AdminThumbnail
+                                          src={row.product.image_url ?? undefined}
+                                          alt={row.product.name}
+                                          size="xs"
+                                        />
+                                        <div className="min-w-0 max-w-[230px]">
+                                          <div className="truncate font-semibold text-[#0F172A]">
+                                            {row.product.name}
+                                          </div>
+                                          <div className="text-[11px] text-[#64748B]">
+                                            <span className="font-mono">{row.product.sku}</span>
+                                            {row.product.brand?.name ? ` · ${row.product.brand.name}` : ''}
+                                          </div>
                                         </div>
                                       </div>
-                                    </div>
-                                  </td>
-                                  <td className="px-3 py-2.5 text-right tabular-nums">
-                                    <div className="font-semibold text-[#0F172A]">
-                                      {formatCurrencyVND(row.product.sale_price ?? row.product.price)}
-                                    </div>
-                                    <div
-                                      className={`text-[11px] ${
-                                        row.product.stock_quantity <= 0
-                                          ? 'text-[#DC2626] font-semibold'
-                                          : 'text-[#64748B]'
-                                      }`}
-                                    >
-                                      Tồn: {row.product.stock_quantity}
-                                    </div>
-                                  </td>
-                                  <td className="px-3 py-2.5">
-                                    <div className="font-medium">
+                                    </td>
+                                    <td className="px-3 py-2.5 text-right tabular-nums">
+                                      <div className="font-semibold text-[#0F172A]">
+                                        {formatCurrencyVND(row.product.sale_price ?? row.product.price)}
+                                      </div>
+                                      <div
+                                        className={`text-[11px] ${
+                                          row.product.stock_quantity <= 0
+                                            ? 'text-[#DC2626] font-semibold'
+                                            : 'text-[#64748B]'
+                                        }`}
+                                      >
+                                        Tồn: {row.product.stock_quantity}
+                                      </div>
+                                    </td>
+                                    <td className="px-3 py-2.5">
+                                      <div className="font-medium">
+                                        <span
+                                          className={
+                                            row.placement.status === 'active'
+                                              ? 'text-[#15803D]'
+                                              : 'text-[#64748B]'
+                                          }
+                                        >
+                                          {row.placement.status === 'active' ? 'Bật' : 'Tắt'}
+                                        </span>
+                                        <span className="mx-1 text-[#CBD5E1]">·</span>
+                                        <span className={schedClass}>{schedLabel}</span>
+                                      </div>
+                                      {(row.placement.start_at || row.placement.end_at) && (
+                                        <div className="mt-0.5 font-mono text-[10px] text-[#64748B]">
+                                          {row.placement.start_at ? row.placement.start_at.slice(0, 16).replace('T', ' ') : '—'} →{' '}
+                                          {row.placement.end_at ? row.placement.end_at.slice(0, 16).replace('T', ' ') : '∞'}
+                                        </div>
+                                      )}
+                                    </td>
+                                    <td className="px-3 py-2.5 font-medium">
                                       <span
                                         className={
-                                          row.placement.status === 'active'
+                                          row.product.status === 'active'
                                             ? 'text-[#15803D]'
-                                            : 'text-[#64748B]'
+                                            : 'text-[#DC2626]'
                                         }
                                       >
-                                        {row.placement.status === 'active' ? 'Bật' : 'Tắt'}
+                                        {row.product.status === 'active' ? 'Active' : 'Inactive'}
                                       </span>
-                                      <span className="mx-1 text-[#CBD5E1]">·</span>
-                                      <span className={schedClass}>{schedLabel}</span>
-                                    </div>
-                                    {(row.placement.start_at || row.placement.end_at) && (
-                                      <div className="mt-0.5 font-mono text-[10px] text-[#64748B]">
-                                        {row.placement.start_at ? row.placement.start_at.slice(0, 16).replace('T', ' ') : '—'} →{' '}
-                                        {row.placement.end_at ? row.placement.end_at.slice(0, 16).replace('T', ' ') : '∞'}
-                                      </div>
-                                    )}
-                                  </td>
-                                  <td className="px-3 py-2.5 font-medium">
-                                    <span
-                                      className={
-                                        row.product.status === 'active'
-                                          ? 'text-[#15803D]'
-                                          : 'text-[#DC2626]'
-                                      }
-                                    >
-                                      {row.product.status === 'active' ? 'Active' : 'Inactive'}
-                                    </span>
-                                  </td>
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                        <PaginationBar
+                          page={auditPagination.page}
+                          pageSize={auditPagination.pageSize}
+                          totalItems={auditPagination.totalItems}
+                          onPageChange={auditPagination.setPage}
+                          unitLabel="sản phẩm"
+                        />
                       </div>
                     )}
                   </div>
@@ -1212,13 +1265,13 @@ export const MerchandisingPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 p-2.5 sm:p-4"
           onClick={() => setCreateOpen(false)}
         >
           <form
             onSubmit={handleCreateZone}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl space-y-4 text-xs"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-6 shadow-2xl space-y-4 text-xs"
           >
             <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
               <h2 className="text-base font-bold text-[#0F172A]">Tạo khu vực trưng bày mới</h2>
@@ -1238,7 +1291,7 @@ export const MerchandisingPage: React.FC<{
               />
             </label>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="block">
                 <span className="mb-1 block font-medium text-[#0F172A]">Mã vị trí (Key)</span>
                 <input
@@ -1268,7 +1321,7 @@ export const MerchandisingPage: React.FC<{
               />
             </label>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <label className="block">
                 <span className="mb-1 block font-medium text-[#0F172A]">Phạm vi</span>
                 <select

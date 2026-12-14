@@ -178,7 +178,13 @@ export const MultiCategorySelector: React.FC<MultiCategorySelectorProps> = ({
         ? expandedIds[category.id]
         : depth === 0 && branchHasSelected(node));
     const indentClass =
-      depth === 0 ? 'pl-2' : depth === 1 ? 'pl-6' : depth === 2 ? 'pl-10' : 'pl-14';
+      depth === 0
+        ? 'pl-1.5 sm:pl-2'
+        : depth === 1
+          ? 'pl-4 sm:pl-6'
+          : depth === 2
+            ? 'pl-7 sm:pl-10'
+            : 'pl-10 sm:pl-14';
 
     return (
       <div key={category.id} className="select-none">
@@ -247,7 +253,7 @@ export const MultiCategorySelector: React.FC<MultiCategorySelectorProps> = ({
   };
 
   return (
-    <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3.5 space-y-2.5 text-xs">
+    <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5 space-y-2.5 text-xs">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="font-semibold text-[#0A0A0A]">{label}</div>
@@ -357,7 +363,7 @@ export const MultiCategorySelector: React.FC<MultiCategorySelectorProps> = ({
 
       {/* Thanh tìm kiếm & nút mở rộng/thu gọn */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative flex-1 min-w-[180px]">
+        <div className="relative w-full min-w-0 sm:flex-1 sm:min-w-[180px]">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]" />
           <input
             type="search"

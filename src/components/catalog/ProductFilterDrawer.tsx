@@ -71,9 +71,9 @@ const FilterAccordion: React.FC<FilterAccordionProps> = ({
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        className="flex min-h-[46px] w-full items-center justify-between gap-2 px-5 py-3 text-left transition-colors hover:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DC2626] cursor-pointer"
+        className="flex min-h-[42px] sm:min-h-[46px] w-full items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3 text-left transition-colors hover:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DC2626] cursor-pointer"
       >
-        <span className="flex min-w-0 items-center gap-2 text-sm font-bold text-[#0A0A0A]">
+        <span className="flex min-w-0 items-center gap-2 text-xs sm:text-sm font-bold text-[#0A0A0A]">
           <span className="truncate">{title}</span>
           {activeCount > 0 && (
             <span className="font-mono text-xs font-bold text-[#DC2626] tabular-nums">
@@ -88,7 +88,7 @@ const FilterAccordion: React.FC<FilterAccordionProps> = ({
           aria-hidden="true"
         />
       </button>
-      {open && <div className="px-5 pb-4 pt-1">{children}</div>}
+      {open && <div className="px-3.5 sm:px-5 pb-3 sm:pb-4 pt-1">{children}</div>}
     </div>
   );
 };
@@ -358,18 +358,18 @@ export const ProductFilterDrawer: React.FC<ProductFilterDrawerProps> = ({
       />
 
       {/* Cột bảng lọc bên phải kiểu Sydney Tools */}
-      <aside className="relative z-10 flex h-full w-full max-w-[390px] sm:max-w-[420px] flex-col border-l border-[#E4E4E7] bg-white shadow-[-16px_0_40px_rgba(10,10,10,0.16)]">
+      <aside className="relative z-10 flex h-full w-full max-w-[calc(100vw-24px)] sm:max-w-[420px] flex-col border-l border-[#E4E4E7] bg-white shadow-[-16px_0_40px_rgba(10,10,10,0.16)]">
         {/* Header cố định */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#E4E4E7] px-5 py-4">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0A] text-white">
+        <div className="flex items-center justify-between gap-2.5 sm:gap-3 border-b border-[#E4E4E7] px-3.5 py-3 sm:px-5 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0A] text-white">
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <h2 className="truncate text-base font-bold text-[#0A0A0A]">
+              <h2 className="truncate text-sm sm:text-base font-bold text-[#0A0A0A]">
                 Bộ lọc sản phẩm
               </h2>
-              <p className="text-xs text-[#52525B] tabular-nums">
+              <p className="text-[11px] sm:text-xs text-[#52525B] tabular-nums">
                 {activeCount > 0 ? `${activeCount} tiêu chí đang chọn · ` : ''}
                 {totalResults} sản phẩm phù hợp
               </p>
@@ -380,7 +380,7 @@ export const ProductFilterDrawer: React.FC<ProductFilterDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng bảng lọc"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-[#27272A] hover:border-[#0A0A0A] hover:text-[#0A0A0A] cursor-pointer"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-[#27272A] hover:border-[#0A0A0A] hover:text-[#0A0A0A] cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -388,7 +388,7 @@ export const ProductFilterDrawer: React.FC<ProductFilterDrawerProps> = ({
 
         {/* Các tiêu chí đang áp dụng */}
         {activeTags.length > 0 && (
-          <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3">
+          <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-3.5 sm:px-5 py-2.5 sm:py-3">
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[#27272A]">Đang lọc theo:</span>
               <button
@@ -792,23 +792,23 @@ export const ProductFilterDrawer: React.FC<ProductFilterDrawerProps> = ({
         </div>
 
         {/* Footer cố định */}
-        <div className="flex items-center gap-3 border-t border-[#E4E4E7] bg-white px-5 py-3.5">
+        <div className="flex items-center gap-2 sm:gap-3 border-t border-[#E4E4E7] bg-white px-3.5 py-3 sm:px-5 sm:py-3.5">
           <button
             type="button"
             onClick={() => {
               setPriceError(null);
               onResetFilters();
             }}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#D4D4D8] bg-white px-4 py-2 text-sm font-semibold text-[#27272A] hover:bg-[#F4F4F5] whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[40px] sm:min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#D4D4D8] bg-white px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-[#27272A] hover:bg-[#F4F4F5] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             <span>Xóa lọc</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg bg-[#0A0A0A] px-4 py-2 text-sm font-bold text-white hover:bg-[#DC2626] transition-colors whitespace-nowrap tabular-nums cursor-pointer"
+            className="inline-flex min-h-[40px] sm:min-h-[44px] flex-1 items-center justify-center rounded-lg bg-[#0A0A0A] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#DC2626] transition-colors whitespace-nowrap tabular-nums cursor-pointer"
           >
             Xem {totalResults} sản phẩm
           </button>

@@ -7,7 +7,9 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Edit3, FolderTree, Plus, Trash2, X } from 'lucide-react';
 import { ConfirmDialog, ErrorBanner, LoadingState } from '../../components/common/AdminUi';
 import { AdminThumbnail, ImageInputField } from '../../components/common/AdminImageField';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import { AdminCategory } from '../../types/admin';
 import { toSlug } from '../../utils/formatters';
@@ -65,6 +67,8 @@ export const CategoriesPage: React.FC<{
     const orphans = categories.filter((c) => !visited.has(c.id));
     return [...result, ...orphans];
   }, [categories]);
+
+  const categoriesPagination = usePagination(orderedCategories);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -126,10 +130,10 @@ export const CategoriesPage: React.FC<{
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý danh mục nhiều cấp</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Quản lý danh mục nhiều cấp</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Quản lý danh mục chính, danh mục con, thứ tự hiển thị, bộ lọc thuộc tính và SEO.
           </p>
@@ -164,27 +168,27 @@ export const CategoriesPage: React.FC<{
         <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
-              <thead className="bg-[#FAFAFA] font-semibold uppercase text-[#52525B]">
+              <thead className="bg-[#FAFAFA] text-[11px] font-semibold uppercase text-[#52525B]">
                 <tr>
-                  <th className="px-4 py-3">Hình ảnh</th>
-                  <th className="px-4 py-3">Danh mục</th>
-                  <th className="px-4 py-3">Slug</th>
-                  <th className="px-4 py-3">Bộ lọc thuộc tính</th>
-                  <th className="px-4 py-3 text-center">Thứ tự</th>
-                  <th className="px-4 py-3 text-center">Trạng thái</th>
-                  <th className="px-4 py-3 text-right">Thao tác</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Hình ảnh</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Danh mục</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Slug</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Bộ lọc thuộc tính</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Thứ tự</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Trạng thái</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F4F4F5]">
-                {orderedCategories.map((cat) => (
+                {categoriesPagination.pagedItems.map((cat) => (
                   <tr key={cat.id} className="hover:bg-[#FAFAFA]">
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <AdminThumbnail src={cat.imageUrl} alt={cat.name} size="sm" />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <div
                         className={`flex items-center gap-2 ${
-                          cat.level >= 3 ? 'pl-12' : cat.level === 2 ? 'pl-6' : ''
+                          cat.level >= 3 ? 'pl-5 sm:pl-12' : cat.level === 2 ? 'pl-2.5 sm:pl-6' : ''
                         }`}
                       >
                         <FolderTree
@@ -196,20 +200,20 @@ export const CategoriesPage: React.FC<{
                           <div className={cat.level === 1 ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#52525B]'}>
                             {cat.name}
                           </div>
-                          <div className="max-w-md truncate text-[11px] text-[#71717A]">
+                          <div className="max-w-[180px] sm:max-w-md truncate text-[11px] text-[#71717A]">
                             {cat.description}
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 font-medium text-[#52525B]">/{cat.slug}</td>
-                    <td className="px-4 py-3 text-[#52525B]">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium text-[#52525B]">/{cat.slug}</td>
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[#52525B]">
                       {cat.attributeFilters.join(', ') || '—'}
                     </td>
-                    <td className="px-4 py-3 text-center tabular-nums">{cat.sortOrder}</td>
-                    <td className="px-4 py-3 text-center">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center tabular-nums">{cat.sortOrder}</td>
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">
                       <span
-                        className={`rounded-md border px-2 py-0.5 font-medium ${
+                        className={`whitespace-nowrap rounded-md border px-2 py-0.5 font-medium ${
                           cat.isVisible
                             ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
                             : 'border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B]'
@@ -218,7 +222,7 @@ export const CategoriesPage: React.FC<{
                         {cat.isVisible ? 'Hiển thị' : 'Đang ẩn'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">
                       <div className="inline-flex gap-1">
                         {can('categories', 'edit') && (
                           <button
@@ -245,6 +249,13 @@ export const CategoriesPage: React.FC<{
               </tbody>
             </table>
           </div>
+          <PaginationBar
+            page={categoriesPagination.page}
+            pageSize={categoriesPagination.pageSize}
+            totalItems={categoriesPagination.totalItems}
+            onPageChange={categoriesPagination.setPage}
+            unitLabel="danh mục"
+          />
         </div>
       )}
 
@@ -252,16 +263,16 @@ export const CategoriesPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setEditing(null)}
         >
           <form
             onSubmit={handleSave}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-4 text-xs"
+            className="w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-3.5 sm:space-y-4 text-xs"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
-              <h2 className="text-base font-bold text-[#0A0A0A]">
+              <h2 className="text-sm sm:text-base font-bold text-[#0A0A0A]">
                 {editing.id ? 'Chỉnh sửa danh mục' : 'Thêm danh mục mới'}
               </h2>
               <button type="button" onClick={() => setEditing(null)} className="cursor-pointer">
@@ -279,7 +290,7 @@ export const CategoriesPage: React.FC<{
               />
             </label>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="block">
                 <span className="mb-1 block font-medium">Danh mục cha</span>
                 <select

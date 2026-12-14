@@ -62,17 +62,17 @@ export const BrandMarqueeStrip: React.FC<BrandMarqueeStripProps> = ({
     <section
       id="thuong-hieu"
       aria-label="Mua sắm theo thương hiệu chính hãng"
-      className="scroll-mt-[128px] mt-4 rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-4"
+      className="scroll-mt-[100px] sm:scroll-mt-[128px] mt-3 sm:mt-4 rounded-xl border border-[#E4E4E7] bg-white p-2.5 sm:p-4"
     >
       {/* Dải logo 8 thương hiệu tự động chạy không ngừng từ phải sang trái */}
-      <div className="relative flex items-center gap-2">
+      <div className="relative flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={() => handleManualScroll('left')}
           aria-label="Trượt sang trái xem thương hiệu"
-          className="z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer"
+          className="z-10 inline-flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer"
         >
-          <ChevronLeft className="h-5 w-5" />
+          <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
 
         <div className="relative min-w-0 flex-1 overflow-hidden py-1">
@@ -103,7 +103,7 @@ export const BrandMarqueeStrip: React.FC<BrandMarqueeStripProps> = ({
                     return (
                       <div
                         key={`${copyIndex}-${brand}`}
-                        className={`w-[172px] sm:w-[186px] shrink-0 rounded-lg transition-all ${
+                        className={`w-[136px] sm:w-[186px] shrink-0 rounded-lg transition-all ${
                           isSelected ? 'ring-2 ring-[#DC2626]' : ''
                         }`}
                       >
@@ -121,15 +121,15 @@ export const BrandMarqueeStrip: React.FC<BrandMarqueeStripProps> = ({
           type="button"
           onClick={() => handleManualScroll('right')}
           aria-label="Trượt sang phải xem thương hiệu"
-          className="z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer"
+          className="z-10 inline-flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors cursor-pointer"
         >
-          <ChevronRight className="h-5 w-5" />
+          <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
       </div>
 
       {/* Dòng khẳng định uy tín & Nút tiêu đề "Mua sắm theo thương hiệu" ở chính giữa */}
-      <div className="mt-4 flex flex-col items-center justify-center gap-2.5 border-t border-[#F4F4F5] pt-4 text-center">
-        <p className="text-sm font-medium text-[#52525B]">
+      <div className="mt-3 sm:mt-4 flex flex-col items-center justify-center gap-2 sm:gap-2.5 border-t border-[#F4F4F5] pt-3 sm:pt-4 text-center">
+        <p className="text-xs sm:text-sm font-medium text-[#52525B]">
           Đại lý ủy quyền đáng tin cậy của các thương hiệu dụng cụ hàng đầu
         </p>
         <a
@@ -138,7 +138,7 @@ export const BrandMarqueeStrip: React.FC<BrandMarqueeStripProps> = ({
             e.preventDefault();
             onSelectBrand('all');
           }}
-          className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-[#0A0A0A] bg-[#0A0A0A] px-5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#DC2626] hover:border-[#DC2626] transition-colors cursor-pointer"
+          className="inline-flex min-h-[36px] sm:min-h-[40px] items-center justify-center rounded-lg border border-[#0A0A0A] bg-[#0A0A0A] px-4 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#DC2626] hover:border-[#DC2626] transition-colors cursor-pointer"
         >
           Mua sắm theo thương hiệu
         </a>

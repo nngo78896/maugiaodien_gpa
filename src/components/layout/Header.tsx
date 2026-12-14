@@ -465,10 +465,10 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label="Khuyến mãi chớp nhoáng và miễn phí vận chuyển"
           className="border-b border-[#FECACA] bg-[#FEF2F2] text-[#7F1D1D]"
         >
-          <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
-            <div className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-medium">
-              <span className="inline-flex items-center gap-1.5 font-bold text-[#DC2626]">
-                <Flame className="h-3.5 w-3.5 shrink-0 fill-[#DC2626] text-[#DC2626]" aria-hidden="true" />
+          <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 px-3 py-1 text-[11px] sm:px-6 sm:py-1.5 sm:text-xs lg:px-8">
+            <div className="flex flex-1 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center font-medium sm:gap-x-3">
+              <span className="inline-flex items-center gap-1 font-bold text-[#DC2626] sm:gap-1.5">
+                <Flame className="h-3 w-3 shrink-0 fill-[#DC2626] text-[#DC2626] sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                 <span>{headerBlock?.title && headerBlock.title !== 'Thanh thông báo Flash Sale đầu trang' ? headerBlock.title : 'FLASH SALE HÔM NAY:'}</span>
               </span>
               <span>
@@ -484,7 +484,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={onQuickDeals}
-                className="inline-flex items-center gap-1 rounded bg-[#DC2626] px-2 py-0.5 text-[11px] font-bold text-white hover:bg-[#B91C1C] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded bg-[#DC2626] px-2 py-0.5 text-[10px] font-bold text-white hover:bg-[#B91C1C] transition-colors cursor-pointer sm:text-[11px]"
               >
                 <span>{headerBlock?.ctaLabel || 'Xem ưu đãi'}</span>
                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -504,7 +504,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* 1. Thanh thông báo cam kết trên cùng (nền đen #141414, icon nét trắng + chữ trắng căn giữa) */}
       <div className="bg-[#141414] text-white border-b border-[#27272A]">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-start lg:justify-center gap-6 xl:gap-9 overflow-x-auto px-4 py-2 text-xs font-semibold sm:px-6 lg:px-8 no-scrollbar">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-start lg:justify-center gap-4 sm:gap-6 xl:gap-9 overflow-x-auto px-3 py-1.5 text-[11px] font-semibold sm:px-6 sm:py-2 sm:text-xs lg:px-8 no-scrollbar">
           <div className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap">
             <ShieldCheck className="h-4 w-4 text-white" strokeWidth={1.8} aria-hidden="true" />
             <span>100% Chính hãng GPA Tools</span>
@@ -549,7 +549,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* 2. Thanh Header chính màu đỏ (#CC0000) + Thanh menu đen phía dưới (cố định khi cuộn) */}
       <header className="sticky top-0 z-40 shadow-md">
         <div className="bg-[#CC0000] text-white">
-          <div className="mx-auto flex min-h-[76px] max-w-[1360px] flex-wrap items-center justify-between gap-x-2 gap-y-2 px-3 py-1 sm:gap-3 sm:px-6 lg:min-h-[92px] lg:flex-nowrap lg:gap-5 lg:px-8">
+          <div className="mx-auto flex min-h-[58px] max-w-[1360px] flex-wrap items-center justify-between gap-x-1.5 gap-y-1.5 px-2.5 py-1.5 sm:gap-3 sm:px-6 lg:min-h-[88px] lg:flex-nowrap lg:gap-5 lg:px-8">
             {/* Trái: Logo tròn bánh răng không nền trắng cỡ lớn sắc nét + tiêu đề chính GPA TOOLS® và tiêu đề phụ GIA PHÚC ÂN */}
             <a
               href="#top"
@@ -563,7 +563,7 @@ export const Header: React.FC<HeaderProps> = ({
               <GpaLogoMark
                 variant="onRed"
                 logoSrc={liveSettings?.logoUrl}
-                className="h-14 w-14 shrink-0 transition-transform duration-200 group-hover:scale-[1.03] min-[420px]:h-[60px] min-[420px]:w-[60px] sm:h-[74px] sm:w-[74px] lg:h-[88px] lg:w-[88px]"
+                className="h-10 w-10 shrink-0 transition-transform duration-200 group-hover:scale-[1.03] min-[420px]:h-12 min-[420px]:w-12 sm:h-[70px] sm:w-[70px] lg:h-[84px] lg:w-[84px]"
               />
               <GpaHeaderWordmark />
             </a>
@@ -579,7 +579,7 @@ export const Header: React.FC<HeaderProps> = ({
                 aria-label="Tìm kiếm công cụ và thiết bị"
                 className="flex w-full items-stretch"
               >
-                <div className="flex h-11 w-full overflow-hidden rounded-lg bg-white shadow-sm focus-within:ring-2 focus-within:ring-[#0A0A0A]">
+                <div className="flex h-9 w-full overflow-hidden rounded-lg bg-white shadow-sm focus-within:ring-2 focus-within:ring-[#0A0A0A] sm:h-11">
                   <input
                     type="search"
                     value={searchQuery}
@@ -591,24 +591,24 @@ export const Header: React.FC<HeaderProps> = ({
                     placeholder="Tìm kiếm sản phẩm, thương hiệu..."
                     aria-expanded={showSuggestions}
                     aria-autocomplete="list"
-                    className="h-full w-full bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#71717A] focus:outline-none"
+                    className="h-full min-w-0 w-full bg-white px-3 text-xs text-[#0A0A0A] placeholder:text-[#71717A] focus:outline-none sm:px-3.5 sm:text-sm"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => onSearchChange('')}
                       aria-label="Xóa từ khóa tìm kiếm"
-                      className="flex h-full items-center justify-center px-2.5 text-[#71717A] hover:text-[#0A0A0A] cursor-pointer"
+                      className="flex h-full items-center justify-center px-2 text-[#71717A] hover:text-[#0A0A0A] cursor-pointer sm:px-2.5"
                     >
-                      <X className="h-4 w-4" />
+                      <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </button>
                   )}
                   <button
                     type="submit"
                     aria-label="Tìm kiếm"
-                    className="flex h-full w-12 shrink-0 items-center justify-center border-l border-[#E4E4E7] bg-white text-[#CC0000] hover:bg-[#FEF2F2] transition-colors cursor-pointer"
+                    className="flex h-full w-10 shrink-0 items-center justify-center border-l border-[#E4E4E7] bg-white text-[#CC0000] hover:bg-[#FEF2F2] transition-colors cursor-pointer sm:w-12"
                   >
-                    <Search className="h-5 w-5" strokeWidth={2.3} aria-hidden="true" />
+                    <Search className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.3} aria-hidden="true" />
                   </button>
                 </div>
               </form>
@@ -618,7 +618,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <div
                   role="listbox"
                   aria-label="Gợi ý tìm kiếm sản phẩm và thương hiệu"
-                  className="absolute right-0 left-0 top-[calc(100%+8px)] z-50 max-h-[75vh] overflow-y-auto rounded-xl border border-[#E4E4E7] bg-white p-4 text-[#0A0A0A] shadow-[0_20px_48px_rgba(10,10,10,0.22)]"
+                  className="absolute right-0 left-0 top-[calc(100%+6px)] z-50 max-h-[70dvh] overflow-y-auto rounded-xl border border-[#E4E4E7] bg-white p-2.5 text-[#0A0A0A] shadow-[0_20px_48px_rgba(10,10,10,0.22)] sm:top-[calc(100%+8px)] sm:p-4"
                 >
                   {totalMatches === 0 ? (
                     <div className="flex flex-col items-center justify-center py-8 text-center">
@@ -704,9 +704,9 @@ export const Header: React.FC<HeaderProps> = ({
                                   setSearchFocused(false);
                                   onSelectProduct(product);
                                 }}
-                                className="flex w-full items-center gap-3 bg-white p-2.5 text-left transition-colors hover:bg-[#FEF2F2] cursor-pointer"
+                                className="flex w-full items-center gap-2 bg-white p-2 text-left transition-colors hover:bg-[#FEF2F2] cursor-pointer sm:gap-3 sm:p-2.5"
                               >
-                                <div className="h-12 w-14 shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-[#F4F4F5]">
+                                <div className="h-10 w-11 shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] sm:h-12 sm:w-14">
                                   <ProductImage
                                     src={product.imageUrl}
                                     alt={product.name}
@@ -716,16 +716,16 @@ export const Header: React.FC<HeaderProps> = ({
                                   />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <div className="truncate text-sm font-bold text-[#0A0A0A]">
+                                  <div className="truncate text-xs font-bold text-[#0A0A0A] sm:text-sm">
                                     {product.name}
                                   </div>
-                                  <div className="mt-0.5 flex items-center gap-2 text-xs text-[#52525B]">
+                                  <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#52525B] sm:gap-2 sm:text-xs">
                                     <span className="font-semibold text-[#171717]">{product.brand}</span>
                                     <span aria-hidden="true">·</span>
                                     <span className="truncate">{product.subCategory}</span>
                                   </div>
                                 </div>
-                                <div className="shrink-0 text-right font-mono text-sm font-bold text-[#DC2626] tabular-nums">
+                                <div className="shrink-0 text-right font-mono text-xs font-bold text-[#DC2626] tabular-nums sm:text-sm">
                                   {formatVND(product.variants[0].price)}
                                 </div>
                               </button>
@@ -803,13 +803,13 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={onOpenAccount}
                 aria-label={currentUser ? `Tài khoản của ${currentUser.name}` : 'Đăng nhập hoặc đăng ký tài khoản'}
                 title={currentUser ? `Tài khoản của ${currentUser.name}` : 'Tài khoản'}
-                className="inline-flex min-h-[40px] min-w-[36px] flex-col items-center justify-center rounded px-1 py-1 text-white transition-colors hover:bg-black/15 cursor-pointer sm:min-h-[44px] sm:min-w-[44px] sm:px-2.5"
+                className="inline-flex min-h-[36px] min-w-[32px] flex-col items-center justify-center rounded px-1 py-1 text-white transition-colors hover:bg-black/15 cursor-pointer sm:min-h-[44px] sm:min-w-[44px] sm:px-2.5"
               >
-                <User className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                <User className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
                 <span
-                  className={`mt-0.5 truncate text-[11px] font-semibold leading-none ${
+                  className={`mt-0.5 truncate text-[10px] font-semibold leading-none sm:text-[11px] ${
                     currentUser
-                      ? 'inline max-w-[84px] sm:max-w-[116px]'
+                      ? 'hidden min-[420px]:inline max-w-[68px] sm:max-w-[116px]'
                       : 'hidden max-w-[96px] sm:inline'
                   }`}
                 >
@@ -822,12 +822,12 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={onOpenCart}
                 aria-label={`Mở giỏ hàng, hiện có ${totalCartItems} sản phẩm, tạm tính ${formatVND(cartSubtotal)}`}
-                className="relative flex min-h-[40px] min-w-[36px] flex-col items-center justify-center rounded px-1 py-1 text-white transition-colors hover:bg-black/15 cursor-pointer sm:min-h-[44px] sm:min-w-[68px] sm:px-2.5"
+                className="relative flex min-h-[36px] min-w-[34px] flex-col items-center justify-center rounded px-1 py-1 text-white transition-colors hover:bg-black/15 cursor-pointer sm:min-h-[44px] sm:min-w-[68px] sm:px-2.5"
               >
                 <div className="relative">
-                  <ShoppingCart className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2} aria-hidden="true" />
+                  <ShoppingCart className="h-4.5 w-4.5 sm:h-6 sm:w-6" strokeWidth={2} aria-hidden="true" />
                   {totalCartItems > 0 && (
-                    <span className="absolute -top-1.5 -right-2.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0A0A0A] px-1 font-mono text-[10px] font-bold text-white tabular-nums">
+                    <span className="absolute -top-1.5 -right-2 inline-flex h-4 min-w-[15px] items-center justify-center rounded-full bg-[#0A0A0A] px-1 font-mono text-[9.5px] font-bold text-white tabular-nums sm:-right-2.5 sm:text-[10px]">
                       {totalCartItems}
                     </span>
                   )}
@@ -842,9 +842,9 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => handleLinkClick(onOpenOrderLookup)}
                 aria-label="Tra cứu đơn hàng"
                 title="Tra cứu đơn hàng"
-                className="inline-flex min-h-[40px] min-w-[36px] flex-col items-center justify-center rounded px-1 py-1 text-white transition-colors hover:bg-black/15 cursor-pointer sm:min-h-[44px] sm:min-w-[44px] sm:px-2.5 lg:flex-row lg:gap-1.5"
+                className="inline-flex min-h-[36px] min-w-[32px] flex-col items-center justify-center rounded px-1 py-1 text-white transition-colors hover:bg-black/15 cursor-pointer sm:min-h-[44px] sm:min-w-[44px] sm:px-2.5 lg:flex-row lg:gap-1.5"
               >
-                <PackageSearch className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <PackageSearch className="h-4.5 w-4.5 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
                 <span className="hidden text-[11px] font-semibold leading-none lg:inline">Tra cứu đơn hàng</span>
               </button>
 
@@ -855,9 +855,9 @@ export const Header: React.FC<HeaderProps> = ({
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-navigation"
                 aria-label={mobileMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
-                className="inline-flex min-h-[40px] min-w-[38px] items-center justify-center rounded border border-white/30 bg-black/15 text-white hover:bg-black/30 sm:min-h-[44px] sm:min-w-[44px] lg:hidden cursor-pointer"
+                className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded border border-white/30 bg-black/15 text-white hover:bg-black/30 sm:min-h-[44px] sm:min-w-[44px] lg:hidden cursor-pointer"
               >
-                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {mobileMenuOpen ? <X className="h-4.5 w-4.5 sm:h-5 sm:w-5" /> : <Menu className="h-4.5 w-4.5 sm:h-5 sm:w-5" />}
               </button>
             </div>
           </div>
@@ -923,68 +923,68 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Menu mở rộng cho Mobile & Tablet */}
         {mobileMenuOpen && (
-          <div id="mobile-navigation" className="border-t border-[#27272A] bg-[#0A0A0A] px-4 py-3 text-white lg:hidden">
+          <div id="mobile-navigation" className="max-h-[72dvh] overflow-y-auto border-t border-[#27272A] bg-[#0A0A0A] px-3 py-2.5 text-white lg:hidden">
             <nav aria-label="Điều hướng di động" className="grid grid-cols-1 gap-1 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => handleLinkClick(() => onNavigateSection('danh-muc'))}
-                className="min-h-[44px] rounded-lg px-3 text-left text-sm font-semibold text-white hover:bg-white/10"
+                className="min-h-[40px] rounded-lg px-2.5 text-left text-[13px] font-semibold text-white hover:bg-white/10"
               >
                 Danh mục sản phẩm
               </button>
               <button
                 type="button"
                 onClick={() => handleLinkClick(() => onSelectBrand('all'))}
-                className="min-h-[44px] rounded-lg px-3 text-left text-sm font-semibold text-white hover:bg-white/10"
+                className="min-h-[40px] rounded-lg px-2.5 text-left text-[13px] font-semibold text-white hover:bg-white/10"
               >
                 Thương hiệu chính hãng
               </button>
               <button
                 type="button"
                 onClick={() => handleLinkClick(onQuickDeals)}
-                className="min-h-[44px] rounded-lg px-3 text-left text-sm font-semibold text-[#FCA5A5] hover:bg-white/10"
+                className="min-h-[40px] rounded-lg px-2.5 text-left text-[13px] font-semibold text-[#FCA5A5] hover:bg-white/10"
               >
                 Ưu đãi nổi bật hôm nay
               </button>
               <button
                 type="button"
                 onClick={() => handleLinkClick(onOpenCompare)}
-                className="min-h-[44px] rounded-lg px-3 text-left text-sm font-medium text-white hover:bg-white/10"
+                className="min-h-[40px] rounded-lg px-2.5 text-left text-[13px] font-medium text-white hover:bg-white/10"
               >
                 So sánh thông số ({compareCount}/3)
               </button>
               <button
                 type="button"
                 onClick={() => handleLinkClick(onOpenFavorites)}
-                className="min-h-[44px] rounded-lg px-3 text-left text-sm font-medium text-white hover:bg-white/10"
+                className="min-h-[40px] rounded-lg px-2.5 text-left text-[13px] font-medium text-white hover:bg-white/10"
               >
                 Mục yêu thích ({favoriteCount})
               </button>
               <button
                 type="button"
                 onClick={() => handleLinkClick(() => onNavigateSection('showrooms'))}
-                className="min-h-[44px] rounded-lg px-3 text-left text-sm font-medium text-white hover:bg-white/10"
+                className="min-h-[40px] rounded-lg px-2.5 text-left text-[13px] font-medium text-white hover:bg-white/10"
               >
                 Cửa hàng gần bạn
               </button>
               <button
                 type="button"
                 onClick={() => handleLinkClick(onOpenAdvisor)}
-                className="min-h-[44px] rounded-lg px-3 text-left text-sm font-medium text-white hover:bg-white/10"
+                className="min-h-[40px] rounded-lg px-2.5 text-left text-[13px] font-medium text-white hover:bg-white/10"
               >
                 Tư vấn kỹ thuật chọn máy
               </button>
               <button
                 type="button"
                 onClick={() => handleLinkClick(onOpenWarranty)}
-                className="min-h-[44px] rounded-lg px-3 text-left text-sm font-medium text-white hover:bg-white/10"
+                className="min-h-[40px] rounded-lg px-2.5 text-left text-[13px] font-medium text-white hover:bg-white/10"
               >
                 Tra cứu đơn hàng & Bảo hành
               </button>
               <button
                 type="button"
                 onClick={() => handleLinkClick(onOpenAccount)}
-                className="min-h-[44px] rounded-lg px-3 text-left text-sm font-medium text-white hover:bg-white/10 sm:hidden"
+                className="min-h-[40px] rounded-lg px-2.5 text-left text-[13px] font-medium text-white hover:bg-white/10 sm:hidden"
               >
                 {currentUser ? `Tài khoản: ${currentUser.name}` : 'Tài khoản (Đăng nhập / Đăng ký)'}
               </button>

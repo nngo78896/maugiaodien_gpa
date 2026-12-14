@@ -7,7 +7,9 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Edit3, Plus, Search, Star, Trash2, X } from 'lucide-react';
 import { ConfirmDialog, ErrorBanner, LoadingState } from '../../components/common/AdminUi';
 import { AdminThumbnail, ImageInputField } from '../../components/common/AdminImageField';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import { AdminBrand, AdminProduct } from '../../types/admin';
 import { normalizeTextVN, toSlug } from '../../utils/formatters';
@@ -44,6 +46,8 @@ export const BrandsPage: React.FC<{
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  const brandsPagination = usePagination(brands);
 
   const productCountByBrandSlug = useMemo(() => {
     const map = new Map<string, number>();
@@ -137,10 +141,10 @@ export const BrandsPage: React.FC<{
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Thương hiệu & Nhà sản xuất</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Thương hiệu & Nhà sản xuất</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Quản lý hãng phân phối chính hãng, banner trang /brands/:brand, sản phẩm đề xuất và thông tin SEO.
           </p>
@@ -180,23 +184,23 @@ export const BrandsPage: React.FC<{
         <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
-              <thead className="bg-[#FAFAFA] font-semibold uppercase text-[#52525B]">
+              <thead className="bg-[#FAFAFA] text-[11px] font-semibold uppercase text-[#52525B]">
                 <tr>
-                  <th className="px-4 py-3">Logo</th>
-                  <th className="px-4 py-3">Thương hiệu & Nhà sản xuất</th>
-                  <th className="px-4 py-3">Xuất xứ</th>
-                  <th className="px-4 py-3 text-center">Sản phẩm liên kết</th>
-                  <th className="px-4 py-3">Bộ sưu tập</th>
-                  <th className="px-4 py-3 text-center">Trạng thái</th>
-                  <th className="px-4 py-3 text-right">Thao tác</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Logo</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Thương hiệu & Nhà sản xuất</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Xuất xứ</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Sản phẩm liên kết</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Bộ sưu tập</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Trạng thái</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F4F4F5]">
-                {brands.map((brand) => {
+                {brandsPagination.pagedItems.map((brand) => {
                   const linkedCount = productCountByBrandSlug.get(brand.slug) ?? 0;
                   return (
                     <tr key={brand.id} className="hover:bg-[#FAFAFA]">
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <AdminThumbnail
                           src={brand.logoUrl}
                           alt={brand.name}
@@ -204,25 +208,25 @@ export const BrandsPage: React.FC<{
                           fit="contain"
                         />
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-[#0A0A0A]">{brand.name}</span>
+                          <span className="text-xs sm:text-sm font-bold text-[#0A0A0A]">{brand.name}</span>
                           <span className="text-[11px] font-medium text-[#71717A] tabular-nums">
                             #{brand.sortOrder}
                           </span>
                         </div>
                         <div className="text-[#52525B]">{brand.manufacturer}</div>
-                        <div className="max-w-md truncate text-[11px] text-[#71717A]">
+                        <div className="max-w-[180px] sm:max-w-md truncate text-[11px] text-[#71717A]">
                           /brands/{brand.slug} · {brand.description}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-[#52525B]">{brand.origin}</td>
-                      <td className="px-4 py-3 text-center">
-                        <span className="rounded border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 font-semibold text-[#0A0A0A] tabular-nums">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[#52525B]">{brand.origin}</td>
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">
+                        <span className="whitespace-nowrap rounded border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 font-semibold text-[#0A0A0A] tabular-nums">
                           {linkedCount} SP
                         </span>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                         <div className="flex flex-wrap gap-1">
                           {brand.collections.map((c) => (
                             <span
@@ -234,9 +238,9 @@ export const BrandsPage: React.FC<{
                           ))}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-center">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">
                         {brand.isFeatured ? (
-                          <span className="inline-flex items-center gap-1 rounded bg-[#FEF2F2] px-2 py-0.5 text-[11px] font-semibold text-[#DC2626]">
+                          <span className="inline-flex whitespace-nowrap items-center gap-1 rounded bg-[#FEF2F2] px-2 py-0.5 text-[11px] font-semibold text-[#DC2626]">
                             <Star className="h-3 w-3 fill-[#DC2626]" />
                             Nổi bật
                           </span>
@@ -244,7 +248,7 @@ export const BrandsPage: React.FC<{
                           <span className="text-[#71717A]">Tiêu chuẩn</span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">
                         <div className="inline-flex gap-1.5">
                           {can('brands', 'edit') && (
                             <button
@@ -277,6 +281,13 @@ export const BrandsPage: React.FC<{
               </tbody>
             </table>
           </div>
+          <PaginationBar
+            page={brandsPagination.page}
+            pageSize={brandsPagination.pageSize}
+            totalItems={brandsPagination.totalItems}
+            onPageChange={brandsPagination.setPage}
+            unitLabel="thương hiệu"
+          />
         </div>
       )}
 
@@ -284,16 +295,16 @@ export const BrandsPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setEditing(null)}
         >
           <form
             onSubmit={handleSave}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-4 text-xs"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-3.5 sm:space-y-4 text-xs"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
-              <h2 className="text-base font-bold text-[#0A0A0A]">
+              <h2 className="text-sm sm:text-base font-bold text-[#0A0A0A]">
                 {editing.id ? 'Chỉnh sửa thương hiệu' : 'Thêm thương hiệu mới'}
               </h2>
               <button type="button" onClick={() => setEditing(null)} className="cursor-pointer">
@@ -383,8 +394,8 @@ export const BrandsPage: React.FC<{
             </label>
 
             {/* Sản phẩm đề xuất trên trang thương hiệu */}
-            <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between">
+            <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 sm:p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-1">
                 <span className="font-semibold text-[#0A0A0A]">
                   Sản phẩm đề xuất nổi bật ({(editing.recommendedProductIds ?? []).length})
                 </span>

@@ -22,6 +22,7 @@ import {
 } from '../../components/common/AdminUi';
 import { DataTable, DataTableColumn } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import { AdminOrder, AdminPaymentStatus, OrderStatus } from '../../types/admin';
 import { downloadCsvFile } from '../../utils/csv';
@@ -58,8 +59,6 @@ export const OrdersPage: React.FC<{
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<OrderStatus | 'all'>('all');
   const [paymentFilter, setPaymentFilter] = useState<AdminPaymentStatus | 'all'>('all');
-  const [page, setPage] = useState(1);
-  const pageSize = 10;
 
   const [selectedOrder, setSelectedOrder] = useState<AdminOrder | null>(null);
   const [nextStatus, setNextStatus] = useState<OrderStatus>('confirmed');
@@ -101,10 +100,11 @@ export const OrdersPage: React.FC<{
     });
   }, [orders, query, statusFilter, paymentFilter]);
 
-  const paged = useMemo(
-    () => filtered.slice((page - 1) * pageSize, page * pageSize),
-    [filtered, page]
-  );
+  const { page, setPage, pageSize, pagedItems: paged } = usePagination(filtered);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, statusFilter, paymentFilter, setPage]);
 
   const openOrderDetail = (order: AdminOrder) => {
     setSelectedOrder(order);
@@ -288,10 +288,10 @@ export const OrdersPage: React.FC<{
   ];
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý đơn hàng</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Quản lý đơn hàng</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Theo dõi 10 trạng thái vận hành, thanh toán, đổi trả, hoàn tiền và in chứng từ.
           </p>
@@ -310,7 +310,7 @@ export const OrdersPage: React.FC<{
 
       <DemoDataNotice message="Các đơn hàng hiển thị nhãn Demo là dữ liệu mẫu phục vụ kiểm thử quy trình vận hành và kế toán." />
 
-      <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#E4E4E7] bg-white p-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#E4E4E7] bg-white p-3 sm:p-4 sm:grid-cols-3">
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
           <input
@@ -373,20 +373,20 @@ export const OrdersPage: React.FC<{
             onClick={(e) => e.stopPropagation()}
             className="flex h-full w-full max-w-2xl flex-col bg-white shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#E4E4E7] px-6 py-4">
-              <div>
-                <h2 className="text-base font-bold text-[#0A0A0A]">
+            <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#E4E4E7] px-3.5 py-3 sm:px-6 sm:py-4">
+              <div className="min-w-0">
+                <h2 className="text-sm sm:text-base font-bold text-[#0A0A0A]">
                   Chi tiết đơn hàng #{selectedOrder.orderCode}
                 </h2>
                 <p className="text-xs text-[#71717A]">
                   Ngày tạo: {formatDateTimeVN(selectedOrder.createdAt)}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={() => handlePrintSlip('invoice')}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#D4D4D8] px-2.5 py-1.5 text-xs font-medium hover:bg-[#F4F4F5] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#D4D4D8] px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-medium hover:bg-[#F4F4F5] cursor-pointer"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>In hóa đơn</span>
@@ -394,7 +394,7 @@ export const OrdersPage: React.FC<{
                 <button
                   type="button"
                   onClick={() => handlePrintSlip('shipping')}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#D4D4D8] px-2.5 py-1.5 text-xs font-medium hover:bg-[#F4F4F5] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#D4D4D8] px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-medium hover:bg-[#F4F4F5] cursor-pointer"
                 >
                   <Truck className="h-3.5 w-3.5" />
                   <span>Phiếu giao</span>
@@ -409,9 +409,9 @@ export const OrdersPage: React.FC<{
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-5 text-xs">
               {/* Thông tin khách hàng & giao nhận */}
-              <div className="grid grid-cols-1 gap-4 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:gap-4 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 sm:p-4 sm:grid-cols-2">
                 <div>
                   <div className="font-semibold text-[#0A0A0A]">Khách hàng</div>
                   <div className="mt-1 font-medium">{selectedOrder.customerName}</div>
@@ -431,35 +431,37 @@ export const OrdersPage: React.FC<{
 
               {/* Danh sách sản phẩm */}
               <div className="overflow-hidden rounded-xl border border-[#E4E4E7]">
-                <table className="min-w-full divide-y divide-[#E4E4E7]">
-                  <thead className="bg-[#FAFAFA] font-semibold text-[#52525B]">
-                    <tr>
-                      <th className="px-3 py-2 text-left">Sản phẩm / SKU</th>
-                      <th className="px-3 py-2 text-center">SL</th>
-                      <th className="px-3 py-2 text-right">Đơn giá</th>
-                      <th className="px-3 py-2 text-right">Thành tiền</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#F4F4F5]">
-                    {selectedOrder.items.map((item) => (
-                      <tr key={item.sku}>
-                        <td className="px-3 py-2.5">
-                          <div className="font-semibold text-[#0A0A0A]">{item.productName}</div>
-                          <div className="text-[11px] text-[#71717A]">
-                            {item.sku} · {item.variantLabel} · BH {item.warrantyMonths}T
-                          </div>
-                        </td>
-                        <td className="px-3 py-2.5 text-center tabular-nums">{item.quantity}</td>
-                        <td className="px-3 py-2.5 text-right tabular-nums">
-                          {formatCurrencyVND(item.unitPrice)}
-                        </td>
-                        <td className="px-3 py-2.5 text-right font-semibold tabular-nums">
-                          {formatCurrencyVND(item.unitPrice * item.quantity)}
-                        </td>
+                <div className="overflow-x-auto">
+                  <table className="min-w-full divide-y divide-[#E4E4E7]">
+                    <thead className="bg-[#FAFAFA] font-semibold text-[#52525B]">
+                      <tr>
+                        <th className="px-2.5 py-2 sm:px-3 sm:py-2 text-left">Sản phẩm / SKU</th>
+                        <th className="px-2.5 py-2 sm:px-3 sm:py-2 text-center">SL</th>
+                        <th className="px-2.5 py-2 sm:px-3 sm:py-2 text-right">Đơn giá</th>
+                        <th className="px-2.5 py-2 sm:px-3 sm:py-2 text-right">Thành tiền</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-[#F4F4F5]">
+                      {selectedOrder.items.map((item) => (
+                        <tr key={item.sku}>
+                          <td className="px-2.5 py-2 sm:px-3 sm:py-2.5">
+                            <div className="font-semibold text-[#0A0A0A]">{item.productName}</div>
+                            <div className="text-[11px] text-[#71717A]">
+                              {item.sku} · {item.variantLabel} · BH {item.warrantyMonths}T
+                            </div>
+                          </td>
+                          <td className="px-2.5 py-2 sm:px-3 sm:py-2.5 text-center tabular-nums">{item.quantity}</td>
+                          <td className="px-2.5 py-2 sm:px-3 sm:py-2.5 text-right tabular-nums">
+                            {formatCurrencyVND(item.unitPrice)}
+                          </td>
+                          <td className="px-2.5 py-2 sm:px-3 sm:py-2.5 text-right font-semibold tabular-nums">
+                            {formatCurrencyVND(item.unitPrice * item.quantity)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
                 <div className="space-y-1 border-t border-[#E4E4E7] bg-[#FAFAFA] p-3.5 text-right tabular-nums">
                   <div>Tạm tính: {formatCurrencyVND(selectedOrder.subtotal)}</div>
                   <div>

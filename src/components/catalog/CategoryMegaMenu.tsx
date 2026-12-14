@@ -50,7 +50,7 @@ interface CategoryMegaMenuProps {
 }
 
 /** Ánh xạ icon đặc trưng cho từng trong 12 nhóm danh mục & menu con */
-function CategoryIcon({
+export function CategoryIcon({
   kind,
   categoryId,
   className = 'h-4 w-4',
@@ -97,7 +97,7 @@ function CategoryIcon({
 }
 
 /** Tìm ảnh đại diện cho mục con nếu cấu hình chưa gắn ảnh trực tiếp */
-function resolveSubItemImageUrl(
+export function resolveSubItemImageUrl(
   categoryId: string,
   item: CategoryNode['subGroups'][number]['items'][number],
   products: Product[],
@@ -528,12 +528,12 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
       )}
 
       {/* Phiên bản Mobile & Tablet (< lg) */}
-      <div className="space-y-2.5 lg:hidden">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="space-y-2 lg:hidden">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           <button
             type="button"
             onClick={() => handleAction({ categoryId: 'all' })}
-            className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
               activeCategoryId === 'all' && !mobileExpandedId
                 ? 'border-[#DC2626] bg-[#DC2626] text-white'
                 : 'border-[#E4E4E7] bg-white text-[#0A0A0A]'
@@ -551,7 +551,7 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
                 onClick={() =>
                   setMobileExpandedId((prev) => (prev === category.id ? null : category.id))
                 }
-                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
                   isActive
                     ? 'border-[#DC2626] bg-[#FEF2F2] text-[#DC2626]'
                     : 'border-[#E4E4E7] bg-white text-[#0A0A0A]'
@@ -560,7 +560,7 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
                 <CategoryIcon
                   kind={category.visualKind}
                   categoryId={category.id}
-                  className="h-4 w-4 shrink-0"
+                  className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0"
                 />
                 <span>{category.shortName}</span>
                 <ChevronDown
@@ -576,11 +576,11 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
 
         {/* Bảng con trực quan cho Mobile/Tablet */}
         {mobileActiveCategory && (
-          <div className="rounded-xl border border-[#E4E4E7] bg-white p-4 shadow-sm space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] pb-3">
-              <div>
-                <h3 className="text-base font-bold text-[#0A0A0A]">{mobileActiveCategory.name}</h3>
-                <p className="text-xs text-[#52525B]">{mobileActiveCategory.description}</p>
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-3 sm:p-4 shadow-sm space-y-3 sm:space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] pb-2.5 sm:pb-3">
+              <div className="min-w-0">
+                <h3 className="text-sm sm:text-base font-bold text-[#0A0A0A]">{mobileActiveCategory.name}</h3>
+                <p className="text-[11px] sm:text-xs text-[#52525B]">{mobileActiveCategory.description}</p>
               </div>
               <button
                 type="button"
@@ -591,7 +591,7 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
                     handleAction({ categoryId: mobileActiveCategory.id });
                   }
                 }}
-                className="min-h-[40px] rounded-lg bg-[#DC2626] px-3.5 py-1.5 text-xs font-semibold text-white"
+                className="min-h-[36px] sm:min-h-[40px] rounded-lg bg-[#DC2626] px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-white"
               >
                 {mobileActiveCategory.id === 'mua-sam-theo-thuong-hieu'
                   ? 'Xem tất cả thương hiệu'
@@ -600,7 +600,7 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
             </div>
 
             {mobileActiveCategory.id === 'mua-sam-theo-thuong-hieu' ? (
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
                 {showcaseBrands.map((brand) => (
                   <BrandShowcaseCard
                     key={brand}
@@ -610,7 +610,7 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5">
                 {mobileMenuItems.map((item) => (
                   <button
                     key={item.label}
@@ -622,9 +622,9 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
                         searchQuery: item.keyword ?? '',
                       })
                     }
-                    className="flex items-center gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 text-left"
+                    className="flex items-center gap-2.5 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2 text-left"
                   >
-                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-white p-1">
+                    <div className="h-11 w-11 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-white p-1">
                       <ProductImage
                         src={resolveSubItemImageUrl(
                           mobileActiveCategory.id,
@@ -640,9 +640,9 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-bold text-[#0A0A0A]">{item.label}</div>
+                      <div className="text-xs sm:text-sm font-bold text-[#0A0A0A]">{item.label}</div>
                       {item.subtitle && (
-                        <div className="mt-0.5 text-xs text-[#52525B]">{item.subtitle}</div>
+                        <div className="mt-0.5 text-[11px] sm:text-xs text-[#52525B]">{item.subtitle}</div>
                       )}
                     </div>
                   </button>
@@ -653,7 +653,7 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
             {mobileActiveCategory.id !== 'mua-sam-theo-thuong-hieu' &&
               mobileRelatedProducts.length > 0 && (
                 <div className="space-y-2 border-t border-[#E4E4E7] pt-3">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">
+                  <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#52525B]">
                     Sản phẩm liên quan
                   </div>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -662,9 +662,9 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
                         key={product.id}
                         type="button"
                         onClick={() => handlePickProduct(product)}
-                        className="flex items-center gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 text-left"
+                        className="flex items-center gap-2.5 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2 text-left"
                       >
-                        <div className="h-14 w-18 shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-white">
+                        <div className="h-12 w-14 sm:h-14 sm:w-18 shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-white">
                           <ProductImage
                             src={product.imageUrl}
                             alt={product.name}

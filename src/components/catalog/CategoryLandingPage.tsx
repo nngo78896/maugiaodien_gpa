@@ -23,12 +23,12 @@ export const CategoryLandingPage: React.FC<CategoryLandingPageProps> = ({
   const editorial = getCategoryEditorialCopy(category, brands, overview);
 
   return (
-    <section className="mx-auto min-h-[60vh] w-full max-w-[1360px] flex-1 px-4 py-6 pb-24 sm:px-6 sm:py-8 sm:pb-24 md:pb-12 lg:px-8">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold text-[#172033] sm:text-3xl">
+    <section className="mx-auto min-h-[60vh] w-full max-w-[1360px] flex-1 px-3 py-4 pb-16 sm:px-6 sm:py-8 sm:pb-20 md:pb-12 lg:px-8">
+      <header className="mb-4 sm:mb-6">
+        <h1 className="text-xl font-bold text-[#172033] sm:text-3xl">
           {editorial.headingTitle}
         </h1>
-        <div className="mt-3 max-w-4xl space-y-2 text-sm leading-6 text-[#334155]">
+        <div className="mt-2 max-w-4xl space-y-1.5 text-xs leading-5 text-[#334155] sm:mt-3 sm:space-y-2 sm:text-sm sm:leading-6">
           {editorial.introParagraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
@@ -52,9 +52,9 @@ export const CategoryLandingPage: React.FC<CategoryLandingPageProps> = ({
                   event.preventDefault();
                   onSelectSubCategory(subCategory);
                 }}
-                className="group flex min-w-0 flex-col items-center justify-between border-r border-b border-[#E2E8F0] bg-white p-4 text-center transition-colors hover:bg-[#FEF2F2]/40 hover:text-[#DC2626]"
+                className="group flex min-w-0 flex-col items-center justify-between border-r border-b border-[#E2E8F0] bg-white p-2.5 text-center transition-colors hover:bg-[#FEF2F2]/40 hover:text-[#DC2626] sm:p-4"
               >
-                <div className="aspect-square w-full max-w-[124px] overflow-hidden bg-white p-1">
+                <div className="aspect-square w-full max-w-[88px] overflow-hidden bg-white p-0.5 sm:max-w-[124px] sm:p-1">
                   <ProductImage
                     src={thumbnailUrl ?? (productCount > 0 ? representativeProduct?.imageUrl : undefined)}
                     alt={subCategory}
@@ -65,8 +65,8 @@ export const CategoryLandingPage: React.FC<CategoryLandingPageProps> = ({
                     className="h-full w-full transition-transform duration-200 group-hover:scale-105"
                   />
                 </div>
-                <div className="mt-3 w-full">
-                  <span className="block text-[13px] font-semibold leading-snug text-[#172033] group-hover:text-[#DC2626]">
+                <div className="mt-2 w-full sm:mt-3">
+                  <span className="block text-xs font-semibold leading-snug text-[#172033] group-hover:text-[#DC2626] sm:text-[13px]">
                     {subCategory}{' '}
                     <span className="font-normal text-[#64748B]">({productCount})</span>
                   </span>
@@ -83,12 +83,12 @@ export const CategoryLandingPage: React.FC<CategoryLandingPageProps> = ({
       {/* Bài viết ngắn về danh mục ở bên dưới */}
       <section
         aria-label={`Kiến thức chọn mua ${editorial.headingTitle}`}
-        className="mt-8 border-t border-[#E2E8F0] pt-6"
+        className="mt-6 border-t border-[#E2E8F0] pt-4 sm:mt-8 sm:pt-6"
       >
-        <h2 className="text-lg font-bold text-[#172033]">
+        <h2 className="text-base font-bold text-[#172033] sm:text-lg">
           {editorial.articleTitle}
         </h2>
-        <div className="mt-3 max-w-4xl space-y-2.5 text-sm leading-6 text-[#475569]">
+        <div className="mt-2 max-w-4xl space-y-2 text-xs leading-5 text-[#475569] sm:mt-3 sm:space-y-2.5 sm:text-sm sm:leading-6">
           <p>{editorial.articleLead}</p>
           {editorial.articlePoints.map((point, index) => (
             <p key={index}>

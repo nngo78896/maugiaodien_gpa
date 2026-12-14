@@ -88,7 +88,7 @@ export const AnalyticsTrafficPage: React.FC<{
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Truy cập & Hiệu quả chuyển đổi</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Truy cập & Hiệu quả chuyển đổi</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Giám sát phễu mua hàng, lượt xem trang và kết nối Google Analytics 4 / Tag Manager / Search Console.
           </p>
@@ -131,7 +131,7 @@ export const AnalyticsTrafficPage: React.FC<{
           </div>
 
           {/* KPI lưu lượng truy cập */}
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-6">
             <StatCard
               label="Lượt truy cập"
               value={data.snapshot.isConnected ? formatNumberVN(data.snapshot.visits) : 'Chưa có'}
@@ -171,8 +171,8 @@ export const AnalyticsTrafficPage: React.FC<{
           </div>
 
           {/* Phễu chuyển đổi & Cấu hình tích hợp */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6 rounded-xl border border-[#E4E4E7] bg-white p-5">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-6 rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-5">
               <h2 className="text-sm font-semibold text-[#0A0A0A]">
                 Phễu hành vi & Chuyển đổi khách hàng
               </h2>
@@ -180,7 +180,7 @@ export const AnalyticsTrafficPage: React.FC<{
                 Các bước tìm kiếm và giỏ hàng sẽ hiển thị tự động sau khi kết nối GA4 Data API; bước Đặt đơn lấy trực tiếp từ hệ thống đơn hàng.
               </p>
 
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 space-y-2.5 sm:space-y-3">
                 {[
                   {
                     step: '1. Tìm kiếm sản phẩm trên website',
@@ -202,7 +202,7 @@ export const AnalyticsTrafficPage: React.FC<{
                 ].map((item) => (
                   <div
                     key={item.step}
-                    className={`flex items-center justify-between rounded-lg border px-4 py-3 text-xs ${
+                    className={`flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-1.5 rounded-lg border px-3 py-2.5 sm:px-4 sm:py-3 text-xs ${
                       item.highlight
                         ? 'border-[#BBF7D0] bg-[#F0FDF4]'
                         : 'border-[#F4F4F5] bg-[#FAFAFA]'
@@ -210,7 +210,7 @@ export const AnalyticsTrafficPage: React.FC<{
                   >
                     <span className="font-medium text-[#0A0A0A]">{item.step}</span>
                     <span
-                      className={`font-semibold tabular-nums ${
+                      className={`shrink-0 font-semibold tabular-nums ${
                         item.highlight ? 'text-[#15803D]' : 'text-[#52525B]'
                       }`}
                     >
@@ -223,7 +223,7 @@ export const AnalyticsTrafficPage: React.FC<{
 
             <form
               onSubmit={handleSaveConfig}
-              className="lg:col-span-6 rounded-xl border border-[#E4E4E7] bg-white p-5 space-y-4"
+              className="lg:col-span-6 rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-5 space-y-4"
             >
               <div className="flex items-center gap-2 border-b border-[#F4F4F5] pb-3">
                 <Settings2 className="h-4 w-4 text-[#DC2626]" />

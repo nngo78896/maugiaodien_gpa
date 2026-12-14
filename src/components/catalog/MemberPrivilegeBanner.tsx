@@ -40,7 +40,7 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
     <section
       id="dac-quyen-thanh-vien"
       aria-label="Banner đặc quyền thành viên GPA Tools"
-      className="mx-auto max-w-[1360px] px-4 pt-1 pb-5 sm:px-6 lg:px-8"
+      className="mx-auto max-w-[1360px] px-3 pt-1 pb-4 sm:px-6 lg:px-8"
     >
       {/* Chức năng: Thẻ banner chính dạng nút tương tác với nền gradient đỏ đậm GPA và ánh sáng điểm nhấn. */}
       {/* Liên quan: State `setDetailOpen(true)`. */}
@@ -48,7 +48,7 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
       <button
         type="button"
         onClick={() => setDetailOpen(true)}
-        className="promo-banner-animate group relative mx-auto flex w-full max-w-[920px] flex-col items-center justify-between gap-2.5 rounded-xl border-2 border-[#FDE047]/65 bg-gradient-to-r from-[#881313] via-[#DC2626] to-[#7F1D1D] px-3.5 py-2 text-left text-white shadow-sm transition-all hover:shadow-md lg:flex-row lg:gap-3 cursor-pointer"
+        className="promo-banner-animate group relative mx-auto flex w-full max-w-[920px] flex-col items-center justify-between gap-2 rounded-xl border-2 border-[#FDE047]/65 bg-gradient-to-r from-[#881313] via-[#DC2626] to-[#7F1D1D] px-3 py-2 text-left text-white shadow-sm transition-all hover:shadow-md sm:px-3.5 lg:flex-row lg:gap-3 cursor-pointer"
       >
         {/* Chức năng: Lớp họa tiết tia sáng nền tinh tế tạo chiều sâu cho dải banner đỏ. */}
         {/* Liên quan: Thanh banner chính bên ngoài. */}
@@ -61,13 +61,13 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
         {/* Chức năng: Cụm trái gồm huy hiệu GPA Member và khung trắng "ĐẶC QUYỀN THÀNH VIÊN" + khẩu hiệu nổi bật. */}
         {/* Liên quan: Bố cục ảnh mẫu banner bên phải. */}
         {/* Vị trí: frontend/src/components/catalog/MemberPrivilegeBanner.tsx */}
-        <div className="relative z-10 flex w-full flex-wrap items-center justify-center gap-2.5 sm:justify-start lg:w-auto lg:flex-nowrap">
+        <div className="relative z-10 flex w-full flex-wrap items-center justify-center gap-2 sm:justify-start lg:w-auto lg:flex-nowrap">
           {/* Chức năng: Huy hiệu nhận diện thành viên GPA chữ G. */}
           {/* Liên quan: Bộ nhận diện GPA Tools trong frontend/src/components/layout/Header.tsx. */}
           {/* Vị trí: frontend/src/components/catalog/MemberPrivilegeBanner.tsx */}
-          <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-md border border-white/80 bg-[#B91C1C] shadow-xs">
-            <span className="text-lg font-black leading-none text-white">G</span>
-            <span className="mt-0.5 text-[7px] font-bold tracking-wider text-white/90 uppercase">
+          <div className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded-md border border-white/80 bg-[#B91C1C] shadow-xs sm:h-11 sm:w-11">
+            <span className="text-base font-black leading-none text-white sm:text-lg">G</span>
+            <span className="mt-0.5 text-[6px] font-bold tracking-wider text-white/90 uppercase sm:text-[7px]">
               MEMBER
             </span>
           </div>
@@ -75,11 +75,11 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
           {/* Chức năng: Khung viền trắng chữ đỏ "ĐẶC QUYỀN THÀNH VIÊN" mô phỏng đúng khung nổi bật bên trái ảnh mẫu. */}
           {/* Liên quan: Cụm tiêu đề banner. */}
           {/* Vị trí: frontend/src/components/catalog/MemberPrivilegeBanner.tsx */}
-          <div className="shrink-0 rounded-sm border-2 border-white bg-white px-3 py-1 text-center shadow-xs">
-            <div className="text-[11px] font-extrabold leading-tight tracking-wide text-[#DC2626] uppercase sm:text-xs">
+          <div className="shrink-0 rounded-sm border-2 border-white bg-white px-2 py-0.5 text-center shadow-xs sm:px-3 sm:py-1">
+            <div className="text-[10px] font-extrabold leading-tight tracking-wide text-[#DC2626] uppercase sm:text-xs">
               ĐẶC QUYỀN
             </div>
-            <div className="text-[11px] font-black leading-tight tracking-wide text-[#DC2626] uppercase sm:text-xs">
+            <div className="text-[10px] font-black leading-tight tracking-wide text-[#DC2626] uppercase sm:text-xs">
               THÀNH VIÊN
             </div>
           </div>
@@ -88,10 +88,10 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
           {/* Liên quan: Cụm ưu đãi phần trăm bên cạnh. */}
           {/* Vị trí: frontend/src/components/catalog/MemberPrivilegeBanner.tsx */}
           <div className="text-center sm:pl-1 sm:text-left">
-            <div className="text-xs font-extrabold tracking-wide text-white/95 uppercase sm:text-sm">
+            <div className="text-[11px] font-extrabold tracking-wide text-white/95 uppercase sm:text-sm">
               THỢ CHUYÊN NGHIỆP
             </div>
-            <div className="text-sm font-black tracking-tight text-white uppercase sm:text-base">
+            <div className="text-xs font-black tracking-tight text-white uppercase sm:text-base">
               BẬT DEAL CỰC ĐỈNH
             </div>
           </div>
@@ -100,7 +100,7 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
         {/* Chức năng: Cụm giữa gồm ảnh minh họa dụng cụ và 2 ô trắng hiển thị mức giảm thêm % (Máy chính & Phụ kiện). */}
         {/* Liên quan: `PUBLIC_IMAGES.cordlessDrill` trong frontend/src/data/imageAssets.ts. */}
         {/* Vị trí: frontend/src/components/catalog/MemberPrivilegeBanner.tsx */}
-        <div className="relative z-10 flex w-full flex-wrap items-center justify-center gap-2 sm:flex-nowrap lg:w-auto">
+        <div className="relative z-10 grid w-full grid-cols-2 items-center gap-1.5 sm:flex sm:flex-nowrap sm:justify-center sm:gap-2 lg:w-auto">
           <div className="hidden h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-white/40 bg-white p-0.5 shadow-xs xl:block">
             <img
               src={PUBLIC_IMAGES.cordlessDrill}
@@ -113,34 +113,34 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
           {/* Chức năng: Thẻ ưu đãi trắng số 1 cho dòng máy khoan, máy hàn chính hãng. */}
           {/* Liên quan: Mức giảm thành viên 10%. */}
           {/* Vị trí: frontend/src/components/catalog/MemberPrivilegeBanner.tsx */}
-          <div className="flex flex-1 items-center justify-between gap-2 rounded-sm border border-white bg-white px-2.5 py-1 text-[#DC2626] shadow-xs sm:flex-initial">
-            <div className="leading-tight">
-              <div className="text-[9.5px] font-bold tracking-tight text-[#0A0A0A] uppercase">
-                MÁY KHOAN · MÁY HÀN
+          <div className="flex min-w-0 items-center justify-between gap-1.5 rounded-sm border border-white bg-white px-2 py-1 text-[#DC2626] shadow-xs sm:flex-initial sm:gap-2 sm:px-2.5">
+            <div className="min-w-0 leading-tight">
+              <div className="truncate text-[8.5px] font-bold tracking-tight text-[#0A0A0A] uppercase sm:text-[9.5px]">
+                MÁY KHOAN · HÀN
               </div>
-              <div className="text-[10.5px] font-extrabold text-[#DC2626] uppercase">
+              <div className="truncate text-[9.5px] font-extrabold text-[#DC2626] uppercase sm:text-[10.5px]">
                 GIẢM THÊM ĐẾN
               </div>
             </div>
-            <div className="font-mono text-2xl font-black leading-none tracking-tighter text-[#DC2626] tabular-nums">
-              10<span className="text-xs font-extrabold">%</span>
+            <div className="shrink-0 font-mono text-lg font-black leading-none tracking-tighter text-[#DC2626] tabular-nums sm:text-2xl">
+              10<span className="text-[10px] font-extrabold sm:text-xs">%</span>
             </div>
           </div>
 
           {/* Chức năng: Thẻ ưu đãi trắng số 2 cho phụ kiện, mũi khoan và đồ nghề cầm tay. */}
           {/* Liên quan: Mức giảm thành viên 35%. */}
           {/* Vị trí: frontend/src/components/catalog/MemberPrivilegeBanner.tsx */}
-          <div className="flex flex-1 items-center justify-between gap-2 rounded-sm border border-white bg-white px-2.5 py-1 text-[#DC2626] shadow-xs sm:flex-initial">
-            <div className="leading-tight">
-              <div className="text-[9.5px] font-bold tracking-tight text-[#0A0A0A] uppercase">
+          <div className="flex min-w-0 items-center justify-between gap-1.5 rounded-sm border border-white bg-white px-2 py-1 text-[#DC2626] shadow-xs sm:flex-initial sm:gap-2 sm:px-2.5">
+            <div className="min-w-0 leading-tight">
+              <div className="truncate text-[8.5px] font-bold tracking-tight text-[#0A0A0A] uppercase sm:text-[9.5px]">
                 PHỤ KIỆN · ĐỒ NGHỀ
               </div>
-              <div className="text-[10.5px] font-extrabold text-[#DC2626] uppercase">
+              <div className="truncate text-[9.5px] font-extrabold text-[#DC2626] uppercase sm:text-[10.5px]">
                 GIẢM THÊM ĐẾN
               </div>
             </div>
-            <div className="font-mono text-2xl font-black leading-none tracking-tighter text-[#DC2626] tabular-nums">
-              35<span className="text-xs font-extrabold">%</span>
+            <div className="shrink-0 font-mono text-lg font-black leading-none tracking-tighter text-[#DC2626] tabular-nums sm:text-2xl">
+              35<span className="text-[10px] font-extrabold sm:text-xs">%</span>
             </div>
           </div>
         </div>
@@ -166,26 +166,26 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="member-privilege-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2.5 sm:p-4"
           onClick={() => setDetailOpen(false)}
         >
           <div
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Chức năng: Phần đầu modal giới thiệu chương trình GPA Member. */}
             {/* Liên quan: Nút đóng modal `setDetailOpen(false)`. */}
             {/* Vị trí: frontend/src/components/catalog/MemberPrivilegeBanner.tsx */}
-            <div className="flex items-start justify-between gap-3 bg-gradient-to-r from-[#991B1B] to-[#DC2626] p-5 text-white">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
-                  <Crown className="h-5 w-5 text-white" aria-hidden="true" />
+            <div className="flex items-start justify-between gap-2.5 bg-gradient-to-r from-[#991B1B] to-[#DC2626] p-3.5 text-white sm:gap-3 sm:p-5">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 sm:h-10 sm:w-10">
+                  <Crown className="h-4 w-4 text-white sm:h-5 sm:w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 id="member-privilege-title" className="text-lg font-bold">
+                  <h3 id="member-privilege-title" className="text-base font-bold sm:text-lg">
                     Đặc quyền Thành viên GPA Tools
                   </h3>
-                  <p className="text-xs text-white/90">
+                  <p className="text-[11px] text-white/90 sm:text-xs">
                     Ưu đãi riêng dành cho thợ kỹ thuật, xưởng cơ khí và khách hàng thân thiết
                   </p>
                 </div>
@@ -194,7 +194,7 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
                 type="button"
                 onClick={() => setDetailOpen(false)}
                 aria-label="Đóng thông tin đặc quyền thành viên"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/85 hover:bg-white/15 hover:text-white cursor-pointer"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/85 hover:bg-white/15 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -203,7 +203,7 @@ export const MemberPrivilegeBanner: React.FC<MemberPrivilegeBannerProps> = ({
             {/* Chức năng: Danh sách 4 quyền lợi chính và 2 thẻ mức giảm thêm của hội viên GPA. */}
             {/* Liên quan: `onOpenAccount`, `onViewDeals`. */}
             {/* Vị trí: frontend/src/components/catalog/MemberPrivilegeBanner.tsx */}
-            <div className="space-y-4 p-5 text-sm text-[#27272A]">
+            <div className="space-y-3 p-3.5 text-sm text-[#27272A] sm:space-y-4 sm:p-5">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-[#DC2626]">

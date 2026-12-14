@@ -137,9 +137,9 @@ export const DailyDealsCarousel: React.FC<DailyDealsCarouselProps> = ({
   return (
     <section
       aria-label="Deal hời mỗi ngày, sản phẩm hot trend và hàng mới về"
-      className="mx-auto max-w-[1360px] px-4 pt-2 pb-5 sm:px-6 lg:px-8"
+      className="mx-auto max-w-[1360px] px-3 pt-1.5 pb-4 sm:px-6 lg:px-8"
     >
-      <div className="mb-3 flex justify-end">
+      <div className="mb-2 flex justify-end sm:mb-3">
         <a
           href="/deal-hoi-hom-nay"
           onClick={(e) => {
@@ -153,12 +153,12 @@ export const DailyDealsCarousel: React.FC<DailyDealsCarouselProps> = ({
       </div>
 
       {/* Khung ưu đãi, xu hướng và sản phẩm mới sử dụng ProductCard chuẩn */}
-      <div className="relative rounded-2xl border-2 border-[#DC2626] bg-gradient-to-b from-[#FEF2F2] via-white to-white p-3.5 sm:p-5 shadow-sm">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-[#E4E4E7]">
+      <div className="relative rounded-2xl border-2 border-[#DC2626] bg-gradient-to-b from-[#FEF2F2] via-white to-white p-2.5 sm:p-5 shadow-sm">
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b border-[#E4E4E7] sm:mb-4 sm:gap-3">
           <div
             role="tablist"
             aria-label="Danh sách sản phẩm nổi bật"
-            className="flex min-w-0 flex-1 items-end gap-1 overflow-x-auto"
+            className="flex min-w-0 flex-1 items-end gap-1 overflow-x-auto no-scrollbar"
           >
             {DEALS_TABS.map((tab) => (
               <button
@@ -173,14 +173,14 @@ export const DailyDealsCarousel: React.FC<DailyDealsCarouselProps> = ({
                   setSelectedCategoryId('all');
                   setSelectedSubCategory('all');
                 }}
-                className={`min-h-[48px] min-w-max flex-1 rounded-t-xl border px-3 py-2 text-xs font-extrabold uppercase tracking-wide transition-colors sm:px-5 sm:text-sm ${
+                className={`min-h-[40px] min-w-max flex-1 rounded-t-xl border px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wide transition-colors sm:min-h-[48px] sm:px-5 sm:py-2 sm:text-sm ${
                   activeTab === tab.id
                     ? 'border-[#DC2626] border-b-white bg-white text-[#DC2626]'
                     : 'border-transparent bg-[#FAFAFA] text-[#52525B] hover:bg-white hover:text-[#DC2626]'
                 }`}
               >
                 {tab.id === 'daily' && (
-                  <Flame className="mr-1.5 inline h-4 w-4 fill-current" aria-hidden="true" />
+                  <Flame className="mr-1 inline h-3.5 w-3.5 fill-current sm:mr-1.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 )}
                 {tab.label}
               </button>
@@ -298,7 +298,7 @@ export const DailyDealsCarousel: React.FC<DailyDealsCarouselProps> = ({
           role="tabpanel"
           aria-labelledby={`deals-tab-${activeTab}`}
           tabIndex={0}
-          className="grid grid-cols-2 gap-3 md:flex md:gap-4 md:overflow-x-auto md:pb-2 md:snap-x md:snap-mandatory md:scroll-smooth md:no-scrollbar"
+          className="grid grid-cols-2 gap-2 sm:gap-3 md:flex md:gap-4 md:overflow-x-auto md:pb-2 md:snap-x md:snap-mandatory md:scroll-smooth md:no-scrollbar"
         >
           {visibleProducts.length > 0 ? (
             visibleProducts.map((product) => {

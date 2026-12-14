@@ -139,23 +139,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       >
         <div className={`min-w-0 space-y-1.5 ${isList ? 'flex-1' : ''}`}>
           {/* Dòng metadata gọn nhẹ kèm thumbnail thương hiệu */}
-          <div className="flex items-center justify-between gap-2 text-xs text-[#52525B]">
-            <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold uppercase tracking-wider text-[#27272A]">
+          <div className="flex items-center justify-between gap-1.5 text-[11px] text-[#52525B] sm:gap-2 sm:text-xs">
+            <span className="inline-flex min-w-0 items-center gap-1 font-semibold uppercase tracking-wider text-[#27272A] sm:gap-1.5">
               <BrandLogoMark brand={product.brand} size="xs" />
               <span className="truncate">
                 {product.brand} · {product.subCategory}
               </span>
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1 font-mono tabular-nums text-[#0A0A0A]">
-              <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" aria-hidden="true" />
+            <span className="inline-flex shrink-0 items-center gap-0.5 font-mono tabular-nums text-[#0A0A0A] sm:gap-1">
+              <Star className="h-3 w-3 fill-[#F59E0B] text-[#F59E0B] sm:h-3.5 sm:w-3.5" aria-hidden="true" />
               {product.rating.toFixed(1)}
             </span>
           </div>
 
           {/* Tên sản phẩm */}
           <h3
-            className={`text-[14.5px] font-semibold leading-snug text-[#0A0A0A] ${
-              isList ? 'sm:text-base' : 'line-clamp-2 min-h-[38px]'
+            className={`text-[13px] font-semibold leading-snug text-[#0A0A0A] sm:text-[14.5px] ${
+              isList ? 'sm:text-base' : 'line-clamp-2 min-h-[34px] sm:min-h-[38px]'
             }`}
           >
             <a

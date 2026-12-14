@@ -13,6 +13,7 @@ import {
 } from '../../components/common/AdminUi';
 import { DataTable, DataTableColumn } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import { AdminCustomer, CustomerGroup } from '../../types/admin';
 import {
@@ -38,8 +39,6 @@ export const CustomersPage: React.FC<{
 
   const [query, setQuery] = useState('');
   const [groupFilter, setGroupFilter] = useState<CustomerGroup | 'all'>('all');
-  const [page, setPage] = useState(1);
-  const pageSize = 10;
 
   const [selected, setSelected] = useState<AdminCustomer | null>(null);
   const [careSummary, setCareSummary] = useState('');
@@ -87,10 +86,11 @@ export const CustomersPage: React.FC<{
     });
   }, [customers, query, groupFilter]);
 
-  const paged = useMemo(
-    () => filtered.slice((page - 1) * pageSize, page * pageSize),
-    [filtered, page]
-  );
+  const { page, setPage, pageSize, pagedItems: paged } = usePagination(filtered);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, groupFilter, setPage]);
 
   const handleCreateCustomer = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -208,7 +208,7 @@ export const CustomersPage: React.FC<{
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý khách hàng</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Quản lý khách hàng</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Hồ sơ khách hàng bán lẻ, khách thân thiết và doanh nghiệp B2B.
           </p>
@@ -236,7 +236,7 @@ export const CustomersPage: React.FC<{
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#E4E4E7] bg-white p-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#E4E4E7] bg-white p-3 sm:p-4 sm:grid-cols-2">
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
           <input
@@ -285,20 +285,20 @@ export const CustomersPage: React.FC<{
             onClick={(e) => e.stopPropagation()}
             className="flex h-full w-full max-w-xl flex-col bg-white shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#E4E4E7] px-6 py-4">
-              <div>
-                <h2 className="text-base font-bold text-[#0A0A0A]">{selected.name}</h2>
+            <div className="flex items-center justify-between gap-2 border-b border-[#E4E4E7] px-4 py-3 sm:px-6 sm:py-4">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm sm:text-base font-bold text-[#0A0A0A]">{selected.name}</h2>
                 <p className="text-xs text-[#71717A]">
                   {GROUP_LABELS[selected.group].label} · Điểm tích lũy: {selected.loyaltyPoints}
                 </p>
               </div>
-              <button type="button" onClick={() => setSelected(null)} className="cursor-pointer">
+              <button type="button" onClick={() => setSelected(null)} className="shrink-0 cursor-pointer">
                 <X className="h-5 w-5 text-[#71717A]" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
-              <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 space-y-1.5">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5 text-xs">
+              <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3.5 sm:p-4 space-y-1.5">
                 <div><strong>SĐT:</strong> {selected.phone}</div>
                 <div><strong>Email:</strong> {selected.email || 'Chưa cập nhật'}</div>
                 <div><strong>Địa chỉ:</strong> {selected.address || 'Chưa cập nhật'}</div>
@@ -313,13 +313,13 @@ export const CustomersPage: React.FC<{
               </div>
 
               {can('customers', 'edit') && (
-                <form onSubmit={handleAddCareLog} className="rounded-xl border border-[#E4E4E7] p-4 space-y-3">
+                <form onSubmit={handleAddCareLog} className="rounded-xl border border-[#E4E4E7] p-3.5 sm:p-4 space-y-3">
                   <div className="font-semibold text-[#0A0A0A]">Thêm nhật ký chăm sóc</div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2">
                     <select
                       value={careChannel}
                       onChange={(e) => setCareChannel(e.target.value as typeof careChannel)}
-                      className="h-9 rounded-lg border border-[#D4D4D8] px-2"
+                      className="h-9 w-full sm:w-auto rounded-lg border border-[#D4D4D8] px-2"
                     >
                       <option value="phone">Điện thoại</option>
                       <option value="zalo">Zalo OA</option>
@@ -330,7 +330,7 @@ export const CustomersPage: React.FC<{
                       value={careSummary}
                       onChange={(e) => setCareSummary(e.target.value)}
                       placeholder="Nội dung tư vấn, bảo hành, báo giá..."
-                      className="h-9 flex-1 rounded-lg border border-[#D4D4D8] px-3"
+                      className="h-9 w-full sm:flex-1 rounded-lg border border-[#D4D4D8] px-3"
                     />
                   </div>
                   <button
@@ -370,13 +370,13 @@ export const CustomersPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setCreateOpen(false)}
         >
           <form
             onSubmit={handleCreateCustomer}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-3 text-xs"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-3 text-xs"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
               <h2 className="text-base font-bold">Thêm khách hàng mới</h2>
@@ -384,8 +384,8 @@ export const CustomersPage: React.FC<{
                 <X className="h-5 w-5 text-[#71717A]" />
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="block col-span-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="block sm:col-span-2">
                 <span className="mb-1 block font-medium">Họ tên / Đơn vị *</span>
                 <input
                   required
@@ -434,7 +434,7 @@ export const CustomersPage: React.FC<{
                   className="h-9 w-full rounded-lg border border-[#D4D4D8] px-3"
                 />
               </label>
-              <label className="block col-span-2">
+              <label className="block sm:col-span-2">
                 <span className="mb-1 block font-medium">Địa chỉ</span>
                 <input
                   value={newCustomer.address}

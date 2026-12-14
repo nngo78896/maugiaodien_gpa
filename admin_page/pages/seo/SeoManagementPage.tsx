@@ -33,7 +33,9 @@ import {
   LoadingState,
   StatCard,
 } from '../../components/common/AdminUi';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import {
   SeoEntityAuditItem,
@@ -206,6 +208,27 @@ export const SeoManagementPage: React.FC<{
       return hay.includes(q);
     });
   }, [entities, entitySearch, entityTypeFilter, onlyNeedsFix]);
+
+  const entitiesPagination = usePagination(filteredEntities);
+  const primaryKeywordsPagination = usePagination(activePlan?.primaryKeywords ?? []);
+  const longTailPagination = usePagination(activePlan?.longTailKeywords ?? []);
+  const competitorsPagination = usePagination(activePlan?.competitors ?? []);
+  const redirectsPagination = usePagination(data?.redirects ?? []);
+
+  useEffect(() => {
+    entitiesPagination.setPage(1);
+  }, [entitySearch, entityTypeFilter, onlyNeedsFix, entitiesPagination.setPage]);
+
+  useEffect(() => {
+    primaryKeywordsPagination.setPage(1);
+    longTailPagination.setPage(1);
+    competitorsPagination.setPage(1);
+  }, [
+    activePlanId,
+    primaryKeywordsPagination.setPage,
+    longTailPagination.setPage,
+    competitorsPagination.setPage,
+  ]);
 
   const openEditor = (entity: SeoEntityAuditItem) => {
     setEditingEntity(entity);
@@ -520,7 +543,7 @@ export const SeoManagementPage: React.FC<{
             </div>
 
             {/* 3 Tab rõ ràng, không rườm rà */}
-            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1.5">
+            <div className="flex w-full sm:w-fit items-center gap-1.5 overflow-x-auto no-scrollbar rounded-xl border border-[#E2E8F0] bg-white p-1.5">
               {(
                 [
                   { id: 'pages', label: 'Tối ưu từng trang' },
@@ -538,7 +561,7 @@ export const SeoManagementPage: React.FC<{
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap rounded-lg px-3 sm:px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     activeTab === tab.id
                       ? 'bg-[#0F172A] text-white'
                       : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
@@ -552,8 +575,8 @@ export const SeoManagementPage: React.FC<{
             {/* TAB 1: TỐI ƯU TỪNG TRANG */}
             {activeTab === 'pages' && (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-3.5">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 rounded-xl border border-[#E2E8F0] bg-white p-2.5 sm:p-3.5">
+                  <div className="flex w-full sm:w-auto items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap">
                     {(
                       [
                         { id: 'all', label: 'Tất cả' },
@@ -567,7 +590,7 @@ export const SeoManagementPage: React.FC<{
                         key={f.id}
                         type="button"
                         onClick={() => setEntityTypeFilter(f.id)}
-                        className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                        className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                           entityTypeFilter === f.id
                             ? 'bg-[#0F172A] text-white'
                             : 'bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A]'
@@ -580,7 +603,7 @@ export const SeoManagementPage: React.FC<{
                     <button
                       type="button"
                       onClick={() => setOnlyNeedsFix((v) => !v)}
-                      className={`ml-1 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                      className={`shrink-0 whitespace-nowrap rounded-lg border px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         onlyNeedsFix
                           ? 'border-[#F59E0B] bg-[#FFFBEB] text-[#B45309]'
                           : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC]'
@@ -613,14 +636,14 @@ export const SeoManagementPage: React.FC<{
                       <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
                         <thead className="bg-[#F8FAFC] font-semibold text-[#475569]">
                           <tr>
-                            <th className="px-4 py-3">Trang & Đường dẫn</th>
-                            <th className="px-4 py-3">Hiển thị trên Google</th>
-                            <th className="px-4 py-3 w-48">Trạng thái SEO</th>
-                            <th className="px-4 py-3 text-right">Thao tác</th>
+                            <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Trang & Đường dẫn</th>
+                            <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Hiển thị trên Google</th>
+                            <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 w-40 sm:w-48">Trạng thái SEO</th>
+                            <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Thao tác</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[#F1F5F9]">
-                          {filteredEntities.map((item) => {
+                          {entitiesPagination.pagedItems.map((item) => {
                             const typeMeta = ENTITY_TYPE_LABELS[item.entityType];
                             const summary = summarizeIssue(item);
                             const previewTitle = item.seo.seoTitle || item.name;
@@ -629,10 +652,10 @@ export const SeoManagementPage: React.FC<{
 
                             return (
                               <tr key={`${item.entityType}-${item.id}`} className="hover:bg-[#F8FAFC]">
-                                <td className="px-4 py-3">
-                                  <div className="flex items-center gap-3">
+                                <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
+                                  <div className="flex items-center gap-2.5 sm:gap-3">
                                     <AdminThumbnail src={item.imageUrl} alt={item.name} size="sm" />
-                                    <div className="min-w-0">
+                                    <div className="min-w-0 max-w-[175px] sm:max-w-none">
                                       <div className="flex flex-wrap items-center gap-1.5">
                                         <span
                                           className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${typeMeta.badgeClass}`}
@@ -650,7 +673,7 @@ export const SeoManagementPage: React.FC<{
                                   </div>
                                 </td>
 
-                                <td className="px-4 py-3 max-w-md">
+                                <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 max-w-[190px] sm:max-w-md">
                                   <div className="truncate font-medium text-[#1D4ED8]">
                                     {previewTitle}
                                   </div>
@@ -665,8 +688,8 @@ export const SeoManagementPage: React.FC<{
                                   </div>
                                 </td>
 
-                                <td className="px-4 py-3">
-                                  <div className="flex items-center justify-between text-[11px] font-semibold tabular-nums">
+                                <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
+                                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tabular-nums">
                                     <span
                                       className={
                                         summary.tone === 'green'
@@ -678,7 +701,7 @@ export const SeoManagementPage: React.FC<{
                                     >
                                       {summary.label}
                                     </span>
-                                    <span className="text-[#475569]">{item.score}/100</span>
+                                    <span className="shrink-0 text-[#475569]">{item.score}/100</span>
                                   </div>
                                   <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
                                     <div
@@ -694,7 +717,7 @@ export const SeoManagementPage: React.FC<{
                                   </div>
                                 </td>
 
-                                <td className="px-4 py-3 text-right">
+                                <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">
                                   <div className="inline-flex shrink-0 items-center gap-1.5">
                                     <button
                                       type="button"
@@ -712,6 +735,13 @@ export const SeoManagementPage: React.FC<{
                         </tbody>
                       </table>
                     </div>
+                    <PaginationBar
+                      page={entitiesPagination.page}
+                      pageSize={entitiesPagination.pageSize}
+                      totalItems={entitiesPagination.totalItems}
+                      onPageChange={entitiesPagination.setPage}
+                      unitLabel="trang"
+                    />
                   </div>
                 )}
               </div>
@@ -722,7 +752,7 @@ export const SeoManagementPage: React.FC<{
               <div className="space-y-6">
                 <form
                   onSubmit={handleRunResearch}
-                  className="rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4"
+                  className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 sm:p-5 space-y-4"
                 >
                   <div>
                     <h2 className="text-sm font-bold text-[#0F172A]">
@@ -828,30 +858,30 @@ export const SeoManagementPage: React.FC<{
                     )}
 
                     {/* Gợi ý áp dụng ngay */}
-                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4">
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 sm:p-5 space-y-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
+                        <div className="min-w-0">
                           <div className="text-xs font-medium text-[#64748B]">
                             Gợi ý hiển thị Google cho: {activePlan.targetName || 'Trang chủ'}
                           </div>
-                          <h3 className="mt-0.5 text-base font-bold text-[#0F172A]">
+                          <h3 className="mt-0.5 text-sm sm:text-base font-bold text-[#0F172A]">
                             Từ khóa: &ldquo;{activePlan.targetKeyword}&rdquo;
                           </h3>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleApplyPlanToTarget(activePlan)}
-                          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E293B] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0F172A] px-3.5 sm:px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E293B] cursor-pointer"
                         >
                           <span>Áp dụng gợi ý này</span>
                         </button>
                       </div>
 
-                      <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-1.5">
-                        <div className="text-xs text-[#475569]">
+                      <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 sm:p-4 space-y-1.5">
+                        <div className="truncate text-xs text-[#475569]">
                           {configDraft.siteUrl || 'https://gpa-tools.vn'}/{activePlan.recommendedSlug}
                         </div>
-                        <div className="text-base font-medium text-[#1A0DAB]">
+                        <div className="text-sm sm:text-base font-medium text-[#1A0DAB]">
                           {activePlan.recommendedTitle}
                         </div>
                         <p className="text-xs leading-relaxed text-[#4D5156]">
@@ -861,63 +891,83 @@ export const SeoManagementPage: React.FC<{
                     </div>
 
                     {/* Danh sách từ khóa gợi ý */}
-                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                      <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-bold text-[#0F172A]">
-                            Từ khóa chính nên thêm vào tiêu đề & nội dung
-                          </h3>
-                          <span className="text-xs text-[#64748B]">Bấm để sao chép</span>
-                        </div>
-                        <div className="divide-y divide-[#F1F5F9]">
-                          {activePlan.primaryKeywords.map((kw, idx) => (
-                            <div
-                              key={idx}
-                              className="flex items-center justify-between gap-3 py-2.5 text-xs"
-                            >
-                              <div className="min-w-0">
-                                <div className="font-semibold text-[#0F172A]">{kw.keyword}</div>
-                                <div className="text-[11px] text-[#64748B]">
-                                  {INTENT_LABELS[kw.intent]} · Độ khó: {kw.difficulty}
-                                </div>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => handleCopyText(kw.keyword, 'từ khóa')}
-                                className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-[11px] font-medium text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
+                    <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
+                      <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+                        <div className="space-y-3 p-3.5 sm:p-5">
+                          <div className="flex flex-wrap items-center justify-between gap-1">
+                            <h3 className="text-sm font-bold text-[#0F172A]">
+                              Từ khóa chính nên thêm vào tiêu đề & nội dung
+                            </h3>
+                            <span className="text-xs text-[#64748B]">Bấm để sao chép</span>
+                          </div>
+                          <div className="divide-y divide-[#F1F5F9]">
+                            {primaryKeywordsPagination.pagedItems.map((kw, idx) => (
+                              <div
+                                key={`${kw.keyword}-${idx}`}
+                                className="flex items-center justify-between gap-3 py-2.5 text-xs"
                               >
-                                <Copy className="h-3 w-3" />
-                                <span>Chép</span>
-                              </button>
-                            </div>
-                          ))}
+                                <div className="min-w-0">
+                                  <div className="font-semibold text-[#0F172A]">{kw.keyword}</div>
+                                  <div className="text-[11px] text-[#64748B]">
+                                    {INTENT_LABELS[kw.intent]} · Độ khó: {kw.difficulty}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopyText(kw.keyword, 'từ khóa')}
+                                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-[11px] font-medium text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
+                                >
+                                  <Copy className="h-3 w-3" />
+                                  <span>Chép</span>
+                                </button>
+                              </div>
+                            ))}
+                          </div>
                         </div>
+                        <PaginationBar
+                          compact
+                          page={primaryKeywordsPagination.page}
+                          pageSize={primaryKeywordsPagination.pageSize}
+                          totalItems={primaryKeywordsPagination.totalItems}
+                          onPageChange={primaryKeywordsPagination.setPage}
+                          unitLabel="từ khóa"
+                        />
                       </div>
 
-                      <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-3">
-                        <h3 className="text-sm font-bold text-[#0F172A]">
-                          Từ khóa mở rộng & Câu hỏi khách hàng hay tìm
-                        </h3>
-                        <div className="flex flex-wrap gap-2">
-                          {activePlan.longTailKeywords.map((kw, idx) => (
-                            <button
-                              key={idx}
-                              type="button"
-                              onClick={() => handleCopyText(kw, 'từ khóa mở rộng')}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs text-[#0F172A] hover:border-[#DC2626] cursor-pointer"
-                            >
-                              <span>{kw}</span>
-                              <Copy className="h-3 w-3 text-[#64748B]" />
-                            </button>
-                          ))}
+                      <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+                        <div className="space-y-3 p-3.5 sm:p-5">
+                          <h3 className="text-sm font-bold text-[#0F172A]">
+                            Từ khóa mở rộng & Câu hỏi khách hàng hay tìm
+                          </h3>
+                          <div className="flex flex-wrap gap-2">
+                            {longTailPagination.pagedItems.map((kw, idx) => (
+                              <button
+                                key={`${kw}-${idx}`}
+                                type="button"
+                                onClick={() => handleCopyText(kw, 'từ khóa mở rộng')}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 sm:px-3 py-1.5 text-left text-xs text-[#0F172A] hover:border-[#DC2626] cursor-pointer"
+                              >
+                                <span>{kw}</span>
+                                <Copy className="h-3 w-3 shrink-0 text-[#64748B]" />
+                              </button>
+                            ))}
+                          </div>
                         </div>
+                        <PaginationBar
+                          compact
+                          page={longTailPagination.page}
+                          pageSize={longTailPagination.pageSize}
+                          totalItems={longTailPagination.totalItems}
+                          onPageChange={longTailPagination.setPage}
+                          unitLabel="từ khóa"
+                        />
                       </div>
                     </div>
 
                     {/* Tham khảo đối thủ cùng ngách dạng bảng gọn gàng */}
                     {activePlan.competitors.length > 0 && (
                       <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
-                        <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3">
+                        <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 sm:px-5 sm:py-3">
                           <h3 className="text-sm font-bold text-[#0F172A]">
                             Trang đang lên Top Google cùng từ khóa để tham khảo
                           </h3>
@@ -926,27 +976,34 @@ export const SeoManagementPage: React.FC<{
                           <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
                             <thead className="bg-white font-semibold text-[#475569]">
                               <tr>
-                                <th className="px-5 py-3 w-20">Hạng</th>
-                                <th className="px-5 py-3">Website</th>
-                                <th className="px-5 py-3">Gợi ý cải thiện để vượt qua</th>
+                                <th className="px-3 py-2.5 sm:px-5 sm:py-3 w-16 sm:w-20">Hạng</th>
+                                <th className="px-3 py-2.5 sm:px-5 sm:py-3">Website</th>
+                                <th className="px-3 py-2.5 sm:px-5 sm:py-3">Gợi ý cải thiện để vượt qua</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-[#F1F5F9]">
-                              {activePlan.competitors.map((comp, idx) => (
-                                <tr key={idx}>
-                                  <td className="px-5 py-3 font-bold text-[#DC2626] tabular-nums">
+                              {competitorsPagination.pagedItems.map((comp, idx) => (
+                                <tr key={`${comp.domain}-${idx}`}>
+                                  <td className="px-3 py-2.5 sm:px-5 sm:py-3 font-bold text-[#DC2626] tabular-nums">
                                     #{comp.estimatedRank}
                                   </td>
-                                  <td className="px-5 py-3">
+                                  <td className="px-3 py-2.5 sm:px-5 sm:py-3">
                                     <div className="font-semibold text-[#0F172A]">{comp.name}</div>
                                     <div className="text-[11px] text-[#64748B]">{comp.domain}</div>
                                   </td>
-                                  <td className="px-5 py-3 text-[#475569]">{comp.contentGapToBeat}</td>
+                                  <td className="px-3 py-2.5 sm:px-5 sm:py-3 text-[#475569]">{comp.contentGapToBeat}</td>
                                 </tr>
                               ))}
                             </tbody>
                           </table>
                         </div>
+                        <PaginationBar
+                          page={competitorsPagination.page}
+                          pageSize={competitorsPagination.pageSize}
+                          totalItems={competitorsPagination.totalItems}
+                          onPageChange={competitorsPagination.setPage}
+                          unitLabel="đối thủ"
+                        />
                       </div>
                     )}
                   </div>
@@ -959,25 +1016,25 @@ export const SeoManagementPage: React.FC<{
               <div className="space-y-6">
                 {/* 1. Các lỗi cần sửa nhanh */}
                 {totalIssuesCount > 0 && (
-                  <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-5 space-y-3">
+                  <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-3.5 sm:p-5 space-y-3">
                     <div className="flex items-center gap-2 text-sm font-bold text-[#92400E]">
-                      <AlertCircle className="h-4 w-4 text-[#B45309]" />
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#B45309]" />
                       <span>Danh sách trang cần bổ sung thông tin SEO ({totalIssuesCount})</span>
                     </div>
                     <div className="divide-y divide-[#FDE68A]/70 rounded-lg border border-[#FDE68A] bg-white">
                       {data.audit.missingDescriptions.slice(0, 6).map((item) => (
                         <div
                           key={`desc-${item.id}`}
-                          className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs"
+                          className="flex items-center justify-between gap-2.5 px-3 py-2 sm:px-4 sm:py-2.5 text-xs"
                         >
-                          <div>
+                          <div className="min-w-0">
                             <span className="font-semibold text-[#0F172A]">{item.name}</span>
-                            <span className="ml-2 text-[#B45309]">· Chưa có mô tả Google</span>
+                            <span className="ml-1.5 text-[#B45309]">· Chưa có mô tả Google</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => openEntityById(item.id)}
-                            className="whitespace-nowrap font-semibold text-[#DC2626] hover:underline cursor-pointer"
+                            className="shrink-0 whitespace-nowrap font-semibold text-[#DC2626] hover:underline cursor-pointer"
                           >
                             Sửa ngay →
                           </button>
@@ -986,23 +1043,23 @@ export const SeoManagementPage: React.FC<{
                       {data.audit.invalidSlugs.slice(0, 4).map((item) => (
                         <div
                           key={`slug-${item.id}`}
-                          className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs"
+                          className="flex items-center justify-between gap-2.5 px-3 py-2 sm:px-4 sm:py-2.5 text-xs"
                         >
-                          <div>
+                          <div className="min-w-0">
                             <span className="font-semibold text-[#0F172A]">{item.name}</span>
-                            <span className="ml-2 text-[#B45309]">· Đường dẫn URL cần làm sạch</span>
+                            <span className="ml-1.5 text-[#B45309]">· Đường dẫn URL cần làm sạch</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => openEntityById(item.id)}
-                            className="whitespace-nowrap font-semibold text-[#DC2626] hover:underline cursor-pointer"
+                            className="shrink-0 whitespace-nowrap font-semibold text-[#DC2626] hover:underline cursor-pointer"
                           >
                             Sửa ngay →
                           </button>
                         </div>
                       ))}
                       {data.audit.duplicateTitles.slice(0, 3).map((dup, idx) => (
-                        <div key={`dup-${idx}`} className="px-4 py-2.5 text-xs text-[#78350F]">
+                        <div key={`dup-${idx}`} className="px-3 py-2 sm:px-4 sm:py-2.5 text-xs text-[#78350F]">
                           Trùng tiêu đề Google: <strong>{dup.title}</strong> ({dup.targets.join(', ')})
                         </div>
                       ))}
@@ -1013,7 +1070,7 @@ export const SeoManagementPage: React.FC<{
                 {/* 2. Thông tin SEO mặc định toàn website */}
                 <form
                   onSubmit={handleSaveConfig}
-                  className="rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4"
+                  className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 sm:p-5 space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-3">
                     <div>
@@ -1180,7 +1237,7 @@ export const SeoManagementPage: React.FC<{
                 </form>
 
                 {/* 3. Chuyển hướng liên kết (Redirect 301/302) */}
-                <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 sm:p-5 space-y-4">
                   <div>
                     <h2 className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
                       <Link2 className="h-4 w-4 text-[#DC2626]" />
@@ -1235,14 +1292,15 @@ export const SeoManagementPage: React.FC<{
                     </form>
                   )}
 
-                  <div className="overflow-x-auto rounded-lg border border-[#E2E8F0]">
+                  <div className="overflow-hidden rounded-lg border border-[#E2E8F0]">
+                    <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
                       <thead className="bg-[#F8FAFC] font-semibold text-[#475569]">
                         <tr>
-                          <th className="px-4 py-2.5">Từ đường dẫn cũ</th>
-                          <th className="px-4 py-2.5">Chuyển sang đường dẫn mới</th>
-                          <th className="px-4 py-2.5">Loại</th>
-                          <th className="px-4 py-2.5 text-right">Xóa</th>
+                          <th className="px-2.5 py-2 sm:px-4 sm:py-2.5">Từ đường dẫn cũ</th>
+                          <th className="px-2.5 py-2 sm:px-4 sm:py-2.5">Chuyển sang đường dẫn mới</th>
+                          <th className="px-2.5 py-2 sm:px-4 sm:py-2.5">Loại</th>
+                          <th className="px-2.5 py-2 sm:px-4 sm:py-2.5 text-right">Xóa</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#F1F5F9]">
@@ -1253,18 +1311,18 @@ export const SeoManagementPage: React.FC<{
                             </td>
                           </tr>
                         ) : (
-                          data.redirects.map((rule) => (
+                          redirectsPagination.pagedItems.map((rule) => (
                             <tr key={rule.id}>
-                              <td className="px-4 py-2.5 font-mono text-[#0F172A]">
+                              <td className="px-2.5 py-2 sm:px-4 sm:py-2.5 font-mono text-[#0F172A]">
                                 {rule.fromPath}
                               </td>
-                              <td className="px-4 py-2.5 font-mono text-[#15803D]">
+                              <td className="px-2.5 py-2 sm:px-4 sm:py-2.5 font-mono text-[#15803D]">
                                 {rule.toPath}
                               </td>
-                              <td className="px-4 py-2.5 tabular-nums font-semibold">
+                              <td className="px-2.5 py-2 sm:px-4 sm:py-2.5 tabular-nums font-semibold">
                                 {rule.statusCode}
                               </td>
-                              <td className="px-4 py-2.5 text-right">
+                              <td className="px-2.5 py-2 sm:px-4 sm:py-2.5 text-right">
                                 {editable && (
                                   <button
                                     type="button"
@@ -1281,6 +1339,14 @@ export const SeoManagementPage: React.FC<{
                         )}
                       </tbody>
                     </table>
+                    </div>
+                    <PaginationBar
+                      page={redirectsPagination.page}
+                      pageSize={redirectsPagination.pageSize}
+                      totalItems={redirectsPagination.totalItems}
+                      onPageChange={redirectsPagination.setPage}
+                      unitLabel="quy tắc"
+                    />
                   </div>
                 </div>
               </div>
@@ -1294,7 +1360,7 @@ export const SeoManagementPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/55 p-4 backdrop-blur-[1px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/55 p-2 sm:p-4 backdrop-blur-[1px]"
           onClick={() => {
             setEditingEntity(null);
             setSeoDraft(null);
@@ -1303,20 +1369,20 @@ export const SeoManagementPage: React.FC<{
           <form
             onSubmit={handleSaveEntitySeo}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl"
+            className="w-full max-w-5xl max-h-[92dvh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl"
           >
             {/* Header Modal */}
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#E2E8F0] bg-white px-6 py-4">
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-2 sm:gap-3 border-b border-[#E2E8F0] bg-white px-4 py-3 sm:px-6 sm:py-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span
-                    className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
+                    className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
                       ENTITY_TYPE_LABELS[editingEntity.entityType].badgeClass
                     }`}
                   >
                     {ENTITY_TYPE_LABELS[editingEntity.entityType].label}
                   </span>
-                  <h2 className="truncate text-base font-bold text-[#0F172A]">
+                  <h2 className="truncate text-sm sm:text-base font-bold text-[#0F172A]">
                     Chỉnh sửa SEO: {editingEntity.name}
                   </h2>
                 </div>
@@ -1330,14 +1396,14 @@ export const SeoManagementPage: React.FC<{
                   setEditingEntity(null);
                   setSeoDraft(null);
                 }}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9] cursor-pointer"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Thân 2 cột: Form bên trái + Xem trước Google & Checklist bên phải */}
-            <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-4 sm:gap-6 p-3.5 sm:p-6 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-7 text-xs">
                 {/* Tiêu đề Google */}
                 <div>
@@ -1437,7 +1503,7 @@ export const SeoManagementPage: React.FC<{
                   <label className="block font-medium text-[#0F172A]">
                     Từ khóa chính khách hàng hay tìm
                   </label>
-                  <div className="mt-1.5 flex gap-2">
+                  <div className="mt-1.5 flex flex-col min-[380px]:flex-row gap-2">
                     <input
                       disabled={!editable}
                       value={keywordInput}
@@ -1449,13 +1515,13 @@ export const SeoManagementPage: React.FC<{
                         }
                       }}
                       placeholder="Nhập từ khóa rồi nhấn Thêm..."
-                      className="h-9 flex-1 rounded-lg border border-[#CBD5E1] px-3 text-xs"
+                      className="h-9 w-full min-w-0 min-[380px]:flex-1 rounded-lg border border-[#CBD5E1] px-3 text-xs"
                     />
                     <button
                       type="button"
                       disabled={!editable}
                       onClick={handleAddKeyword}
-                      className="whitespace-nowrap rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 font-semibold text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+                      className="h-9 shrink-0 whitespace-nowrap rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 font-semibold text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
                     >
                       Thêm
                     </button>
@@ -1678,7 +1744,7 @@ export const SeoManagementPage: React.FC<{
             </div>
 
             {/* Footer Modal */}
-            <div className="sticky bottom-0 flex items-center justify-end gap-2.5 border-t border-[#E2E8F0] bg-[#F8FAFC] px-6 py-3.5">
+            <div className="sticky bottom-0 flex items-center justify-end gap-2 border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 sm:px-6 sm:py-3.5">
               <button
                 type="button"
                 onClick={() => {

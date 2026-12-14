@@ -59,22 +59,22 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+        className="max-h-[90dvh] w-full max-w-5xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#E4E4E7] bg-white px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <GitCompareArrows className="h-5 w-5 text-[#DC2626]" aria-hidden="true" />
-            <h2 id="compare-title" className="text-lg font-bold text-[#0A0A0A]">
-              So sánh thông số thiết bị ({products.length}/3)
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E4E4E7] bg-white px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <GitCompareArrows className="h-4 w-4 shrink-0 text-[#DC2626] sm:h-5 sm:w-5" aria-hidden="true" />
+            <h2 id="compare-title" className="truncate text-sm font-bold text-[#0A0A0A] sm:text-lg">
+              So sánh thiết bị ({products.length}/3)
             </h2>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {products.length > 0 && (
               <button
                 type="button"
                 onClick={onClearAll}
-                className="min-h-[40px] rounded-lg border border-[#D4D4D8] px-3 py-1.5 text-xs font-semibold text-[#52525B] hover:bg-[#F4F4F5] cursor-pointer"
+                className="min-h-[34px] rounded-lg border border-[#D4D4D8] px-2.5 py-1 text-[11px] font-semibold text-[#52525B] hover:bg-[#F4F4F5] cursor-pointer sm:min-h-[40px] sm:px-3 sm:py-1.5 sm:text-xs"
               >
                 Xóa tất cả
               </button>
@@ -83,41 +83,41 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Đóng bảng so sánh"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4E4E7] text-[#27272A] hover:bg-[#F4F4F5] cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E4E7] text-[#27272A] hover:bg-[#F4F4F5] cursor-pointer sm:h-10 sm:w-10"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
           </div>
         </div>
 
-        <div className="p-4 sm:p-6">
+        <div className="p-3 sm:p-6">
           {products.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#D4D4D8] bg-[#FAFAFA] p-10 text-center">
-              <p className="text-base font-semibold text-[#0A0A0A]">
+            <div className="rounded-xl border border-dashed border-[#D4D4D8] bg-[#FAFAFA] p-6 text-center sm:p-10">
+              <p className="text-sm font-semibold text-[#0A0A0A] sm:text-base">
                 Chưa có thiết bị nào được chọn để so sánh
               </p>
-              <p className="mt-1.5 text-sm text-[#52525B]">
+              <p className="mt-1.5 text-xs text-[#52525B] sm:text-sm">
                 Nhấn nút &ldquo;So sánh&rdquo; trên tối đa 3 thẻ sản phẩm để đặt cạnh nhau và đối
                 chiếu thông số trước khi mua.
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-5 min-h-[44px] rounded-lg bg-[#0A0A0A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#DC2626] cursor-pointer"
+                className="mt-4 min-h-[40px] rounded-lg bg-[#0A0A0A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#DC2626] cursor-pointer sm:mt-5 sm:min-h-[44px] sm:px-5 sm:py-2.5 sm:text-sm"
               >
                 Quay lại chọn sản phẩm
               </button>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+              <table className="w-full min-w-[520px] border-collapse text-left text-xs sm:min-w-[640px] sm:text-sm">
                 <thead>
                   <tr className="border-b border-[#E4E4E7]">
-                    <th className="w-44 p-3 align-top text-xs font-semibold uppercase tracking-wider text-[#52525B]">
+                    <th className="w-28 p-2 align-top text-[11px] font-semibold uppercase tracking-wider text-[#52525B] sm:w-44 sm:p-3 sm:text-xs">
                       Tiêu chí đối chiếu
                     </th>
                     {products.map((product) => (
-                      <th key={product.id} className="w-64 p-3 align-top">
+                      <th key={product.id} className="w-44 p-2 align-top sm:w-64 sm:p-3">
                         <div className="relative rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3">
                           <button
                             type="button"

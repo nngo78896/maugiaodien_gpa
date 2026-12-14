@@ -28,7 +28,9 @@ import {
   StatCard,
 } from '../../components/common/AdminUi';
 import { AdminThumbnail } from '../../components/common/AdminImageField';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import { formatCurrencyVND, formatNumberVN } from '../../utils/formatters';
 import { FinanceAccountingPage } from '../finance/FinanceAccountingPage';
@@ -128,6 +130,20 @@ export const DashboardOverviewPage: React.FC<{
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  const topProductsPagination = usePagination(data?.topProducts ?? []);
+  const lowStockPagination = usePagination(data?.lowStockAlerts ?? []);
+
+  useEffect(() => {
+    topProductsPagination.setPage(1);
+    lowStockPagination.setPage(1);
+  }, [
+    range,
+    customFrom,
+    customTo,
+    topProductsPagination.setPage,
+    lowStockPagination.setPage,
+  ]);
+
   useEffect(() => {
     if (initialTab === 'finance' && canViewFinance) {
       setActiveTab('finance');
@@ -161,19 +177,19 @@ export const DashboardOverviewPage: React.FC<{
   }, [activeTab, loadDashboard, range, customFrom, customTo]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <AdminPageHeader
         title="Dashboard & Tài chính"
         subtitle="Theo dõi vận hành bán hàng, tồn kho và đối soát tài chính kế toán trong cùng một màn hình."
         actions={
           activeTab === 'overview' ? (
-            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1">
+            <div className="flex w-full sm:w-auto flex-wrap items-center gap-1 sm:gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1">
               {TIME_FILTERS.map((f) => (
                 <button
                   key={f.id}
                   type="button"
                   onClick={() => setRange(f.id)}
-                  className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`whitespace-nowrap rounded-lg px-2 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
                     range === f.id
                       ? 'bg-[#0F172A] text-white'
                       : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
@@ -196,11 +212,11 @@ export const DashboardOverviewPage: React.FC<{
       />
 
       {canViewOverview && canViewFinance && (
-        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1.5">
+        <div className="flex w-full sm:inline-flex sm:w-auto overflow-x-auto no-scrollbar items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1 sm:p-1.5">
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`whitespace-nowrap rounded-lg px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'overview'
                 ? 'bg-[#0F172A] text-white'
                 : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
@@ -211,7 +227,7 @@ export const DashboardOverviewPage: React.FC<{
           <button
             type="button"
             onClick={() => setActiveTab('finance')}
-            className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`whitespace-nowrap rounded-lg px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'finance'
                 ? 'bg-[#0F172A] text-white'
                 : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
@@ -230,11 +246,11 @@ export const DashboardOverviewPage: React.FC<{
       ) : (
         <>
           {/* Lối tắt thao tác hằng ngày */}
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:gap-3 lg:grid-cols-4">
         <button
           type="button"
           onClick={() => onNavigate('/admin/products')}
-          className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-left transition-colors hover:border-[#DC2626] cursor-pointer"
+          className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2.5 sm:px-4 sm:py-3 text-left transition-colors hover:border-[#DC2626] cursor-pointer"
         >
           <div className="min-w-0">
             <div className="text-xs font-semibold text-[#0F172A]">Quản lý sản phẩm</div>
@@ -250,7 +266,7 @@ export const DashboardOverviewPage: React.FC<{
         <button
           type="button"
           onClick={() => onNavigate('/admin/merchandising')}
-          className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-left transition-colors hover:border-[#0F172A] cursor-pointer"
+          className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2.5 sm:px-4 sm:py-3 text-left transition-colors hover:border-[#0F172A] cursor-pointer"
         >
           <div className="min-w-0">
             <div className="text-xs font-semibold text-[#0F172A]">Trưng bày trang chủ</div>
@@ -266,7 +282,7 @@ export const DashboardOverviewPage: React.FC<{
         <button
           type="button"
           onClick={() => onNavigate('/admin/orders')}
-          className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-left transition-colors hover:border-[#0F172A] cursor-pointer"
+          className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2.5 sm:px-4 sm:py-3 text-left transition-colors hover:border-[#0F172A] cursor-pointer"
         >
           <div className="min-w-0">
             <div className="text-xs font-semibold text-[#0F172A]">Xử lý đơn hàng</div>
@@ -282,7 +298,7 @@ export const DashboardOverviewPage: React.FC<{
         <button
           type="button"
           onClick={() => onNavigate('/admin/inventory')}
-          className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-left transition-colors hover:border-[#0F172A] cursor-pointer"
+          className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2.5 sm:px-4 sm:py-3 text-left transition-colors hover:border-[#0F172A] cursor-pointer"
         >
           <div className="min-w-0">
             <div className="text-xs font-semibold text-[#0F172A]">Kiểm soát tồn kho</div>
@@ -330,7 +346,7 @@ export const DashboardOverviewPage: React.FC<{
       {data && (
         <>
           {/* Hàng KPI Tài chính tách bạch */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-2.5 sm:gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <StatCard
               label="Doanh thu đặt hàng (Kỳ lọc)"
               value={formatCurrencyVND(data.summary.orderedRevenue)}
@@ -375,7 +391,7 @@ export const DashboardOverviewPage: React.FC<{
           </div>
 
           {/* Hàng KPI Vận hành đơn hàng, kho, khách hàng */}
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-6">
             <StatCard
               label="Tổng đơn hàng"
               value={formatNumberVN(data.summary.ordersCount)}
@@ -419,7 +435,7 @@ export const DashboardOverviewPage: React.FC<{
           </div>
 
           {/* Biểu đồ doanh thu 7 ngày + Doanh thu theo thương hiệu */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <DualBarChart
                 title="Doanh thu đặt hàng & Đã thanh toán (7 ngày gần nhất)"
@@ -449,37 +465,47 @@ export const DashboardOverviewPage: React.FC<{
           </div>
 
           {/* Top sản phẩm + Top danh mục + Cảnh báo kho */}
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-            <div className="xl:col-span-5 rounded-xl border border-[#E2E8F0] bg-white p-5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-[#0F172A]">Top sản phẩm bán chạy</h3>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/admin/products')}
-                  className="text-xs font-medium text-[#DC2626] hover:underline cursor-pointer"
-                >
-                  Xem tất cả →
-                </button>
-              </div>
-              <div className="mt-4 divide-y divide-[#F1F5F9]">
-                {data.topProducts.map((p) => (
-                  <div key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-xs">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <AdminThumbnail src={p.imageUrl} alt={p.name} size="xs" />
-                      <div className="min-w-0">
-                        <div className="truncate font-semibold text-[#0F172A]">{p.name}</div>
-                        <div className="text-[#64748B] tabular-nums">
-                          <span className="font-mono">{p.sku}</span> · {p.brand} · Đã bán:{' '}
-                          <strong className="text-[#0F172A]">{p.salesCount}</strong>
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-12">
+            <div className="xl:col-span-5 flex flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+              <div className="p-3.5 sm:p-5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-semibold text-[#0F172A]">Top sản phẩm bán chạy</h3>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/admin/products')}
+                    className="text-xs font-medium text-[#DC2626] hover:underline cursor-pointer"
+                  >
+                    Xem tất cả →
+                  </button>
+                </div>
+                <div className="mt-4 divide-y divide-[#F1F5F9]">
+                  {topProductsPagination.pagedItems.map((p) => (
+                    <div key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-xs">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <AdminThumbnail src={p.imageUrl} alt={p.name} size="xs" />
+                        <div className="min-w-0">
+                          <div className="truncate font-semibold text-[#0F172A]">{p.name}</div>
+                          <div className="text-[#64748B] tabular-nums">
+                            <span className="font-mono">{p.sku}</span> · {p.brand} · Đã bán:{' '}
+                            <strong className="text-[#0F172A]">{p.salesCount}</strong>
+                          </div>
                         </div>
                       </div>
+                      <div className="shrink-0 text-right font-semibold text-[#DC2626] tabular-nums">
+                        {formatCurrencyVND(p.estimatedRevenue)}
+                      </div>
                     </div>
-                    <div className="shrink-0 text-right font-semibold text-[#DC2626] tabular-nums">
-                      {formatCurrencyVND(p.estimatedRevenue)}
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
+              <PaginationBar
+                compact
+                page={topProductsPagination.page}
+                pageSize={topProductsPagination.pageSize}
+                totalItems={topProductsPagination.totalItems}
+                onPageChange={topProductsPagination.setPage}
+                unitLabel="sản phẩm"
+              />
             </div>
 
             <div className="xl:col-span-4">
@@ -495,47 +521,57 @@ export const DashboardOverviewPage: React.FC<{
               />
             </div>
 
-            <div className="xl:col-span-3 rounded-xl border border-[#E2E8F0] bg-white p-5">
-              <div className="flex items-center justify-between">
-                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#0F172A]">
-                  <AlertTriangle className="h-4 w-4 text-[#DC2626]" />
-                  <span>Cảnh báo tồn kho</span>
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/admin/inventory')}
-                  className="text-xs font-medium text-[#DC2626] hover:underline cursor-pointer"
-                >
-                  Nhập kho
-                </button>
-              </div>
-              <div className="mt-4 divide-y divide-[#F1F5F9]">
-                {data.lowStockAlerts.length === 0 ? (
-                  <p className="py-4 text-xs text-[#64748B]">Kho hàng ổn định.</p>
-                ) : (
-                  data.lowStockAlerts.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between gap-2 py-2.5 text-xs"
-                    >
-                      <div className="flex min-w-0 items-center gap-2">
-                        <AdminThumbnail src={item.imageUrl} alt={item.name} size="xs" />
-                        <div className="min-w-0">
-                          <div className="truncate font-medium text-[#0F172A]">{item.name}</div>
-                          <div className="font-mono text-[11px] text-[#64748B]">{item.sku}</div>
-                        </div>
-                      </div>
-                      <span
-                        className={`shrink-0 text-xs font-semibold tabular-nums ${
-                          item.stockQuantity === 0 ? 'text-[#DC2626]' : 'text-[#B45309]'
-                        }`}
+            <div className="xl:col-span-3 flex flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+              <div className="p-3.5 sm:p-5">
+                <div className="flex items-center justify-between">
+                  <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#0F172A]">
+                    <AlertTriangle className="h-4 w-4 text-[#DC2626]" />
+                    <span>Cảnh báo tồn kho</span>
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/admin/inventory')}
+                    className="text-xs font-medium text-[#DC2626] hover:underline cursor-pointer"
+                  >
+                    Nhập kho
+                  </button>
+                </div>
+                <div className="mt-4 divide-y divide-[#F1F5F9]">
+                  {data.lowStockAlerts.length === 0 ? (
+                    <p className="py-4 text-xs text-[#64748B]">Kho hàng ổn định.</p>
+                  ) : (
+                    lowStockPagination.pagedItems.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between gap-2 py-2.5 text-xs"
                       >
-                        Tồn: {item.stockQuantity}
-                      </span>
-                    </div>
-                  ))
-                )}
+                        <div className="flex min-w-0 items-center gap-2">
+                          <AdminThumbnail src={item.imageUrl} alt={item.name} size="xs" />
+                          <div className="min-w-0">
+                            <div className="truncate font-medium text-[#0F172A]">{item.name}</div>
+                            <div className="font-mono text-[11px] text-[#64748B]">{item.sku}</div>
+                          </div>
+                        </div>
+                        <span
+                          className={`shrink-0 text-xs font-semibold tabular-nums ${
+                            item.stockQuantity === 0 ? 'text-[#DC2626]' : 'text-[#B45309]'
+                          }`}
+                        >
+                          Tồn: {item.stockQuantity}
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
               </div>
+              <PaginationBar
+                compact
+                page={lowStockPagination.page}
+                pageSize={lowStockPagination.pageSize}
+                totalItems={lowStockPagination.totalItems}
+                onPageChange={lowStockPagination.setPage}
+                unitLabel="cảnh báo"
+              />
             </div>
           </div>
         </>

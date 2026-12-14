@@ -7,7 +7,9 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Check, Edit3, EyeOff, Plus, Star, TicketPercent, Trash2, X } from 'lucide-react';
 import { DemoDataNotice, ErrorBanner, LoadingState } from '../../components/common/AdminUi';
 import { AdminThumbnail, ImageInputField } from '../../components/common/AdminImageField';
+import { PaginationBar } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import {
   ProductReviewItem,
@@ -93,6 +95,10 @@ export const PromotionsPage: React.FC<{
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  const couponsPagination = usePagination(coupons);
+  const campaignsPagination = usePagination(campaigns);
+  const reviewsPagination = usePagination(reviews);
 
   const handleSaveCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -245,16 +251,16 @@ export const PromotionsPage: React.FC<{
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Khuyến mãi, Chiến dịch & Đánh giá</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Khuyến mãi, Chiến dịch & Đánh giá</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Quản lý mã giảm giá, ảnh vé khuyến mãi, ảnh promotion (tự động đồng bộ popup trang chủ) và đánh giá.
           </p>
         </div>
         {can('promotions', 'create') && (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => {
@@ -301,7 +307,7 @@ export const PromotionsPage: React.FC<{
 
       <DemoDataNotice message="Các mã giảm giá và chiến dịch đang hoạt động sẽ tự động đồng bộ lên Popup ưu đãi của website bán hàng." />
 
-      <div className="flex flex-wrap gap-2 border-b border-[#E4E4E7] pb-2 text-xs font-medium">
+      <div className="flex overflow-x-auto no-scrollbar gap-1.5 sm:gap-2 border-b border-[#E4E4E7] pb-2 text-xs font-medium">
         {[
           { id: 'coupons', label: `Mã giảm giá (${coupons.length})` },
           { id: 'campaigns', label: `Chiến dịch bán hàng (${campaigns.length})` },
@@ -311,7 +317,7 @@ export const PromotionsPage: React.FC<{
             key={t.id}
             type="button"
             onClick={() => setTab(t.id as typeof tab)}
-            className={`rounded-lg px-3.5 py-2 cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 sm:px-3.5 sm:py-2 cursor-pointer ${
               tab === t.id
                 ? 'bg-[#0A0A0A] text-white'
                 : 'border border-[#E4E4E7] bg-white text-[#52525B]'
@@ -326,9 +332,10 @@ export const PromotionsPage: React.FC<{
       {loading ? (
         <LoadingState />
       ) : tab === 'coupons' ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {coupons.map((cp) => (
-            <div key={cp.id} className="rounded-xl border border-[#E4E4E7] bg-white p-5 text-xs space-y-3">
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
+            {couponsPagination.pagedItems.map((cp) => (
+            <div key={cp.id} className="rounded-xl border border-[#E4E4E7] bg-white p-3.5 sm:p-5 text-xs space-y-2.5 sm:space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1 rounded-lg bg-[#FEF2F2] px-2.5 py-1 font-bold text-[#DC2626]">
@@ -402,7 +409,7 @@ export const PromotionsPage: React.FC<{
               )}
 
               <div className="text-sm font-semibold text-[#0A0A0A]">{cp.name}</div>
-              <div className="grid grid-cols-2 gap-2 text-[#52525B] tabular-nums">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-1.5 sm:gap-2 text-[#52525B] tabular-nums">
                 <div>
                   Mức giảm:{' '}
                   <strong className="text-[#0A0A0A]">
@@ -436,50 +443,62 @@ export const PromotionsPage: React.FC<{
               )}
             </div>
           ))}
+          </div>
+          {coupons.length > 0 && (
+            <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+              <PaginationBar
+                page={couponsPagination.page}
+                pageSize={couponsPagination.pageSize}
+                totalItems={couponsPagination.totalItems}
+                onPageChange={couponsPagination.setPage}
+                unitLabel="mã giảm giá"
+              />
+            </div>
+          )}
         </div>
       ) : tab === 'campaigns' ? (
         <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
-              <thead className="bg-[#FAFAFA] font-semibold uppercase text-[#52525B]">
+              <thead className="bg-[#FAFAFA] text-[11px] font-semibold uppercase text-[#52525B]">
                 <tr>
-                  <th className="px-4 py-3">Ảnh Promotion</th>
-                  <th className="px-4 py-3">Ảnh Vé KM</th>
-                  <th className="px-4 py-3">Chiến dịch & Tiêu đề</th>
-                  <th className="px-4 py-3">Phạm vi</th>
-                  <th className="px-4 py-3">Thời gian</th>
-                  <th className="px-4 py-3 text-center">Trạng thái</th>
-                  <th className="px-4 py-3 text-right">Thao tác</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Ảnh Promotion</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Ảnh Vé KM</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Chiến dịch & Tiêu đề</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Phạm vi</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Thời gian</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">Trạng thái</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F4F4F5]">
-                {campaigns.map((cmp) => (
+                {campaignsPagination.pagedItems.map((cmp) => (
                   <tr key={cmp.id} className="hover:bg-[#FAFAFA]">
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <AdminThumbnail
                         src={cmp.bannerImageUrl}
                         alt={cmp.name}
                         size="banner"
                       />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
                       <AdminThumbnail
                         src={cmp.ticketImageUrl}
                         alt={`Vé ${cmp.name}`}
                         size="banner"
                       />
                     </td>
-                    <td className="px-4 py-3">
-                      <div className="text-sm font-bold text-[#0A0A0A]">{cmp.name}</div>
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
+                      <div className="text-xs sm:text-sm font-bold text-[#0A0A0A]">{cmp.name}</div>
                       <div className="mt-0.5 font-medium text-[#DC2626]">{cmp.bannerTitle}</div>
                     </td>
-                    <td className="px-4 py-3 text-[#52525B]">{cmp.scopeLabel}</td>
-                    <td className="px-4 py-3 text-[#71717A] tabular-nums">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[#52525B]">{cmp.scopeLabel}</td>
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[#71717A] tabular-nums">
                       {formatDateVN(cmp.startAt)} → {formatDateVN(cmp.endAt)}
                     </td>
-                    <td className="px-4 py-3 text-center">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">
                       <span
-                        className={`rounded border px-2 py-0.5 font-medium ${
+                        className={`whitespace-nowrap rounded border px-2 py-0.5 font-medium ${
                           cmp.isActive
                             ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
                             : 'border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B]'
@@ -488,7 +507,7 @@ export const PromotionsPage: React.FC<{
                         {cmp.isActive ? 'Đang chạy' : 'Kết thúc'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-right">
                       <div className="inline-flex items-center gap-1.5">
                         {can('promotions', 'edit') && (
                           <button
@@ -528,10 +547,17 @@ export const PromotionsPage: React.FC<{
               </tbody>
             </table>
           </div>
+          <PaginationBar
+            page={campaignsPagination.page}
+            pageSize={campaignsPagination.pageSize}
+            totalItems={campaignsPagination.totalItems}
+            onPageChange={campaignsPagination.setPage}
+            unitLabel="chiến dịch"
+          />
         </div>
       ) : (
         <div className="space-y-3">
-          {reviews.map((rev) => (
+          {reviewsPagination.pagedItems.map((rev) => (
             <div
               key={rev.id}
               className="flex flex-col justify-between gap-3 rounded-xl border border-[#E4E4E7] bg-white p-4 sm:flex-row sm:items-center text-xs"
@@ -587,6 +613,17 @@ export const PromotionsPage: React.FC<{
               </div>
             </div>
           ))}
+          {reviews.length > 0 && (
+            <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+              <PaginationBar
+                page={reviewsPagination.page}
+                pageSize={reviewsPagination.pageSize}
+                totalItems={reviewsPagination.totalItems}
+                onPageChange={reviewsPagination.setPage}
+                unitLabel="đánh giá"
+              />
+            </div>
+          )}
         </div>
       )}
 
@@ -594,16 +631,16 @@ export const PromotionsPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setCouponModal(false)}
         >
           <form
             onSubmit={handleSaveCoupon}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-3 text-xs"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-3 text-xs"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
-              <h2 className="text-base font-bold">
+              <h2 className="text-sm sm:text-base font-bold">
                 {couponForm.id ? 'Chỉnh sửa mã giảm giá & ảnh vé' : 'Tạo mã giảm giá mới'}
               </h2>
               <button type="button" onClick={() => setCouponModal(false)} className="cursor-pointer">
@@ -624,7 +661,7 @@ export const PromotionsPage: React.FC<{
               onChange={(e) => setCouponForm({ ...couponForm, name: e.target.value })}
               className="h-9 w-full rounded-lg border border-[#D4D4D8] px-3"
             />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <select
                 value={couponForm.discountType}
                 onChange={(e) =>
@@ -649,7 +686,7 @@ export const PromotionsPage: React.FC<{
                 className="h-9 rounded-lg border border-[#D4D4D8] px-3"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="block">
                 <span className="mb-1 block text-[#52525B]">Đơn tối thiểu (VNĐ)</span>
                 <input
@@ -738,16 +775,16 @@ export const PromotionsPage: React.FC<{
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2.5 sm:p-4"
           onClick={() => setCampaignModal(false)}
         >
           <form
             onSubmit={handleSaveCampaign}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-3 text-xs"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-6 shadow-2xl space-y-3 text-xs"
           >
             <div className="flex items-center justify-between border-b border-[#F4F4F5] pb-3">
-              <h2 className="text-base font-bold">
+              <h2 className="text-sm sm:text-base font-bold">
                 {campaignForm.id ? 'Chỉnh sửa chiến dịch bán hàng' : 'Tạo chiến dịch bán hàng'}
               </h2>
               <button

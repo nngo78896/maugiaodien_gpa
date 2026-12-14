@@ -564,6 +564,8 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
   const showCategoryLanding =
     !initialFilters?.subCategory &&
     !initialFilters?.searchQuery &&
+    !(initialFilters?.brand && initialFilters.brand !== 'all') &&
+    !(initialFilters?.priceRange && initialFilters.priceRange !== 'all') &&
     !['deal-hoi-hom-nay', 'combo-gia-tot', 'tat-ca-ket-qua'].includes(featuredCategory.id) &&
     categoryDirectoryItems.length >= 1;
 
@@ -800,7 +802,7 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
   return (
     <section
       aria-label={`Trang sản phẩm ${featuredCategory.name}`}
-      className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8"
+      className="mx-auto max-w-[1360px] px-3 py-4 sm:px-6 sm:py-6 lg:px-8"
     >
       {/* Chức năng: Thanh bộ lọc tích hợp mục chọn danh mục con bằng icon thumbnail tròn (như ảnh 1) và ô tự nhập số tiền. */}
       {/* Liên quan: `FilterToolbar`, `subCategoryOptions`, `selectedQuickFilter`. */}
@@ -828,7 +830,7 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
               <div
                 role="tablist"
                 aria-label={`Chọn danh mục con trong ${featuredCategory.name}`}
-                className="flex flex-wrap items-start justify-center gap-4 sm:gap-7"
+                className="flex flex-nowrap overflow-x-auto no-scrollbar items-start justify-start pb-1 sm:flex-wrap sm:justify-center gap-2.5 sm:gap-7"
               >
                 {subCategoryOptions.map((option) => {
                   const selected =
@@ -844,10 +846,10 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
                           option.id === '' || current === option.id ? '' : option.id
                         )
                       }
-                      className="group flex w-[76px] sm:w-[92px] flex-col items-center text-center cursor-pointer"
+                      className="group flex w-[68px] shrink-0 sm:w-[92px] flex-col items-center text-center cursor-pointer"
                     >
                       <span
-                        className={`flex h-16 w-16 sm:h-[72px] sm:w-[72px] items-center justify-center overflow-hidden rounded-full bg-white p-1.5 transition-all duration-200 ${
+                        className={`flex h-12 w-12 sm:h-[72px] sm:w-[72px] items-center justify-center overflow-hidden rounded-full bg-white p-1.5 transition-all duration-200 ${
                           selected
                             ? 'border-2 border-[#DC2626] shadow-[0_6px_16px_rgba(220,38,38,0.18)] ring-4 ring-[#DC2626]/10'
                             : 'border border-[#E4E4E7] shadow-[0_2px_10px_rgba(10,10,10,0.08)] group-hover:-translate-y-0.5 group-hover:border-[#DC2626] group-hover:shadow-[0_6px_14px_rgba(10,10,10,0.12)]'
@@ -865,7 +867,7 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
                         />
                       </span>
                       <span
-                        className={`mt-2 line-clamp-2 text-xs leading-snug transition-colors ${
+                        className={`mt-1.5 sm:mt-2 line-clamp-2 text-[11px] sm:text-xs leading-snug transition-colors ${
                           selected
                             ? 'font-bold text-[#DC2626]'
                             : 'font-medium text-[#27272A] group-hover:text-[#0A0A0A]'
@@ -925,24 +927,23 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
           {/* Chức năng: Lưới sản phẩm phân trang tự động tối đa 6 sản phẩm mỗi trang kèm chỉ số trang hiện tại. */}
           {/* Liên quan: `paginatedProducts`, `safeCurrentPage`, `totalPages`, `ProductCard`. */}
           {/* Vị trí: frontend/src/components/catalog/CategoryExplorerPage.tsx */}
-          <div ref={productGridAnchorRef} className="mt-6 scroll-mt-[132px]">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-[#0A0A0A]">
+          <div ref={productGridAnchorRef} className="mt-4 sm:mt-6 scroll-mt-[100px] sm:scroll-mt-[132px]">
+            <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg font-bold text-[#0A0A0A]">
                 Sản phẩm liên quan ({effectiveTotalResults})
               </h2>
-              <span className="text-xs font-medium text-[#52525B]">
+              <span className="text-[11px] sm:text-xs font-medium text-[#52525B]">
                 Trang <strong className="font-mono text-[#0A0A0A]">{safeCurrentPage}</strong>/
                 <strong className="font-mono text-[#0A0A0A]">{totalPages}</strong> · Hiển thị{' '}
-                {paginatedProducts.length} / {effectiveTotalResults} sản phẩm (tối đa{' '}
-                {ITEMS_PER_PAGE} sp/trang)
+                {paginatedProducts.length} / {effectiveTotalResults} sản phẩm
               </span>
             </div>
 
             <div
               className={
                 viewMode === 'list'
-                  ? 'grid grid-cols-1 gap-4'
-                  : 'grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 sm:gap-5 md:grid-cols-3'
+                  ? 'grid grid-cols-1 gap-3 sm:gap-4'
+                  : 'grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2 sm:gap-5 md:grid-cols-3'
               }
             >
               {paginatedProducts.map((product) => {
@@ -971,14 +972,14 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
             {/* Vị trí: frontend/src/components/catalog/CategoryExplorerPage.tsx */}
             <nav
               aria-label="Phân trang danh sách sản phẩm"
-              className="mt-7 flex items-center justify-center gap-1.5 sm:gap-2"
+              className="mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-1 sm:gap-2"
             >
               <button
                 type="button"
                 onClick={() => handleGoToPage(safeCurrentPage - 1)}
                 disabled={safeCurrentPage <= 1}
                 aria-label="Trang trước"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#52525B] transition-colors hover:border-[#DC2626] hover:text-[#DC2626] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#52525B] transition-colors hover:border-[#DC2626] hover:text-[#DC2626] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -988,7 +989,7 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
                   <span
                     key={`ellipsis-${idx}`}
                     aria-hidden="true"
-                    className="inline-flex h-9 min-w-[28px] items-center justify-center text-sm font-semibold text-[#71717A]"
+                    className="inline-flex h-8 sm:h-9 min-w-[24px] items-center justify-center text-xs sm:text-sm font-semibold text-[#71717A]"
                   >
                     ...
                   </span>
@@ -999,7 +1000,7 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
                     onClick={() => handleGoToPage(token)}
                     aria-label={`Trang ${token}`}
                     aria-current={safeCurrentPage === token ? 'page' : undefined}
-                    className={`inline-flex h-9 min-w-[36px] items-center justify-center rounded-full px-2 font-mono text-sm font-bold transition-all cursor-pointer ${
+                    className={`inline-flex h-8 min-w-[32px] sm:h-9 sm:min-w-[36px] items-center justify-center rounded-full px-2 font-mono text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                       safeCurrentPage === token
                         ? 'bg-[#DC2626] text-white shadow-sm'
                         : 'border border-[#E4E4E7] bg-white text-[#3F3F46] hover:border-[#DC2626] hover:text-[#DC2626]'
@@ -1015,7 +1016,7 @@ export const CategoryExplorerPage: React.FC<CategoryExplorerPageProps> = ({
                 onClick={() => handleGoToPage(safeCurrentPage + 1)}
                 disabled={safeCurrentPage >= totalPages}
                 aria-label="Trang tiếp theo"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#52525B] transition-colors hover:border-[#DC2626] hover:text-[#DC2626] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#52525B] transition-colors hover:border-[#DC2626] hover:text-[#DC2626] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>

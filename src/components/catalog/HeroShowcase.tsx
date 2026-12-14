@@ -209,10 +209,10 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
   return (
     <section
       aria-label="Danh mục, Hero Banner và Thương hiệu"
-      className="mx-auto max-w-[1360px] px-4 pt-3.5 pb-4 sm:px-6 lg:px-8"
+      className="mx-auto max-w-[1360px] px-3 pt-2.5 pb-3 sm:px-6 sm:pt-3.5 sm:pb-4 lg:px-8"
     >
       {/* Lưới 2 cột trên Desktop: Danh mục | Hero Banner chính */}
-      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)] lg:items-stretch">
+      <div className="grid grid-cols-1 gap-2.5 sm:gap-3.5 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)] lg:items-stretch">
         {/* Cột 1: Danh mục 12 nhóm */}
         <CategoryMegaMenu
           activeCategoryId={activeCategoryId}
@@ -256,7 +256,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                 aria-selected={safeBannerIndex === index}
                 aria-controls="hero-banner-panel"
                 onClick={() => setActiveBannerIndex(index)}
-                className={`min-w-[120px] flex-1 border-b-2 px-2 py-1.5 text-center transition-colors sm:min-w-0 ${
+                className={`min-w-[100px] flex-1 border-b-2 px-1.5 py-1 text-center transition-colors sm:min-w-0 sm:px-2 sm:py-1.5 ${
                   safeBannerIndex === index
                     ? 'border-[#DC2626] bg-[#FEF2F2] text-[#DC2626]'
                     : 'border-transparent text-[#52525B] hover:bg-[#FAFAFA] hover:text-[#0A0A0A]'
@@ -292,16 +292,16 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
               className="group relative grid grid-cols-1 overflow-hidden bg-[#111113] md:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] md:items-stretch"
             >
               {/* Cột chữ & nút hành động bên trái (không đè lên ảnh sản phẩm) */}
-              <div className="relative z-10 flex flex-col justify-between bg-gradient-to-br from-[#0A0A0A] via-[#18181B] to-[#3B0A0A] px-5 py-4 sm:px-7 sm:py-5">
+              <div className="relative z-10 flex flex-col justify-between bg-gradient-to-br from-[#0A0A0A] via-[#18181B] to-[#3B0A0A] px-3.5 py-3.5 sm:px-7 sm:py-5">
                 <div>
-                  <span className="inline-block rounded-md bg-[#DC2626] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="inline-block rounded-md bg-[#DC2626] px-2 py-0.5 text-[10px] font-semibold text-white sm:px-2.5 sm:text-[11px]">
                     {currentBanner.eyebrow}
                   </span>
                 </div>
 
-                <div className="mt-2.5 space-y-2" aria-live="off">
+                <div className="mt-2 space-y-1.5 sm:mt-2.5 sm:space-y-2" aria-live="off">
                   <h1
-                    className="text-xl font-bold tracking-tight text-white sm:text-2xl xl:text-[28px] xl:leading-[1.18]"
+                    className="text-lg font-bold leading-snug tracking-tight text-white sm:text-2xl xl:text-[28px] xl:leading-[1.18]"
                     style={{ textWrap: 'balance' }}
                   >
                     {currentBanner.title}
@@ -310,7 +310,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                     {currentBanner.description}
                   </p>
 
-                  <div className="flex flex-col gap-2 pt-1.5 sm:flex-row sm:flex-wrap sm:items-center">
+                  <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:pt-1.5">
                     <a
                       href={
                         currentBanner.targetCategoryId
@@ -321,7 +321,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                         e.preventDefault();
                         handleBannerAction(currentBanner);
                       }}
-                      className="group/cta inline-flex min-h-[40px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#DC2626] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-all hover:bg-[#EF4444] hover:shadow-[0_0_22px_rgba(239,68,68,0.8)] hover:ring-2 hover:ring-white/70"
+                      className="group/cta inline-flex min-h-[36px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#DC2626] px-3.5 py-1.5 text-xs sm:min-h-[40px] sm:px-4 sm:py-2 sm:text-sm font-semibold text-white transition-all hover:bg-[#EF4444] hover:shadow-[0_0_22px_rgba(239,68,68,0.8)] hover:ring-2 hover:ring-white/70"
                     >
                       <span>{currentBanner.action}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -329,7 +329,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                     <button
                       type="button"
                       onClick={onOpenAdvisor}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/35 bg-white/10 px-4 py-2 text-xs sm:text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 cursor-pointer"
+                      className="inline-flex min-h-[36px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/35 bg-white/10 px-3.5 py-1.5 text-xs sm:min-h-[40px] sm:px-4 sm:py-2 sm:text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 cursor-pointer"
                     >
                       <Compass className="h-4 w-4" aria-hidden="true" />
                       <span>Tư vấn chọn máy</span>
@@ -338,7 +338,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                 </div>
 
                 {/* Dấu chấm chuyển slide gọn dưới góc trái */}
-                <div className="mt-3.5 flex items-center gap-2">
+                <div className="mt-2.5 flex items-center gap-2 sm:mt-3.5">
                   {activeHeroBanners.map((banner, index) => (
                     <button
                       key={`${banner.eyebrow}-${index}`}
@@ -346,10 +346,10 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                       onClick={() => setActiveBannerIndex(index)}
                       aria-label={`Chuyển đến banner ${index + 1}`}
                       aria-pressed={safeBannerIndex === index}
-                      className={`h-2.5 rounded-full border border-white/80 transition-all cursor-pointer ${
+                      className={`h-2 rounded-full border border-white/80 transition-all cursor-pointer sm:h-2.5 ${
                         safeBannerIndex === index
-                          ? 'w-6 bg-white'
-                          : 'w-2.5 bg-white/35 hover:bg-white/70'
+                          ? 'w-5 bg-white sm:w-6'
+                          : 'w-2 bg-white/35 hover:bg-white/70 sm:w-2.5'
                       }`}
                     />
                   ))}
@@ -357,7 +357,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
               </div>
 
               {/* Khung ảnh phải: Hiển thị trọn vẹn 100% ảnh (object-contain), không khuất góc hay mất chi tiết */}
-              <div className="relative h-[200px] overflow-hidden bg-[#18181B] sm:h-[240px] md:h-[275px] lg:h-[290px]">
+              <div className="relative h-[168px] overflow-hidden bg-[#18181B] sm:h-[240px] md:h-[275px] lg:h-[290px]">
                 {activeHeroBanners.map((banner, index) => (
                   <div
                     key={`${banner.eyebrow}-${index}`}
@@ -401,9 +401,9 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                   event.preventDefault();
                   handleBannerAction(banner);
                 }}
-                className="group relative grid grid-cols-[minmax(0,1fr)_128px] items-stretch overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#141416] text-white transition-colors hover:border-[#DC2626]/60 sm:grid-cols-[minmax(0,1fr)_148px]"
+                className="group relative grid grid-cols-[minmax(0,1fr)_96px] items-stretch overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#141416] text-white transition-colors hover:border-[#DC2626]/60 sm:grid-cols-[minmax(0,1fr)_148px]"
               >
-                <span className="flex flex-col items-start justify-between gap-1 p-3">
+                <span className="flex flex-col items-start justify-between gap-1 p-2.5 sm:p-3">
                   <span className="space-y-0.5">
                     <span className="block text-[9px] font-bold uppercase tracking-wide text-[#FCA5A5] sm:text-[10px]">
                       {banner.eyebrow}
@@ -419,7 +419,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                     {banner.action}
                   </span>
                 </span>
-                <span className="relative flex h-[104px] items-center justify-center overflow-hidden bg-[#F4F4F5] p-1 sm:h-[112px]">
+                <span className="relative flex h-[92px] items-center justify-center overflow-hidden bg-[#F4F4F5] p-1 sm:h-[112px]">
                   <img
                     src={banner.image}
                     alt={banner.alt}

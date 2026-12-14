@@ -155,7 +155,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative my-auto w-full max-w-[440px] overflow-hidden rounded-[26px] border border-white/10 bg-[#24232E] text-white shadow-[0_28px_90px_rgba(0,0,0,0.6)]"
+        className="relative my-auto w-full max-w-[440px] overflow-hidden rounded-[22px] border border-white/10 bg-[#24232E] text-white shadow-[0_28px_90px_rgba(0,0,0,0.6)] sm:rounded-[26px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -170,15 +170,15 @@ export const AccountModal: React.FC<AccountModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Đóng hộp thoại tài khoản"
-          className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/65 transition-colors hover:bg-white/10 hover:text-white"
+          className="absolute right-3 top-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-white/65 transition-colors hover:bg-white/10 hover:text-white sm:right-4 sm:top-4 sm:h-9 sm:w-9"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
 
-        <div className="relative max-h-[calc(100dvh-24px)] overflow-y-auto px-6 py-8 sm:px-8 sm:py-9">
+        <div className="relative max-h-[calc(100dvh-20px)] overflow-y-auto px-4 py-6 sm:px-8 sm:py-9">
           <h2
             id="account-modal-title"
-            className="mb-6 pr-8 text-center text-[28px] font-extrabold tracking-tight text-[#FFE0E3] sm:text-[30px]"
+            className="mb-4 pr-7 text-center text-2xl font-extrabold tracking-tight text-[#FFE0E3] sm:mb-6 sm:pr-8 sm:text-[30px]"
           >
             {currentUser
               ? 'Tài khoản GPA Tools'
@@ -240,12 +240,12 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 </div>
               )}
 
-              <form onSubmit={handleConfirmOtp} className="space-y-5">
+              <form onSubmit={handleConfirmOtp} className="space-y-4 sm:space-y-5">
                 <div>
-                  <label htmlFor="acc-reset-target" className="mb-2 block text-sm font-semibold text-white/90">
+                  <label htmlFor="acc-reset-target" className="mb-1.5 block text-xs font-semibold text-white/90 sm:mb-2 sm:text-sm">
                     Email hoặc số điện thoại đã đăng ký
                   </label>
-                  <div className="flex h-[50px] items-center gap-3 rounded-xl border border-white/15 bg-white/[0.035] px-3.5 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20">
+                  <div className="flex h-[44px] items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.035] px-3 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20 sm:h-[50px] sm:gap-3 sm:px-3.5">
                     {getRecoveryChannel(recoveryTarget) === 'email' ? (
                       <AtSign className="h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
                     ) : (
@@ -268,8 +268,8 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 </div>
 
                 <div>
-                  <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2.5">
-                    <div className="flex h-[50px] items-center gap-3 rounded-xl border border-white/15 bg-white/[0.035] px-3.5 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:gap-2.5">
+                    <div className="flex h-[44px] items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.035] px-3 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20 sm:h-[50px] sm:gap-3 sm:px-3.5">
                       <LockKeyhole className="h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
                       <input
                         id="acc-reset-otp"
@@ -291,7 +291,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                     <button
                       type="button"
                       onClick={handleSendOtp}
-                      className="min-w-[82px] rounded-xl border border-[#F43F5E] bg-[#F43F5E]/10 px-4 text-sm font-semibold text-[#FF697A] transition-colors hover:bg-[#F43F5E]/20"
+                      className="min-w-[74px] rounded-xl border border-[#F43F5E] bg-[#F43F5E]/10 px-3 text-xs font-semibold text-[#FF697A] transition-colors hover:bg-[#F43F5E]/20 sm:min-w-[82px] sm:px-4 sm:text-sm"
                     >
                       Gửi mã
                     </button>
@@ -307,7 +307,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
 
                 <button
                   type="submit"
-                  className="min-h-[50px] w-full rounded-xl bg-gradient-to-r from-[#FF4248]/70 to-[#D90000]/70 px-5 py-3 text-sm font-bold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.99]"
+                  className="min-h-[44px] w-full rounded-xl bg-gradient-to-r from-[#FF4248]/70 to-[#D90000]/70 px-5 py-2.5 text-sm font-bold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.99] sm:min-h-[50px] sm:py-3"
                 >
                   Xác nhận
                 </button>
@@ -346,12 +346,12 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               )}
 
               {/* Phone, registration details, credentials, and optional invoice email. */}
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-5">
                 <div>
-                  <label htmlFor="acc-phone" className="mb-2 block text-sm font-semibold text-white/90">
+                  <label htmlFor="acc-phone" className="mb-1.5 block text-xs font-semibold text-white/90 sm:mb-2 sm:text-sm">
                     Số điện thoại{mode === 'register' && <span className="ml-1 text-red-300">*</span>}
                   </label>
-                  <div className="flex h-[50px] items-center gap-3 rounded-xl border border-white/15 bg-white/[0.035] px-3.5 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20">
+                  <div className="flex h-[44px] items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.035] px-3 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20 sm:h-[50px] sm:gap-3 sm:px-3.5">
                     <Phone className="h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
                     <input
                       id="acc-phone"
@@ -373,10 +373,10 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 {mode === 'register' && (
                   <>
                     <div>
-                      <label htmlFor="acc-name" className="mb-2 block text-sm font-semibold text-white/90">
+                      <label htmlFor="acc-name" className="mb-1.5 block text-xs font-semibold text-white/90 sm:mb-2 sm:text-sm">
                         Họ và tên<span className="ml-1 text-red-300">*</span>
                       </label>
-                      <div className="flex h-[50px] items-center gap-3 rounded-xl border border-white/15 bg-white/[0.035] px-3.5 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20">
+                      <div className="flex h-[44px] items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.035] px-3 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20 sm:h-[50px] sm:gap-3 sm:px-3.5">
                         <User className="h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
                         <input
                           id="acc-name"
@@ -399,8 +399,8 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 )}
 
                 <div>
-                  <div className="mb-2 flex items-center justify-between gap-3">
-                    <label htmlFor="acc-pass" className="block text-sm font-semibold text-white/90">
+                  <div className="mb-1.5 flex items-center justify-between gap-3 sm:mb-2">
+                    <label htmlFor="acc-pass" className="block text-xs font-semibold text-white/90 sm:text-sm">
                       Mật khẩu{mode === 'register' && <span className="ml-1 text-red-300">*</span>}
                     </label>
                     {mode === 'login' && (
@@ -419,7 +419,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                       </button>
                     )}
                   </div>
-                  <div className="flex h-[50px] items-center gap-3 rounded-xl border border-white/15 bg-white/[0.035] px-3.5 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20">
+                  <div className="flex h-[44px] items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.035] px-3 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20 sm:h-[50px] sm:gap-3 sm:px-3.5">
                     <LockKeyhole className="h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
                     <input
                       id="acc-pass"
@@ -454,10 +454,10 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 {mode === 'register' && (
                   <>
                     <div>
-                      <label htmlFor="acc-confirm-pass" className="mb-2 block text-sm font-semibold text-white/90">
+                      <label htmlFor="acc-confirm-pass" className="mb-1.5 block text-xs font-semibold text-white/90 sm:mb-2 sm:text-sm">
                         Xác nhận mật khẩu<span className="ml-1 text-red-300">*</span>
                       </label>
-                      <div className="flex h-[50px] items-center gap-3 rounded-xl border border-white/15 bg-white/[0.035] px-3.5 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20">
+                      <div className="flex h-[44px] items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.035] px-3 transition-colors focus-within:border-[#F87171] focus-within:ring-2 focus-within:ring-[#DC2626]/20 sm:h-[50px] sm:gap-3 sm:px-3.5">
                         <LockKeyhole className="h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
                         <input
                           id="acc-confirm-pass"
@@ -490,7 +490,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                     </div>
 
                     <div>
-                      <label htmlFor="acc-email" className="mb-2 block text-sm font-semibold text-white/90">
+                      <label htmlFor="acc-email" className="mb-1.5 block text-xs font-semibold text-white/90 sm:mb-2 sm:text-sm">
                         Email <span className="text-xs font-normal text-white/50">(Tùy chọn)</span>
                       </label>
                       <input
@@ -504,7 +504,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                           setNotice('');
                         }}
                         placeholder="Không bắt buộc"
-                        className="h-[50px] w-full rounded-xl border border-white/15 bg-white/[0.035] px-3.5 text-sm text-white outline-none placeholder:text-white/40 transition-colors focus:border-[#F87171] focus:ring-2 focus:ring-[#DC2626]/20"
+                        className="h-[44px] w-full rounded-xl border border-white/15 bg-white/[0.035] px-3.5 text-sm text-white outline-none placeholder:text-white/40 transition-colors focus:border-[#F87171] focus:ring-2 focus:ring-[#DC2626]/20 sm:h-[50px]"
                       />
                       <p className="mt-1.5 text-xs text-white/50">
                         Hóa đơn VAT sẽ được gửi qua email này.
@@ -515,29 +515,29 @@ export const AccountModal: React.FC<AccountModalProps> = ({
 
                 <button
                   type="submit"
-                  className="min-h-[50px] w-full rounded-xl bg-gradient-to-r from-[#FF4248] to-[#D90000] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_26px_rgba(220,38,38,0.24)] transition-[filter,transform] hover:brightness-110 active:scale-[0.99]"
+                  className="min-h-[44px] w-full rounded-xl bg-gradient-to-r from-[#FF4248] to-[#D90000] px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_26px_rgba(220,38,38,0.24)] transition-[filter,transform] hover:brightness-110 active:scale-[0.99] sm:min-h-[50px] sm:py-3"
                 >
                   {mode === 'login' ? 'Đăng nhập' : 'Đăng ký'}
                 </button>
               </form>
 
               {/* Social sign-in actions remain explicit until OAuth providers are configured. */}
-              <div className="my-6 flex items-center gap-4">
+              <div className="my-4 flex items-center gap-3 sm:my-6 sm:gap-4">
                 <span className="h-px flex-1 bg-white/10" />
                 <span className="text-xs text-white/70">
                   {mode === 'login' ? 'Hoặc đăng nhập bằng' : 'Hoặc đăng ký với'}
                 </span>
                 <span className="h-px flex-1 bg-white/10" />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() =>
                     showUnavailableNotice(`${mode === 'login' ? 'Đăng nhập' : 'Đăng ký'} Google`)
                   }
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-xs font-semibold text-white transition-colors hover:bg-white/10 sm:min-h-[50px] sm:text-sm"
                 >
-                  <span className="text-lg font-extrabold text-[#4285F4]" aria-hidden="true">G</span>
+                  <span className="text-base font-extrabold text-[#4285F4] sm:text-lg" aria-hidden="true">G</span>
                   Google
                 </button>
                 <button
@@ -545,9 +545,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                   onClick={() =>
                     showUnavailableNotice(`${mode === 'login' ? 'Đăng nhập' : 'Đăng ký'} Zalo`)
                   }
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-xs font-semibold text-white transition-colors hover:bg-white/10 sm:min-h-[50px] sm:text-sm"
                 >
-                  <span className="rounded-md bg-[#0068FF] px-1.5 py-0.5 text-[11px] font-extrabold text-white" aria-hidden="true">
+                  <span className="rounded-md bg-[#0068FF] px-1.5 py-0.5 text-[10px] font-extrabold text-white sm:text-[11px]" aria-hidden="true">
                     Zalo
                   </span>
                   Zalo
@@ -555,7 +555,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               </div>
 
               {/* Switch between login and registration without removing the current account flow. */}
-              <p className="mt-6 text-center text-xs text-white/70 sm:text-sm">
+              <p className="mt-4 text-center text-xs text-white/70 sm:mt-6 sm:text-sm">
                 {mode === 'login' ? 'Bạn chưa có tài khoản?' : 'Bạn đã có tài khoản?'}{' '}
                 <button
                   type="button"

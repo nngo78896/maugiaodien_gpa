@@ -59,34 +59,34 @@ export const CompareSelectionBar: React.FC<CompareSelectionBarProps> = ({
     <>
       <section
         aria-label="Sản phẩm đang chọn để so sánh"
-        className="fixed right-3 bottom-[74px] left-3 z-40 mx-auto max-w-[1080px] rounded-xl border border-[#E4E4E7] bg-white shadow-[0_8px_32px_rgba(10,10,10,0.2)] md:bottom-4"
+        className="fixed right-2 bottom-[58px] left-2 z-40 mx-auto max-w-[1080px] rounded-xl border border-[#E4E4E7] bg-white shadow-[0_8px_32px_rgba(10,10,10,0.2)] md:right-3 md:bottom-4 md:left-3"
       >
         {collapsed ? (
-          <div className="flex items-center justify-between gap-3 p-3 sm:px-4">
-            <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#27272A]">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 sm:px-4">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#27272A] sm:text-sm">
               <GitCompareArrows className="h-4 w-4 text-[#DC2626]" aria-hidden="true" />
               Đã chọn {products.length} sản phẩm
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => setCollapsed(false)}
-                className="min-h-9 rounded-lg border border-[#D4D4D8] px-3 text-xs font-semibold text-[#3F3F46] hover:bg-[#F4F4F5]"
+                className="min-h-8 rounded-lg border border-[#D4D4D8] px-2.5 text-[11px] font-semibold text-[#3F3F46] hover:bg-[#F4F4F5] sm:min-h-9 sm:px-3 sm:text-xs"
               >
                 Mở rộng
               </button>
               <button
                 type="button"
                 onClick={onCompare}
-                className="min-h-9 rounded-lg bg-[#DC2626] px-3 text-xs font-semibold text-white hover:bg-[#B91C1C]"
+                className="min-h-8 rounded-lg bg-[#DC2626] px-2.5 text-[11px] font-semibold text-white hover:bg-[#B91C1C] sm:min-h-9 sm:px-3 sm:text-xs"
               >
                 So sánh
               </button>
             </div>
           </div>
         ) : (
-          <div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:p-4">
-            <div className="flex min-w-0 flex-1 items-stretch gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <div className="flex flex-col gap-2 p-2.5 sm:flex-row sm:items-center sm:gap-3 sm:p-4">
+            <div className="flex min-w-0 flex-1 items-stretch gap-2 overflow-x-auto pb-0.5 no-scrollbar">
               {[0, 1, 2].map((slot) => {
                 const product = products[slot];
                 if (!product) {
@@ -96,10 +96,10 @@ export const CompareSelectionBar: React.FC<CompareSelectionBarProps> = ({
                       type="button"
                       onClick={openPicker}
                       disabled={products.length >= 3}
-                      className="flex min-h-[72px] w-[150px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-[#D4D4D8] px-3 text-center text-[11px] font-medium text-[#52525B] transition-colors hover:border-[#DC2626] hover:bg-[#FEF2F2] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="flex min-h-[58px] w-[124px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-[#D4D4D8] px-2.5 text-center text-[10.5px] font-medium text-[#52525B] transition-colors hover:border-[#DC2626] hover:bg-[#FEF2F2] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[72px] sm:w-[150px] sm:px-3 sm:text-[11px]"
                     >
-                      <Plus className="h-4 w-4 text-[#71717A]" aria-hidden="true" />
-                      Chọn sản phẩm so sánh
+                      <Plus className="h-3.5 w-3.5 text-[#71717A] sm:h-4 sm:w-4" aria-hidden="true" />
+                      Chọn so sánh
                     </button>
                   );
                 }
@@ -107,7 +107,7 @@ export const CompareSelectionBar: React.FC<CompareSelectionBarProps> = ({
                 return (
                   <div
                     key={product.id}
-                    className="relative flex min-h-[72px] w-[165px] shrink-0 items-center gap-2 rounded-lg border border-[#E4E4E7] bg-white p-2"
+                    className="relative flex min-h-[58px] w-[140px] shrink-0 items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white p-1.5 sm:min-h-[72px] sm:w-[165px] sm:gap-2 sm:p-2"
                   >
                     <ProductImage
                       src={product.imageUrl}
@@ -116,13 +116,13 @@ export const CompareSelectionBar: React.FC<CompareSelectionBarProps> = ({
                       brand={product.brand}
                       accentColor={product.colorHex}
                       compact
-                      className="h-10 w-10 shrink-0 rounded-md bg-[#F4F4F5]"
+                      className="h-9 w-9 shrink-0 rounded-md bg-[#F4F4F5] sm:h-10 sm:w-10"
                     />
                     <div className="min-w-0 pr-3">
-                      <p className="line-clamp-2 text-[11px] font-medium leading-snug text-[#27272A]">
+                      <p className="line-clamp-2 text-[10.5px] font-medium leading-snug text-[#27272A] sm:text-[11px]">
                         {product.name}
                       </p>
-                      <p className="mt-1 truncate font-mono text-[11px] font-bold text-[#DC2626]">
+                      <p className="mt-0.5 truncate font-mono text-[10.5px] font-bold text-[#DC2626] sm:mt-1 sm:text-[11px]">
                         {formatVND(product.price)}
                       </p>
                     </div>
@@ -139,32 +139,34 @@ export const CompareSelectionBar: React.FC<CompareSelectionBarProps> = ({
               })}
             </div>
 
-            <div className="flex shrink-0 items-center justify-between gap-2 sm:justify-end">
-              <span className="text-xs font-medium text-[#27272A]">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 sm:justify-end sm:gap-2">
+              <span className="text-[11px] font-medium text-[#27272A] sm:text-xs">
                 Đã chọn {products.length} sản phẩm
               </span>
-              <button
-                type="button"
-                onClick={() => setCollapsed(true)}
-                className="min-h-9 rounded-lg border border-[#D4D4D8] px-3 text-xs font-semibold text-[#3F3F46] hover:bg-[#F4F4F5]"
-              >
-                Thu gọn
-              </button>
-              <button
-                type="button"
-                onClick={onCompare}
-                className="min-h-9 rounded-lg bg-[#DC2626] px-3 text-xs font-semibold text-white hover:bg-[#B91C1C]"
-              >
-                So sánh
-              </button>
-              <button
-                type="button"
-                onClick={onClearAll}
-                aria-label="Xóa các sản phẩm đã chọn"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#71717A] hover:bg-[#F4F4F5] hover:text-[#DC2626]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCollapsed(true)}
+                  className="min-h-8 rounded-lg border border-[#D4D4D8] px-2.5 text-[11px] font-semibold text-[#3F3F46] hover:bg-[#F4F4F5] sm:min-h-9 sm:px-3 sm:text-xs"
+                >
+                  Thu gọn
+                </button>
+                <button
+                  type="button"
+                  onClick={onCompare}
+                  className="min-h-8 rounded-lg bg-[#DC2626] px-2.5 text-[11px] font-semibold text-white hover:bg-[#B91C1C] sm:min-h-9 sm:px-3 sm:text-xs"
+                >
+                  So sánh
+                </button>
+                <button
+                  type="button"
+                  onClick={onClearAll}
+                  aria-label="Xóa các sản phẩm đã chọn"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#71717A] hover:bg-[#F4F4F5] hover:text-[#DC2626] sm:h-9 sm:w-9"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         )}
@@ -175,11 +177,11 @@ export const CompareSelectionBar: React.FC<CompareSelectionBarProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="compare-picker-title"
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-3 sm:p-6"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-2.5 sm:p-6"
           onClick={() => setPickerOpen(false)}
         >
           <div
-            className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl"
+            className="flex max-h-[85dvh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="border-b border-[#E4E4E7] p-4">

@@ -18,6 +18,7 @@ import {
 } from '../../components/common/AdminUi';
 import { DataTable, DataTableColumn } from '../../components/tables/DataTable';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { usePagination } from '../../hooks/usePagination';
 import { adminFetch } from '../../services/apiClient';
 import { ActivityLogEntry } from '../../types/admin';
 import { downloadCsvFile } from '../../utils/csv';
@@ -47,7 +48,6 @@ export const ActivityLogsPage: React.FC<{
   const [query, setQuery] = useState('');
   const [severityFilter, setSeverityFilter] = useState<'all' | ActivityLogEntry['severity']>('all');
   const [moduleFilter, setModuleFilter] = useState<string>('all');
-  const [page, setPage] = useState(1);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [pendingRestoreSnapshot, setPendingRestoreSnapshot] = useState<Record<string, unknown> | null>(null);
@@ -85,11 +85,7 @@ export const ActivityLogsPage: React.FC<{
     });
   }, [logs, query, severityFilter, moduleFilter]);
 
-  const pageSize = 15;
-  const pagedRows = useMemo(
-    () => filteredLogs.slice((page - 1) * pageSize, page * pageSize),
-    [filteredLogs, page]
-  );
+  const { page, setPage, pageSize, pagedItems: pagedRows } = usePagination(filteredLogs);
 
   const handleExportLogsCsv = () => {
     const headers = ['Thời gian', 'Mức độ', 'Người thực hiện', 'Vai trò', 'Phân hệ', 'Hành động', 'Chi tiết'];
@@ -219,7 +215,7 @@ export const ActivityLogsPage: React.FC<{
     <div className="space-y-6">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Nhật ký hoạt động & Bảo mật</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A0A0A]">Nhật ký hoạt động & Bảo mật</h1>
           <p className="mt-0.5 text-xs text-[#71717A]">
             Giám sát thao tác nhạy cảm (giá bán, tồn kho, hoàn tiền, phân quyền) và sao lưu / khôi phục dữ liệu.
           </p>
@@ -279,8 +275,8 @@ export const ActivityLogsPage: React.FC<{
       </div>
 
       {/* Bộ lọc tìm kiếm */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#E4E4E7] bg-white p-4">
-        <div className="relative flex-1 min-w-[220px]">
+      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 rounded-xl border border-[#E4E4E7] bg-white p-3 sm:p-4">
+        <div className="relative w-full min-w-0 sm:flex-1 sm:min-w-[220px]">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
           <input
             type="search"
@@ -300,7 +296,7 @@ export const ActivityLogsPage: React.FC<{
             setSeverityFilter(e.target.value as 'all' | ActivityLogEntry['severity']);
             setPage(1);
           }}
-          className="h-9 rounded-lg border border-[#D4D4D8] px-3 text-xs"
+          className="h-9 w-full sm:w-auto rounded-lg border border-[#D4D4D8] px-3 text-xs"
         >
           <option value="all">Tất cả mức độ</option>
           <option value="info">Thông thường</option>
@@ -314,7 +310,7 @@ export const ActivityLogsPage: React.FC<{
             setModuleFilter(e.target.value);
             setPage(1);
           }}
-          className="h-9 rounded-lg border border-[#D4D4D8] px-3 text-xs"
+          className="h-9 w-full sm:w-auto rounded-lg border border-[#D4D4D8] px-3 text-xs"
         >
           <option value="all">Tất cả phân hệ</option>
           <option value="auth">Xác thực & Đăng nhập</option>
