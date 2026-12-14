@@ -3,19 +3,44 @@
  * @description Cài đặt hệ thống cửa hàng: thông tin GPA, hotline, thuế VAT, vận chuyển, thanh toán, chính sách và bảo trì.
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, RefreshCw, Save } from 'lucide-react';
-import { ErrorBanner, LoadingState } from '../../components/common/AdminUi';
+import { AdminPageHeader, ErrorBanner, LoadingState } from '../../components/common/AdminUi';
 import { ImageInputField } from '../../components/common/AdminImageField';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
 import { adminFetch } from '../../services/apiClient';
 import { StoreSettings } from '../../types/admin';
 import { formatDateTimeVN } from '../../utils/formatters';
+import { ActivityLogsPage } from '../activity-logs/ActivityLogsPage';
+import { EmployeesRbacPage } from '../employees/EmployeesRbacPage';
+
+export type SettingsHubTab = 'store' | 'employees' | 'activity_logs';
 
 export const SettingsPage: React.FC<{
   onToast: (type: 'success' | 'error', message: string) => void;
-}> = ({ onToast }) => {
-  const { can } = useAdminAuth();
+  initialTab?: SettingsHubTab;
+}> = ({ onToast, initialTab = 'store' }) => {
+  const { can, canView } = useAdminAuth();
+
+  const availableTabs = useMemo(() => {
+    const list: { id: SettingsHubTab; label: string }[] = [];
+    if (canView('settings')) list.push({ id: 'store', label: 'Thông tin & Vận hành' });
+    if (canView('employees')) list.push({ id: 'employees', label: 'Nhân viên & Phân quyền' });
+    if (canView('activity_logs')) list.push({ id: 'activity_logs', label: 'Nhật ký & Sao lưu' });
+    return list;
+  }, [canView]);
+
+  const [activeTab, setActiveTab] = useState<SettingsHubTab>(() => {
+    if (availableTabs.some((t) => t.id === initialTab)) return initialTab;
+    return availableTabs[0]?.id ?? 'store';
+  });
+
+  useEffect(() => {
+    if (availableTabs.some((t) => t.id === initialTab)) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab, availableTabs]);
+
   const [form, setForm] = useState<StoreSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -60,25 +85,49 @@ export const SettingsPage: React.FC<{
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Cài đặt hệ thống GPA Tools</h1>
-          <p className="mt-0.5 text-xs text-[#71717A]">
-            Quản lý thông tin pháp nhân, hotline, cấu hình thuế VAT, chính sách giao hàng, thanh toán và chế độ bảo trì.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={loadSettings}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-2 text-xs font-medium text-[#0A0A0A] hover:bg-[#F4F4F5] cursor-pointer"
-        >
-          <RefreshCw className="h-3.5 w-3.5" />
-          <span>Tải lại cấu hình</span>
-        </button>
-      </div>
+      <AdminPageHeader
+        title="Cài đặt hệ thống"
+        subtitle="Quản lý thông tin cửa hàng, thuế VAT, vận chuyển, thanh toán, tài khoản nhân viên và bảo mật."
+        actions={
+          activeTab === 'store' ? (
+            <button
+              type="button"
+              onClick={loadSettings}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              <span>Tải lại cấu hình</span>
+            </button>
+          ) : undefined
+        }
+      />
 
-      {error && <ErrorBanner message={error} onRetry={loadSettings} />}
-      {loading && !form && <LoadingState />}
+      {availableTabs.length > 1 && (
+        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1.5">
+          {availableTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                activeTab === tab.id
+                  ? 'bg-[#0F172A] text-white'
+                  : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'employees' && <EmployeesRbacPage onToast={onToast} />}
+      {activeTab === 'activity_logs' && <ActivityLogsPage onToast={onToast} />}
+
+      {activeTab === 'store' && (
+        <>
+          {error && <ErrorBanner message={error} onRetry={loadSettings} />}
+          {loading && !form && <LoadingState />}
 
       {form && (
         <form onSubmit={handleSave} className="space-y-6">
@@ -395,7 +444,9 @@ export const SettingsPage: React.FC<{
               </button>
             </div>
           )}
-        </form>
+          </form>
+      )}
+        </>
       )}
     </div>
   );

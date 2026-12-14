@@ -107,6 +107,26 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   }, []);
 
   const visibleRoutes = useMemo(
+    () =>
+      ADMIN_ROUTES.filter((route) => {
+        if (!route.showInSidebar) return false;
+        if (route.id === 'content') {
+          return (
+            canView('content') ||
+            canView('banners') ||
+            canView('articles') ||
+            canView('video_reviews')
+          );
+        }
+        if (route.id === 'dashboard') {
+          return canView('dashboard') || canView('finance');
+        }
+        return canView(route.id);
+      }),
+    [canView]
+  );
+
+  const searchableRoutes = useMemo(
     () => ADMIN_ROUTES.filter((route) => canView(route.id)),
     [canView]
   );
@@ -114,11 +134,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const quickSearchMatches = useMemo(() => {
     const q = quickQuery.trim().toLowerCase();
     if (!q) return [];
-    return visibleRoutes.filter(
+    return searchableRoutes.filter(
       (r) =>
         r.label.toLowerCase().includes(q) || r.description.toLowerCase().includes(q)
     );
-  }, [quickQuery, visibleRoutes]);
+  }, [quickQuery, searchableRoutes]);
 
   const toggleGroup = (groupId: string) => {
     setCollapsedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
@@ -149,7 +169,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                 GPA ADMIN
               </div>
               <div className="truncate text-[11px] text-[#94A3B8]">
-                Quản trị thương mại điện tử
+                Quản trị bán hàng
               </div>
             </div>
           )}
@@ -175,7 +195,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         )}
       </div>
 
-      {/* Danh sách phân hệ theo nhóm có thể thu gọn */}
+      {/* Danh sách phân hệ gọn gàng */}
       <nav aria-label="Điều hướng quản trị" className="flex-1 overflow-y-auto px-2.5 py-4 space-y-4">
         {ADMIN_ROUTE_GROUPS.map((group) => {
           const items = visibleRoutes.filter((r) => r.group === group.id);
@@ -200,7 +220,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               {!isGroupCollapsed && (
                 <div className="space-y-0.5">
                   {items.map((item) => {
-                    const active = currentRoute.id === item.id;
+                    const active =
+                      currentRoute.id === item.id || currentRoute.sidebarAliasId === item.id;
                     return (
                       <button
                         key={item.id}
@@ -226,7 +247,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                           {MODULE_ICONS[item.id]}
                         </span>
                         {(!collapsed || isMobile) && (
-                          <span className="truncate">{item.label}</span>
+                          <span className="truncate whitespace-nowrap">{item.label}</span>
                         )}
                       </button>
                     );

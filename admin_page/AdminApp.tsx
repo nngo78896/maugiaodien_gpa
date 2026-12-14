@@ -9,18 +9,13 @@ import { LoadingState, ToastBanner } from './components/common/AdminUi';
 import { AdminAuthProvider, useAdminAuth } from './hooks/useAdminAuth';
 import { useAdminNavigation } from './hooks/useAdminNavigation';
 import { AdminLayout } from './layouts/AdminLayout';
-import { ActivityLogsPage } from './pages/activity-logs/ActivityLogsPage';
 import { AnalyticsTrafficPage } from './pages/analytics/AnalyticsTrafficPage';
 import { AdminLoginPage } from './pages/auth/AdminLoginPage';
-import { ArticlesPage } from './pages/articles/ArticlesPage';
-import { BannersPage } from './pages/banners/BannersPage';
 import { BrandsPage } from './pages/brands/BrandsPage';
 import { CategoriesPage } from './pages/categories/CategoriesPage';
 import { ContentManagementPage } from './pages/content/ContentManagementPage';
 import { CustomersPage } from './pages/customers/CustomersPage';
 import { DashboardOverviewPage } from './pages/dashboard/DashboardOverviewPage';
-import { EmployeesRbacPage } from './pages/employees/EmployeesRbacPage';
-import { FinanceAccountingPage } from './pages/finance/FinanceAccountingPage';
 import { InventoryPage } from './pages/inventory/InventoryPage';
 import { MerchandisingPage } from './pages/merchandising/MerchandisingPage';
 import { OrdersPage } from './pages/orders/OrdersPage';
@@ -29,7 +24,6 @@ import { PromotionsPage } from './pages/promotions/PromotionsPage';
 import { ReportsCenterPage } from './pages/reports/ReportsCenterPage';
 import { SeoManagementPage } from './pages/seo/SeoManagementPage';
 import { SettingsPage } from './pages/settings/SettingsPage';
-import { VideoReviewsPage } from './pages/video-reviews/VideoReviewsPage';
 import { ADMIN_ROUTES } from './routes/adminRoutes';
 import { adminFetch } from './services/apiClient';
 
@@ -108,8 +102,26 @@ const AdminShell: React.FC = () => {
     return <AdminLoginPage onBackStorefront={navigateToStorefront} />;
   }
 
+  const hasRoutePermission = (() => {
+    if (currentRoute.id === 'dashboard') {
+      return canView('dashboard') || canView('finance');
+    }
+    if (currentRoute.id === 'content') {
+      return (
+        canView('content') ||
+        canView('banners') ||
+        canView('articles') ||
+        canView('video_reviews')
+      );
+    }
+    if (currentRoute.id === 'settings') {
+      return canView('settings') || canView('employees') || canView('activity_logs');
+    }
+    return canView(currentRoute.id);
+  })();
+
   const renderActivePage = () => {
-    if (!canView(currentRoute.id)) {
+    if (!hasRoutePermission) {
       const firstPermitted = ADMIN_ROUTES.find((r) => canView(r.id));
       return (
         <div className="flex flex-col items-center justify-center rounded-xl border border-[#FECACA] bg-white px-6 py-16 text-center">
@@ -137,7 +149,9 @@ const AdminShell: React.FC = () => {
 
     switch (currentRoute.id) {
       case 'dashboard':
-        return <DashboardOverviewPage onNavigate={navigate} />;
+        return <DashboardOverviewPage onNavigate={navigate} onToast={showToast} initialTab="overview" />;
+      case 'finance':
+        return <DashboardOverviewPage onNavigate={navigate} onToast={showToast} initialTab="finance" />;
       case 'products':
         return <ProductsPage onToast={showToast} />;
       case 'categories':
@@ -155,29 +169,27 @@ const AdminShell: React.FC = () => {
       case 'promotions':
         return <PromotionsPage onToast={showToast} />;
       case 'content':
-        return <ContentManagementPage onToast={showToast} />;
+        return <ContentManagementPage onToast={showToast} initialTab="banners" />;
       case 'banners':
-        return <BannersPage onToast={showToast} />;
+        return <ContentManagementPage onToast={showToast} initialTab="banners" />;
       case 'articles':
-        return <ArticlesPage onToast={showToast} />;
+        return <ContentManagementPage onToast={showToast} initialTab="articles" />;
       case 'video_reviews':
-        return <VideoReviewsPage onToast={showToast} />;
+        return <ContentManagementPage onToast={showToast} initialTab="video_reviews" />;
       case 'seo':
         return <SeoManagementPage onToast={showToast} />;
-      case 'finance':
-        return <FinanceAccountingPage onToast={showToast} />;
       case 'reports':
         return <ReportsCenterPage onToast={showToast} />;
       case 'analytics':
         return <AnalyticsTrafficPage onToast={showToast} />;
-      case 'employees':
-        return <EmployeesRbacPage onToast={showToast} />;
-      case 'activity_logs':
-        return <ActivityLogsPage onToast={showToast} />;
       case 'settings':
-        return <SettingsPage onToast={showToast} />;
+        return <SettingsPage onToast={showToast} initialTab="store" />;
+      case 'employees':
+        return <SettingsPage onToast={showToast} initialTab="employees" />;
+      case 'activity_logs':
+        return <SettingsPage onToast={showToast} initialTab="activity_logs" />;
       default:
-        return <DashboardOverviewPage onNavigate={navigate} />;
+        return <DashboardOverviewPage onNavigate={navigate} onToast={showToast} initialTab="overview" />;
     }
   };
 

@@ -97,7 +97,8 @@ const EXPENSE_CATEGORY_LABELS: Record<FinanceExpenseEntry['category'], string> =
 
 export const FinanceAccountingPage: React.FC<{
   onToast: (type: 'success' | 'error', message: string) => void;
-}> = ({ onToast }) => {
+  embedded?: boolean;
+}> = ({ onToast, embedded = false }) => {
   const { can } = useAdminAuth();
   const [range, setRange] = useState('30d');
   const [customFrom, setCustomFrom] = useState('');
@@ -241,12 +242,21 @@ export const FinanceAccountingPage: React.FC<{
     <div className="space-y-6">
       {/* Tiêu đề & hành động */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Tài chính & Kế toán</h1>
-          <p className="mt-0.5 text-xs text-[#71717A]">
-            Theo dõi doanh thu đặt hàng, đã thanh toán, đối soát COD/chuyển khoản, giá vốn, chi phí và lợi nhuận ước tính.
-          </p>
-        </div>
+        {embedded ? (
+          <div>
+            <h2 className="text-base font-bold text-[#0F172A]">Tài chính, Đối soát & Chi phí</h2>
+            <p className="mt-0.5 text-xs text-[#64748B]">
+              Theo dõi doanh thu đã thu, công nợ COD/chuyển khoản, giá vốn và sổ chi phí vận hành.
+            </p>
+          </div>
+        ) : (
+          <div>
+            <h1 className="text-xl font-bold text-[#0A0A0A]">Tài chính & Kế toán</h1>
+            <p className="mt-0.5 text-xs text-[#71717A]">
+              Theo dõi doanh thu đặt hàng, đã thanh toán, đối soát COD/chuyển khoản, giá vốn, chi phí và lợi nhuận ước tính.
+            </p>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           {can('finance', 'export') && (

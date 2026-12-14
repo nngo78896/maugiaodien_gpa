@@ -28,8 +28,10 @@ import {
   StatCard,
 } from '../../components/common/AdminUi';
 import { AdminThumbnail } from '../../components/common/AdminImageField';
+import { useAdminAuth } from '../../hooks/useAdminAuth';
 import { adminFetch } from '../../services/apiClient';
 import { formatCurrencyVND, formatNumberVN } from '../../utils/formatters';
+import { FinanceAccountingPage } from '../finance/FinanceAccountingPage';
 
 interface DashboardResponse {
   summary: {
@@ -101,9 +103,24 @@ const TIME_FILTERS = [
   { id: 'custom', label: 'Tùy chọn' },
 ];
 
+type DashboardTab = 'overview' | 'finance';
+
 export const DashboardOverviewPage: React.FC<{
   onNavigate: (path: string) => void;
-}> = ({ onNavigate }) => {
+  onToast?: (type: 'success' | 'error', message: string) => void;
+  initialTab?: DashboardTab;
+}> = ({ onNavigate, onToast, initialTab = 'overview' }) => {
+  const { canView } = useAdminAuth();
+  const canViewOverview = canView('dashboard');
+  const canViewFinance = canView('finance');
+
+  const [activeTab, setActiveTab] = useState<DashboardTab>(
+    initialTab === 'finance' && canViewFinance
+      ? 'finance'
+      : canViewOverview
+      ? 'overview'
+      : 'finance'
+  );
   const [range, setRange] = useState('30d');
   const [customFrom, setCustomFrom] = useState('');
   const [customTo, setCustomTo] = useState('');
@@ -111,7 +128,16 @@ export const DashboardOverviewPage: React.FC<{
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    if (initialTab === 'finance' && canViewFinance) {
+      setActiveTab('finance');
+    } else if (initialTab === 'overview' && canViewOverview) {
+      setActiveTab('overview');
+    }
+  }, [initialTab, canViewFinance, canViewOverview]);
+
   const loadDashboard = useCallback(async () => {
+    if (!canViewOverview) return;
     setLoading(true);
     setError('');
     try {
@@ -125,49 +151,86 @@ export const DashboardOverviewPage: React.FC<{
     } finally {
       setLoading(false);
     }
-  }, [range, customFrom, customTo]);
+  }, [range, customFrom, customTo, canViewOverview]);
 
   useEffect(() => {
+    if (activeTab !== 'overview') return;
     if (range !== 'custom' || (customFrom && customTo)) {
       loadDashboard();
     }
-  }, [loadDashboard, range, customFrom, customTo]);
+  }, [activeTab, loadDashboard, range, customFrom, customTo]);
 
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        title="Tổng quan vận hành GPA Tools"
-        subtitle="Theo dõi doanh thu, đơn hàng, trưng bày trang chủ và cảnh báo tồn kho theo thời gian thực."
+        title="Dashboard & Tài chính"
+        subtitle="Theo dõi vận hành bán hàng, tồn kho và đối soát tài chính kế toán trong cùng một màn hình."
         actions={
-          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1">
-            {TIME_FILTERS.map((f) => (
+          activeTab === 'overview' ? (
+            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1">
+              {TIME_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setRange(f.id)}
+                  className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    range === f.id
+                      ? 'bg-[#0F172A] text-white'
+                      : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
               <button
-                key={f.id}
                 type="button"
-                onClick={() => setRange(f.id)}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                  range === f.id
-                    ? 'bg-[#0F172A] text-white'
-                    : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
-                }`}
+                onClick={loadDashboard}
+                aria-label="Làm mới số liệu"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] cursor-pointer"
               >
-                {f.label}
+                <RefreshCw className="h-3.5 w-3.5" />
               </button>
-            ))}
-            <button
-              type="button"
-              onClick={loadDashboard}
-              aria-label="Làm mới số liệu"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] cursor-pointer"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-            </button>
-          </div>
+            </div>
+          ) : undefined
         }
       />
 
-      {/* Lối tắt thao tác hằng ngày */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {canViewOverview && canViewFinance && (
+        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1.5">
+          <button
+            type="button"
+            onClick={() => setActiveTab('overview')}
+            className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              activeTab === 'overview'
+                ? 'bg-[#0F172A] text-white'
+                : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+            }`}
+          >
+            Tổng quan vận hành
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('finance')}
+            className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              activeTab === 'finance'
+                ? 'bg-[#0F172A] text-white'
+                : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+            }`}
+          >
+            Tài chính & Kế toán
+          </button>
+        </div>
+      )}
+
+      {activeTab === 'finance' && canViewFinance ? (
+        <FinanceAccountingPage
+          embedded
+          onToast={onToast ?? (() => {})}
+        />
+      ) : (
+        <>
+          {/* Lối tắt thao tác hằng ngày */}
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <button
           type="button"
           onClick={() => onNavigate('/admin/products')}
@@ -475,6 +538,8 @@ export const DashboardOverviewPage: React.FC<{
               </div>
             </div>
           </div>
+        </>
+      )}
         </>
       )}
     </div>

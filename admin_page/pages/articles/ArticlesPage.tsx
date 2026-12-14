@@ -26,7 +26,8 @@ const CATEGORY_META: Record<ArticleCategoryType, { label: string; badgeClass: st
 
 export const ArticlesPage: React.FC<{
   onToast: (type: 'success' | 'error', message: string) => void;
-}> = ({ onToast }) => {
+  embedded?: boolean;
+}> = ({ onToast, embedded = false }) => {
   const { can } = useAdminAuth();
   const [articles, setArticles] = useState<AdminArticleItem[]>([]);
   const [products, setProducts] = useState<AdminProduct[]>([]);
@@ -194,12 +195,21 @@ export const ArticlesPage: React.FC<{
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý Bài viết & Tin tức</h1>
-          <p className="mt-0.5 text-xs text-[#71717A]">
-            Quản lý cẩm nang kỹ thuật, hướng dẫn sử dụng thiết bị và tin tức khuyến mãi của GPA.
-          </p>
-        </div>
+        {embedded ? (
+          <div>
+            <h2 className="text-base font-bold text-[#0F172A]">Bài viết & Tin tức</h2>
+            <p className="mt-0.5 text-xs text-[#64748B]">
+              Quản lý cẩm nang kỹ thuật, hướng dẫn chọn máy và tin tức khuyến mãi.
+            </p>
+          </div>
+        ) : (
+          <div>
+            <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý Bài viết & Tin tức</h1>
+            <p className="mt-0.5 text-xs text-[#71717A]">
+              Quản lý cẩm nang kỹ thuật, hướng dẫn sử dụng thiết bị và tin tức khuyến mãi của GPA.
+            </p>
+          </div>
+        )}
         {can('articles', 'create') && (
           <button
             type="button"

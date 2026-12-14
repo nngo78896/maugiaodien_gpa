@@ -34,7 +34,8 @@ const POSITION_META: Record<BannerPosition, { label: string; badgeClass: string 
 
 export const BannersPage: React.FC<{
   onToast: (type: 'success' | 'error', message: string) => void;
-}> = ({ onToast }) => {
+  embedded?: boolean;
+}> = ({ onToast, embedded = false }) => {
   const { can } = useAdminAuth();
   const [banners, setBanners] = useState<AdminBannerItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -144,12 +145,21 @@ export const BannersPage: React.FC<{
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý Banner & Slider</h1>
-          <p className="mt-0.5 text-xs text-[#71717A]">
-            Điều phối banner Hero trang chủ, banner khuyến mãi, banner danh mục và popup nổi.
-          </p>
-        </div>
+        {embedded ? (
+          <div>
+            <h2 className="text-base font-bold text-[#0F172A]">Banner & Slider trang chủ</h2>
+            <p className="mt-0.5 text-xs text-[#64748B]">
+              Điều phối banner Hero chính, banner khuyến mãi, danh mục và popup nổi.
+            </p>
+          </div>
+        ) : (
+          <div>
+            <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý Banner & Slider</h1>
+            <p className="mt-0.5 text-xs text-[#71717A]">
+              Điều phối banner Hero trang chủ, banner khuyến mãi, banner danh mục và popup nổi.
+            </p>
+          </div>
+        )}
         {can('banners', 'create') && (
           <button
             type="button"

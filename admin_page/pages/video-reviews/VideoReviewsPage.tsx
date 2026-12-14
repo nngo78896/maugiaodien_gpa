@@ -30,7 +30,8 @@ const PLATFORM_META: Record<VideoReviewPlatform, { label: string; badgeClass: st
 
 export const VideoReviewsPage: React.FC<{
   onToast: (type: 'success' | 'error', message: string) => void;
-}> = ({ onToast }) => {
+  embedded?: boolean;
+}> = ({ onToast, embedded = false }) => {
   const { can } = useAdminAuth();
   const [videos, setVideos] = useState<AdminVideoReviewItem[]>([]);
   const [products, setProducts] = useState<AdminProduct[]>([]);
@@ -192,12 +193,21 @@ export const VideoReviewsPage: React.FC<{
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý Video Review</h1>
-          <p className="mt-0.5 text-xs text-[#71717A]">
-            Quản lý video test thực tế sản phẩm trên TikTok, YouTube Shorts và Facebook Reels.
-          </p>
-        </div>
+        {embedded ? (
+          <div>
+            <h2 className="text-base font-bold text-[#0F172A]">Video Review thực tế</h2>
+            <p className="mt-0.5 text-xs text-[#64748B]">
+              Quản lý video test máy trên TikTok, YouTube Shorts và Facebook Reels.
+            </p>
+          </div>
+        ) : (
+          <div>
+            <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý Video Review</h1>
+            <p className="mt-0.5 text-xs text-[#71717A]">
+              Quản lý video test thực tế sản phẩm trên TikTok, YouTube Shorts và Facebook Reels.
+            </p>
+          </div>
+        )}
         {can('video_reviews', 'create') && (
           <button
             type="button"

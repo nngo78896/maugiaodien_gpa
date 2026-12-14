@@ -4,14 +4,22 @@
  * có sắp xếp, hẹn giờ hiển thị, xem trước và chặn chèn script/code tùy ý.
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Edit3, Eye, EyeOff, Plus, ShieldAlert, Trash2, X } from 'lucide-react';
-import { ConfirmDialog, ErrorBanner, LoadingState } from '../../components/common/AdminUi';
+import {
+  AdminPageHeader,
+  ConfirmDialog,
+  ErrorBanner,
+  LoadingState,
+} from '../../components/common/AdminUi';
 import { AdminThumbnail, ImageInputField } from '../../components/common/AdminImageField';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
 import { adminFetch } from '../../services/apiClient';
 import { ContentBlockType, WebsiteContentBlock } from '../../types/admin';
 import { formatDateTimeVN, isSafeMediaOrLinkUrl } from '../../utils/formatters';
+import { ArticlesPage } from '../articles/ArticlesPage';
+import { BannersPage } from '../banners/BannersPage';
+import { VideoReviewsPage } from '../video-reviews/VideoReviewsPage';
 
 const BLOCK_TYPE_LABELS: Record<ContentBlockType, string> = {
   logo: 'Logo thương hiệu',
@@ -35,10 +43,36 @@ const BLOCK_TYPE_LABELS: Record<ContentBlockType, string> = {
   page_payment: 'Hướng dẫn Thanh toán',
 };
 
+export type ContentHubTab = 'banners' | 'articles' | 'video_reviews' | 'blocks';
+
 export const ContentManagementPage: React.FC<{
   onToast: (type: 'success' | 'error', message: string) => void;
-}> = ({ onToast }) => {
-  const { can } = useAdminAuth();
+  initialTab?: ContentHubTab;
+}> = ({ onToast, initialTab = 'banners' }) => {
+  const { can, canView } = useAdminAuth();
+
+  const availableTabs = useMemo(() => {
+    const list: { id: ContentHubTab; label: string }[] = [];
+    if (canView('banners')) list.push({ id: 'banners', label: 'Banner & Slider' });
+    if (canView('articles')) list.push({ id: 'articles', label: 'Bài viết & Tin tức' });
+    if (canView('video_reviews')) list.push({ id: 'video_reviews', label: 'Video Review' });
+    if (canView('content')) list.push({ id: 'blocks', label: 'Khối giao diện & Trang tĩnh' });
+    return list;
+  }, [canView]);
+
+  const [activeTab, setActiveTab] = useState<ContentHubTab>(() => {
+    if (availableTabs.some((t) => t.id === initialTab)) return initialTab;
+    return availableTabs[0]?.id ?? 'blocks';
+  });
+
+  useEffect(() => {
+    if (availableTabs.some((t) => t.id === initialTab)) {
+      setActiveTab(initialTab);
+    } else if (availableTabs.length > 0 && !availableTabs.some((t) => t.id === activeTab)) {
+      setActiveTab(availableTabs[0].id);
+    }
+  }, [initialTab, availableTabs, activeTab]);
+
   const [blocks, setBlocks] = useState<WebsiteContentBlock[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -47,6 +81,10 @@ export const ContentManagementPage: React.FC<{
   const [deleteTarget, setDeleteTarget] = useState<WebsiteContentBlock | null>(null);
 
   const loadData = useCallback(async () => {
+    if (!canView('content')) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError('');
     try {
@@ -57,11 +95,13 @@ export const ContentManagementPage: React.FC<{
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [canView]);
 
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    if (activeTab === 'blocks') {
+      loadData();
+    }
+  }, [activeTab, loadData]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -113,51 +153,81 @@ export const ContentManagementPage: React.FC<{
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-[#0A0A0A]">Quản lý nội dung Website</h1>
-          <p className="mt-0.5 text-xs text-[#71717A]">
-            Quản lý Banner, Header, Footer, Menu, Popup, các khối sản phẩm và trang thông tin.
-          </p>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Quản lý nội dung"
+        subtitle="Quản lý tập trung Banner & Slider, Bài viết & Tin tức, Video Review và các khối trang tĩnh của website."
+      />
+
+      {availableTabs.length > 1 && (
+        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1.5">
+          {availableTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                activeTab === tab.id
+                  ? 'bg-[#0F172A] text-white'
+                  : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
-        {can('content', 'create') && (
-          <button
-            type="button"
-            onClick={() =>
-              setEditing({
-                type: 'hero_banner',
-                title: '',
-                position: 'Trang chủ',
-                sortOrder: blocks.length + 1,
-                isVisible: true,
-                summary: '',
-                bodyText: '',
-                linkUrl: '',
-                imageUrl: '',
-                ctaLabel: '',
-              })
-            }
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-medium text-white hover:bg-[#B91C1C] cursor-pointer"
-          >
-            <Plus className="h-4 w-4" />
-            <span>Thêm khối nội dung</span>
-          </button>
-        )}
-      </div>
+      )}
 
-      <div className="flex items-center gap-2 rounded-xl border border-[#E4E4E7] bg-white px-4 py-2.5 text-xs text-[#52525B]">
-        <ShieldAlert className="h-4 w-4 shrink-0 text-[#DC2626]" />
-        <span>
-          Bảo mật CMS: Hệ thống tự động từ chối thẻ <code>&lt;script&gt;</code>, trình xử lý sự
-          kiện HTML và liên kết <code>javascript:</code> khi lưu nội dung.
-        </span>
-      </div>
+      {activeTab === 'banners' && <BannersPage embedded onToast={onToast} />}
+      {activeTab === 'articles' && <ArticlesPage embedded onToast={onToast} />}
+      {activeTab === 'video_reviews' && <VideoReviewsPage embedded onToast={onToast} />}
 
-      {error && <ErrorBanner message={error} onRetry={loadData} />}
-      {loading ? (
-        <LoadingState />
-      ) : (
+      {activeTab === 'blocks' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold text-[#0F172A]">Khối giao diện & Trang tĩnh</h2>
+              <p className="mt-0.5 text-xs text-[#64748B]">
+                Header, footer, menu điều hướng, popup và trang thông tin chính sách.
+              </p>
+            </div>
+            {can('content', 'create') && (
+              <button
+                type="button"
+                onClick={() =>
+                  setEditing({
+                    type: 'hero_banner',
+                    title: '',
+                    position: 'Trang chủ',
+                    sortOrder: blocks.length + 1,
+                    isVisible: true,
+                    summary: '',
+                    bodyText: '',
+                    linkUrl: '',
+                    imageUrl: '',
+                    ctaLabel: '',
+                  })
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-medium text-white hover:bg-[#B91C1C] cursor-pointer"
+              >
+                <Plus className="h-4 w-4" />
+                <span>Thêm khối nội dung</span>
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 rounded-xl border border-[#E4E4E7] bg-white px-4 py-2.5 text-xs text-[#52525B]">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[#DC2626]" />
+            <span>
+              Bảo mật CMS: Hệ thống tự động từ chối thẻ <code>&lt;script&gt;</code>, trình xử lý sự
+              kiện HTML và liên kết <code>javascript:</code> khi lưu nội dung.
+            </span>
+          </div>
+
+          {error && <ErrorBanner message={error} onRetry={loadData} />}
+          {loading ? (
+            <LoadingState />
+          ) : (
         <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[#E4E4E7] text-left text-xs">
@@ -478,6 +548,8 @@ export const ContentManagementPage: React.FC<{
         onConfirm={handleDelete}
         onCancel={() => setDeleteTarget(null)}
       />
+        </div>
+      )}
     </div>
   );
 };

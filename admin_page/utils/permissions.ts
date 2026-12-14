@@ -21,17 +21,17 @@ export const ALL_PERMISSION_ACTIONS: { id: PermissionAction; label: string }[] =
 ];
 
 export const ADMIN_MODULE_LABELS: Record<AdminModuleId, string> = {
-  dashboard: 'Tổng quan Dashboard',
+  dashboard: 'Dashboard',
   products: 'Sản phẩm',
   categories: 'Danh mục',
   brands: 'Thương hiệu',
-  merchandising: 'Trưng bày & Vị trí',
+  merchandising: 'Trưng bày, hiển thị',
   orders: 'Đơn hàng',
   customers: 'Khách hàng',
-  inventory: 'Kho & Tồn kho',
-  promotions: 'Khuyến mãi & Đánh giá',
-  content: 'Nội dung Website',
-  banners: 'Quản lý Banner',
+  inventory: 'Quản lý kho',
+  promotions: 'Khuyến mãi',
+  content: 'Quản lý nội dung',
+  banners: 'Banner & Slider',
   articles: 'Bài viết & Tin tức',
   video_reviews: 'Video Review',
   seo: 'Quản lý SEO',
